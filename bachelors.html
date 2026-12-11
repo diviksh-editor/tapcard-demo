@@ -56,7 +56,7 @@ body{
 @keyframes pop{to{opacity:1;transform:translateY(0)}}
 .hi-scene{position:relative;flex:0 0 auto;height:clamp(300px,42vh,364px);margin-top:auto}
 .hi-scene img{position:absolute;display:block;will-change:transform}
-.hi-scene .hand{width:188px;right:-14px;bottom:-16px;transform-origin:50% 92%;
+.hi-scene .hand{width:188px;right:24px;bottom:-16px;transform-origin:50% 92%;
   animation:handIn 1s cubic-bezier(.22,.61,.36,1) .1s both}
 @keyframes handIn{from{opacity:0;transform:translateY(34px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes wave{from{transform:rotate(-9deg)}to{transform:rotate(5deg)}}
@@ -643,9 +643,13 @@ words(document.querySelector('.menu-title'), ['What are we', 'eating?'], 0.12);
 <script>
 (function(){
   var h=new URLSearchParams(location.search).get('hand');
-  if(h!=='right') return;
+  var src=null;
+  if(h==='right') src='2-hand-black-right.png';
+  else if(h==='solid') src='1-hand-solid.png';
+  else if(h==='solid-right') src='2-hand-solid-right.png';
+  if(!src) return;
   var img=document.querySelector('.hi-scene .hand');
-  if(img){ img.src='2-hand-black-right.png'; }
+  if(img){ img.src=src; }
 })();
 </script>
 </body>
