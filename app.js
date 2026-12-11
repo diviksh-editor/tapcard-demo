@@ -132,20 +132,22 @@
   /* ---------- front desk ---------- */
   var desk = $('desk');
   if (desk) {
-    [
-      { k: 'reception', label: 'Reception', note: 'Bookings, checkout, anything' },
-      { k: 'roomService', label: 'Room service', note: 'Food and drinks to your room' },
-      { k: 'housekeeping', label: 'Housekeeping', note: 'Towels, water, cleaning' }
-    ].forEach(function (l) {
-      var num = (c.phones || {})[l.k];
-      if (!num) return;
+    var rows = c.deskRows || [
+      { label: 'Reception', note: 'Bookings, checkout, anything', phone: (c.phones || {}).reception },
+      { label: 'Room service', note: 'Food and drinks to your room', phone: (c.phones || {}).roomService },
+      { label: 'Housekeeping', note: 'Towels, water, cleaning', phone: (c.phones || {}).housekeeping }
+    ];
+    rows.forEach(function (l) {
+      if (!l.phone && !l.whatsapp) return;
       var a = document.createElement('a');
-      a.className = 'row'; a.href = tel(num);
+      a.className = 'row';
+      if (l.whatsapp) { a.href = wa(l.whatsapp, c.whatsappMsg); a.target = '_blank'; a.rel = 'noopener'; }
+      else { a.href = tel(l.phone); }
       var t = el('div', 'row-t');
       t.appendChild(el('b', null, l.label));
       t.appendChild(el('i', null, l.note));
       a.appendChild(t);
-      a.appendChild(el('span', 'row-v', pretty(num)));
+      a.appendChild(el('span', 'row-v', l.value || (l.whatsapp ? 'WhatsApp' : pretty(l.phone))));
       a.innerHTML += CHEV;
       desk.appendChild(a);
     });
