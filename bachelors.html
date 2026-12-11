@@ -83,7 +83,7 @@ body{
 #s-welcome{justify-content:flex-start;gap:0;padding:0 24px}
 /* the name block fills the first screen, the menu follows underneath */
 .wel-hero{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;
-  padding:calc(env(safe-area-inset-top) + 58px) 0 calc(env(safe-area-inset-bottom) + 26px)}
+  padding:calc(env(safe-area-inset-top) + 28px) 0 calc(env(safe-area-inset-bottom) + 28px)}
 /* the venue page is set in the coffee brown, not the ink */
 #s-welcome .wel-name,#s-welcome .wel-eyebrow{color:var(--brown)}
 #s-welcome .wel-sub{color:color-mix(in srgb, var(--brown) 76%, var(--base))}
@@ -110,28 +110,41 @@ body{
   color:color-mix(in srgb, var(--brown) 46%, var(--base))}
 .wm-group{margin-top:26px}
 .wm-label{font-family:var(--serif);font-size:19px;line-height:1;margin:0 0 4px;color:var(--brown);opacity:.78}
-.wm-item{display:block;width:100%;background:none;border:0;text-align:left;font:inherit;color:inherit;
-  padding:15px 0 0;margin-top:15px;cursor:pointer;
+.wm-item{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  width:100%;background:none;border:0;text-align:left;font:inherit;cursor:pointer;
+  padding:16px 0 0;margin-top:16px;color:var(--brown);
   border-top:1px solid color-mix(in srgb, var(--brown) 13%, var(--base));
   -webkit-tap-highlight-color:transparent}
-.wm-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.wm-name{font-family:var(--serif);font-size:24px;line-height:1.05;color:var(--brown)}
-.wm-plus{position:relative;width:13px;height:13px;flex:none;
-  transition:transform .34s cubic-bezier(.22,.61,.36,1)}
-.wm-plus::before,.wm-plus::after{content:"";position:absolute;background:color-mix(in srgb, var(--brown) 60%, var(--base))}
-.wm-plus::before{left:0;right:0;top:6px;height:1px}
-.wm-plus::after{top:0;bottom:0;left:6px;width:1px;transition:opacity .3s ease}
-.wm-item[aria-expanded="true"] .wm-plus{transform:rotate(45deg)}
-.wm-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.22,.61,.36,1)}
-.wm-item[aria-expanded="true"] .wm-detail{grid-template-rows:1fr}
-.wm-inner{overflow:hidden;display:block;opacity:0;transition:opacity .3s ease}
-.wm-item[aria-expanded="true"] .wm-inner{opacity:1;transition-delay:.06s}
-.wm-line{display:block;margin:9px 0 0;font-size:12.5px;line-height:1.5;max-width:33ch;
+.wm-name{font-family:var(--serif);font-size:24px;line-height:1.05}
+.wm-plus{width:7px;height:7px;flex:none;margin-right:3px;
+  border-top:1px solid color-mix(in srgb, var(--brown) 58%, var(--base));
+  border-right:1px solid color-mix(in srgb, var(--brown) 58%, var(--base));
+  transform:rotate(45deg)}
+.wm-item:active .wm-name{opacity:.6}
+
+/* the dish view: the same page opening up, opened through the brown circle */
+.dish{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 30px) 24px calc(env(safe-area-inset-bottom) + 34px);
+  overflow-y:auto}
+.dish.on{display:flex}
+.dish-back{position:absolute;top:calc(env(safe-area-inset-top) + 26px);left:24px;
+  background:none;border:0;padding:6px 0;margin:0;font:inherit;cursor:pointer;
+  font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;
+  color:color-mix(in srgb, var(--brown) 62%, var(--base))}
+.dish-body{margin:auto 0;padding:26px 0 0}
+.dish-group{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;margin:0 0 16px;
+  color:color-mix(in srgb, var(--brown) 55%, var(--base))}
+.dish-name{font-family:var(--serif);font-weight:400;font-size:clamp(42px,13vw,58px);line-height:.95;
+  margin:0;color:var(--brown)}
+.dish-line{margin:18px 0 0;font-size:13.5px;line-height:1.55;max-width:30ch;
   color:color-mix(in srgb, var(--brown) 76%, var(--base))}
-.wm-ing{display:block;margin:8px 0 4px;font-size:10px;line-height:1.6;letter-spacing:.08em;
-  color:color-mix(in srgb, var(--brown) 50%, var(--base))}
+.dish-rule{height:1px;background:color-mix(in srgb, var(--brown) 20%, var(--base));
+  margin:32px 0 0;border:0}
+.dish-ing-label{margin:16px 0 9px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+  color:color-mix(in srgb, var(--brown) 52%, var(--base))}
+.dish-ing{margin:0;font-size:14.5px;line-height:1.8;color:var(--brown);max-width:26ch}
 @media (prefers-reduced-motion:reduce){
-  .wm-detail,.wm-inner,.wm-plus{transition:none!important}
+  .wm-plus{transition:none!important}
 }
 
 /* ---------- 3. MENU ---------- */
@@ -315,63 +328,35 @@ body{
     <div class="wm-head"><span>The menu</span><i>Tap a dish</i></div>
     <div class="wm-group">
       <p class="wm-label">Coffee</p>
-      <button class="wm-item" type="button" aria-expanded="false">
-        <span class="wm-row"><span class="wm-name">Cappuccino</span><span class="wm-plus" aria-hidden="true"></span></span>
-        <span class="wm-detail"><span class="wm-inner">
-          <span class="wm-line">Double shot, steamed milk, a thin cap of foam.</span>
-          <span class="wm-ing">espresso, milk, milk foam</span>
-        </span></span>
+      <button class="wm-item" type="button" data-group="Coffee" data-name="Cappuccino" data-line="Double shot, steamed milk, a thin cap of foam." data-ing="espresso, milk, milk foam">
+        <span class="wm-name">Cappuccino</span><span class="wm-plus" aria-hidden="true"></span>
       </button>
-      <button class="wm-item" type="button" aria-expanded="false">
-        <span class="wm-row"><span class="wm-name">Cold Coffee</span><span class="wm-plus" aria-hidden="true"></span></span>
-        <span class="wm-detail"><span class="wm-inner">
-          <span class="wm-line">Blended thick with ice, vanilla and a little sugar.</span>
-          <span class="wm-ing">espresso, milk, sugar, ice, vanilla</span>
-        </span></span>
+      <button class="wm-item" type="button" data-group="Coffee" data-name="Cold Coffee" data-line="Blended thick with ice, vanilla and a little sugar." data-ing="espresso, milk, sugar, ice, vanilla">
+        <span class="wm-name">Cold Coffee</span><span class="wm-plus" aria-hidden="true"></span>
       </button>
     </div>
     <div class="wm-group">
       <p class="wm-label">Chai</p>
-      <button class="wm-item" type="button" aria-expanded="false">
-        <span class="wm-row"><span class="wm-name">Kadak Chai</span><span class="wm-plus" aria-hidden="true"></span></span>
-        <span class="wm-detail"><span class="wm-inner">
-          <span class="wm-line">Boiled hard with ginger, poured sweet and hot.</span>
-          <span class="wm-ing">assam tea, milk, sugar, ginger, cardamom</span>
-        </span></span>
+      <button class="wm-item" type="button" data-group="Chai" data-name="Kadak Chai" data-line="Boiled hard with ginger, poured sweet and hot." data-ing="assam tea, milk, sugar, ginger, cardamom">
+        <span class="wm-name">Kadak Chai</span><span class="wm-plus" aria-hidden="true"></span>
       </button>
     </div>
     <div class="wm-group">
       <p class="wm-label">Plates</p>
-      <button class="wm-item" type="button" aria-expanded="false">
-        <span class="wm-row"><span class="wm-name">Indori Poha</span><span class="wm-plus" aria-hidden="true"></span></span>
-        <span class="wm-detail"><span class="wm-inner">
-          <span class="wm-line">Steamed poha, sev and peanuts over the top, lemon on the side.</span>
-          <span class="wm-ing">flattened rice, onion, peanuts, sev, curry leaves, lemon</span>
-        </span></span>
+      <button class="wm-item" type="button" data-group="Plates" data-name="Indori Poha" data-line="Steamed poha, sev and peanuts over the top, lemon on the side." data-ing="flattened rice, onion, peanuts, sev, curry leaves, lemon">
+        <span class="wm-name">Indori Poha</span><span class="wm-plus" aria-hidden="true"></span>
       </button>
-      <button class="wm-item" type="button" aria-expanded="false">
-        <span class="wm-row"><span class="wm-name">Masala Maggi</span><span class="wm-plus" aria-hidden="true"></span></span>
-        <span class="wm-detail"><span class="wm-inner">
-          <span class="wm-line">Buttered, tossed with onion and tomato, a slice of cheese on top.</span>
-          <span class="wm-ing">noodles, butter, onion, tomato, garam masala, cheese</span>
-        </span></span>
+      <button class="wm-item" type="button" data-group="Plates" data-name="Masala Maggi" data-line="Buttered, tossed with onion and tomato, a slice of cheese on top." data-ing="noodles, butter, onion, tomato, garam masala, cheese">
+        <span class="wm-name">Masala Maggi</span><span class="wm-plus" aria-hidden="true"></span>
       </button>
     </div>
     <div class="wm-group">
       <p class="wm-label">Sweet</p>
-      <button class="wm-item" type="button" aria-expanded="false">
-        <span class="wm-row"><span class="wm-name">Gulab Jamun</span><span class="wm-plus" aria-hidden="true"></span></span>
-        <span class="wm-detail"><span class="wm-inner">
-          <span class="wm-line">Warm and syrup-soaked, two to a plate.</span>
-          <span class="wm-ing">khoya, sugar syrup, cardamom, saffron</span>
-        </span></span>
+      <button class="wm-item" type="button" data-group="Sweet" data-name="Gulab Jamun" data-line="Warm and syrup-soaked, two to a plate." data-ing="khoya, sugar syrup, cardamom, saffron">
+        <span class="wm-name">Gulab Jamun</span><span class="wm-plus" aria-hidden="true"></span>
       </button>
-      <button class="wm-item" type="button" aria-expanded="false">
-        <span class="wm-row"><span class="wm-name">Chocolate Mousse</span><span class="wm-plus" aria-hidden="true"></span></span>
-        <span class="wm-detail"><span class="wm-inner">
-          <span class="wm-line">Dark chocolate, whipped cream, set cold.</span>
-          <span class="wm-ing">dark chocolate, cream, egg, sugar</span>
-        </span></span>
+      <button class="wm-item" type="button" data-group="Sweet" data-name="Chocolate Mousse" data-line="Dark chocolate, whipped cream, set cold." data-ing="dark chocolate, cream, egg, sugar">
+        <span class="wm-name">Chocolate Mousse</span><span class="wm-plus" aria-hidden="true"></span>
       </button>
     </div>
   </div>
@@ -653,7 +638,7 @@ function brownWipe(next){
   body.dataset.wiping = '1';
 
   /* the Hi rides on top of the brown: lift it out of the stage's stacking context */
-  var row = document.querySelector('.hi-row');
+  var row = document.querySelector('#s-hi.on') ? document.querySelector('.hi-row') : null;
   if (row){ body.appendChild(row); row.classList.add('hi-lift'); }
 
   var d = Math.ceil(Math.sqrt(innerWidth*innerWidth + innerHeight*innerHeight)) + 4;
@@ -826,14 +811,43 @@ words(document.querySelector('.menu-title'), ['What are we', 'eating?'], 0.12);
 })();</script>
 <script>
 (function(){
-  var items=[].slice.call(document.querySelectorAll('#s-welcome .wm-item'));
-  items.forEach(function(b){
-    b.addEventListener('click',function(){
-      var wasOpen = b.getAttribute('aria-expanded')==='true';
-      items.forEach(function(o){ o.setAttribute('aria-expanded','false'); });
-      b.setAttribute('aria-expanded', wasOpen ? 'false' : 'true');
+  var dish=document.getElementById('dish');
+  var g=document.getElementById('dishGroup'), n=document.getElementById('dishName'),
+      l=document.getElementById('dishLine'), i=document.getElementById('dishIng');
+  function openDish(b){
+    g.textContent=b.getAttribute('data-group');
+    n.textContent=b.getAttribute('data-name');
+    l.textContent=b.getAttribute('data-line');
+    i.textContent=b.getAttribute('data-ing');
+    document.getElementById('s-welcome').style.visibility='hidden';
+    dish.classList.add('on'); dish.setAttribute('aria-hidden','false'); dish.scrollTop=0;
+  }
+  function closeDish(){
+    dish.classList.remove('on'); dish.setAttribute('aria-hidden','true');
+    document.getElementById('s-welcome').style.visibility='';
+  }
+  [].slice.call(document.querySelectorAll('#s-welcome .wm-item')).forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      brownWipe(function(){ openDish(b); });
     });
   });
+  document.getElementById('dishBack').addEventListener('click', function(e){
+    e.stopPropagation();
+    brownWipe(closeDish);
+  });
 })();</script>
+
+<div class="dish" id="dish" aria-hidden="true">
+  <button class="dish-back" type="button" id="dishBack">Menu</button>
+  <div class="dish-body">
+    <p class="dish-group" id="dishGroup"></p>
+    <h3 class="dish-name" id="dishName"></h3>
+    <p class="dish-line" id="dishLine"></p>
+    <hr class="dish-rule">
+    <p class="dish-ing-label">Ingredients</p>
+    <p class="dish-ing" id="dishIng"></p>
+  </div>
+</div>
 </body>
 </html>
