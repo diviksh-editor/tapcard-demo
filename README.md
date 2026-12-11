@@ -16,8 +16,8 @@ Diff the two pages and you will see the config block and nothing else. There is 
 
 ## Live demos
 
-- Hotel: https://diviksh-editor.github.io/hotel-demo/
-- Cafe: https://diviksh-editor.github.io/hotel-demo/cafe.html
+- Hotel: https://diviksh-editor.github.io/tapcard-demo/
+- Cafe: https://diviksh-editor.github.io/tapcard-demo/cafe.html
 
 ## The config block
 
