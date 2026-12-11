@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" id="themeColor" content="#0B0F0D">
+<meta name="robots" content="noindex, nofollow">
+<title>Hotel Anjushree · tap card</title>
+
+<!-- ==============================================================
+     THE ONLY BLOCK THAT CHANGES FOR A NEW CLIENT
+     ============================================================== -->
+<script>
+const CLIENT = {
+  themeColor:  "#0B0F0D",
+  name:        "Anjushree",
+  nameFull:    "Hotel Anjushree",
+  eyebrow:     "Ujjain, Madhya Pradesh",
+  initials:    "A",
+  established: "1998",
+
+  /* every section opens on a photograph of the venue */
+  photos: {
+    intro: "2-p-atrium.jpg",
+    hero:  "2-p-atrium.jpg",
+    desk:  "4-p-lobby.jpg",
+    eat:   "5-p-aroma.jpg",
+    know:  "1-p-spa.jpg",
+    here:  "3-p-facade.jpg",
+    rate:  "6-p-courtyard.jpg"
+  },
+  introFigure: "",
+  introMs:     3400,
+
+  rating:      { value: "4.2", count: "6,410" },
+
+  websiteUrl:  "https://anjushree.com/",
+  reviewUrl:   "https://www.google.com/maps/search/?api=1&query=Hotel+Anjushree+Ujjain",
+  mapUrl:      "https://www.google.com/maps/search/?api=1&query=Hotel+Anjushree+Ujjain",
+  address:     "72, Indore Road, Goyala Khurd, Pawapuri Colony, Ujjain, MP 456010",
+
+  phones: {
+    reception:    "+917344107100",
+    roomService:  "+919000000001",
+    housekeeping: "+919000000002"
+  },
+  whatsapp:    "919000000000",
+  whatsappMsg: "Hi, I am staying at Anjushree and would like to share some feedback.",
+
+  wifi:        { network: "Anjushree_Guest", password: "welcome2026" },
+  checkIn:     "3:00 PM",
+  checkOut:    "11:00 AM",
+  houseRules: [
+    "Photo ID required at check-in",
+    "No smoking inside the rooms",
+    "Pets are not allowed",
+    "Quiet hours after 10 pm"
+  ],
+
+  rooms: [
+    { name: "Deluxe room",        size: "400 sq ft",   rate: "4,200",  photo: "4-aj-deluxe.jpg" },
+    { name: "Family room",        size: "600 sq ft",   rate: "6,500",  photo: "5-aj-family.jpg" },
+    { name: "Presidential suite", size: "1,200 sq ft", rate: "11,000", photo: "6-aj-suite.jpg" }
+  ],
+
+  restaurants: [
+    { name: "Aroma",                note: "Indian speciality, à la carte" },
+    { name: "Café Round the Clock", note: "All-day coffee and quick plates" },
+    { name: "H2O",                  note: "Multi-cuisine, by the pool" }
+  ],
+  foodMenuTitle: "Aroma, a few favourites",
+  foodMenu: [
+    { name: "Dal bafla",            price: "320" },
+    { name: "Malwi thali",          price: "450" },
+    { name: "Paneer butter masala", price: "340" },
+    { name: "Tandoori chicken",     price: "420" },
+    { name: "Gulab jamun",          price: "140" }
+  ],
+
+  taxi: { name: "Ujjain city taxi", phone: "+919000000003" },
+  upi:  { vpa: "anjushree@demo", payee: "Hotel Anjushree" }
+};
+</script>
+<!-- ==================== END OF THE CONFIG BLOCK ================= -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#F4F1EA; --dim:rgba(244,241,234,.62); --line:rgba(244,241,234,.14);
+    --ground:#0B0F0D;
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--ground)}
+  body{color:var(--ink);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;min-height:100dvh}
+  a{color:inherit;text-decoration:none}
+  [hidden]{display:none!important}
+  .sh{text-shadow:0 1px 24px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.45)}
+
+  /* ---------------- intro ---------------- */
+  #intro{position:fixed;inset:0;z-index:60;overflow:hidden;cursor:pointer;background:var(--ground);
+    display:grid;place-items:center;animation:introOut .95s ease 2.9s forwards}
+  #intro.gone{display:none}
+  #intro .ph{position:absolute;inset:0;background-size:cover;background-position:center;animation:drift 4.4s ease-out forwards}
+  #intro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,12,10,.52),rgba(9,12,10,.74))}
+  @keyframes drift{from{transform:scale(1.10)}to{transform:scale(1)}}
+  @keyframes introOut{to{opacity:0;transform:scale(1.05)}}
+  .i-in{position:relative;z-index:2;text-align:center;padding:0 28px}
+  .i-welcome{font-size:9px;letter-spacing:.5em;text-transform:uppercase;color:rgba(244,241,234,.85);
+    margin:0 0 18px;opacity:0;animation:up .9s ease .7s forwards}
+  .i-name{font-family:var(--serif);font-size:clamp(40px,13vw,56px);font-weight:400;line-height:1;margin:0;
+    opacity:0;animation:up 1.05s ease 1.15s forwards}
+  .i-rule{height:1px;width:0;background:rgba(244,241,234,.72);margin:22px auto 0;animation:rule .9s ease 1.7s forwards}
+  @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes rule{to{width:60px}}
+
+  main{max-width:430px;margin:0 auto;background:var(--ground)}
+
+  /* ---------------- hero ---------------- */
+  .hero{position:relative;height:86vh;min-height:470px;max-height:700px;background-size:cover;background-position:center;
+    display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 26px;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(9,12,10,.16) 0%,rgba(9,12,10,.28) 46%,rgba(9,12,10,.78) 80%,rgba(9,12,10,.97) 100%)}
+  .hero > *{position:relative;z-index:1}
+  .eyebrow{font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:rgba(244,241,234,.85);margin:0 0 14px}
+  .hero h1{font-family:var(--serif);font-size:clamp(46px,15vw,64px);font-weight:400;line-height:.92;margin:0;letter-spacing:-.01em}
+  .hero .rule{height:1px;width:52px;background:rgba(244,241,234,.7);margin:20px 0 0}
+  .where{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);margin:16px 0 0}
+  .site{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 0;padding:14px 16px;
+    border:1px solid rgba(244,241,234,.34);background:rgba(9,12,10,.5);
+    font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+  .site .out{opacity:.8}
+
+  /* ---------------- section bands: photograph, then its text ---------------- */
+  .band{position:relative}
+  .band-ph{position:relative;height:214px;background-size:cover;background-position:center;overflow:hidden}
+  .band-ph::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(11,15,13,.10) 0%,rgba(11,15,13,.34) 52%,rgba(11,15,13,.86) 86%,var(--ground) 100%)}
+  .band-ph .cap{position:absolute;left:24px;right:24px;bottom:16px;z-index:1;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .band-ph .cap h2{font-family:var(--serif);font-size:26px;font-weight:400;margin:0;letter-spacing:.01em;white-space:nowrap}
+  .band-ph .cap span{font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,241,234,.75)}
+  .band-body{padding:18px 24px 30px;background:var(--ground)}
+
+  /* ---------------- rooms ---------------- */
+  #roomsSec{padding:0;background:var(--ground)}
+  .rooms-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:28px 24px 14px}
+  .rooms-head h2{font-family:var(--serif);font-size:26px;font-weight:400;margin:0}
+  .rooms-head span{font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
+  .room{position:relative;display:block;height:300px;overflow:hidden}
+  .room + .room{margin-top:2px}
+  .room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .room::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(9,12,10,0) 36%,rgba(9,12,10,.40) 62%,rgba(9,12,10,.90) 100%)}
+  .room-t{position:absolute;left:24px;bottom:24px;z-index:2;max-width:56%}
+  .room-t b{display:block;font-family:var(--serif);font-size:24px;font-weight:400;line-height:1.1}
+  .room-t i{display:block;font-style:normal;font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:rgba(244,241,234,.72);margin-top:9px}
+  .room-rate{position:absolute;right:24px;bottom:24px;z-index:2;text-align:right;font-family:var(--serif);font-size:24px;font-variant-numeric:tabular-nums}
+  .room-rate small{display:block;font-family:var(--sans);font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,241,234,.66);margin-top:9px}
+
+  /* ---------------- rows ---------------- */
+  .row{display:flex;align-items:center;gap:12px;padding:14px 0}
+  .row + .row{border-top:1px solid var(--line)}
+  .row-t{flex:1;min-width:0}
+  .row-t b{display:block;font-size:14px;font-weight:400;letter-spacing:.01em}
+  .row-t i{display:block;font-style:normal;font-size:11.5px;color:var(--dim);margin-top:4px;line-height:1.45}
+  .row-v{font-size:12.5px;white-space:nowrap;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .chev,.out{flex:none;opacity:.5}
+
+  /* ---------------- wifi ---------------- */
+  .wifi{margin:20px 0 0;padding:17px 16px 15px;border:1px solid rgba(244,241,234,.2);background:rgba(244,241,234,.04)}
+  .wifi-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .wifi-h b{font-size:13.5px;font-weight:500;letter-spacing:.02em}
+  .copy{font-family:var(--sans);font-size:8.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--ink);background:transparent;border:1px solid rgba(244,241,234,.4);padding:9px 12px;cursor:pointer}
+  .wifi-lab{display:block;font-style:normal;font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+  .pw{display:block;font-family:var(--serif);font-size:24px;letter-spacing:.04em;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+  .pw::-webkit-scrollbar{display:none}
+  .note{font-size:11px;line-height:1.6;color:var(--dim);margin:10px 0 0}
+
+  /* ---------------- restaurants + menu ---------------- */
+  .rest{padding:12px 0}
+  .rest + .rest{border-top:1px solid var(--line)}
+  .rest b{display:block;font-family:var(--serif);font-size:21px;font-weight:400;margin:0}
+  .rest i{display:block;font-style:normal;font-size:11px;color:var(--dim);margin-top:5px}
+  .sub{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:22px 0 2px}
+  .sub b{font-family:var(--serif);font-size:15px;font-weight:400}
+  .sub span{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
+  .menu-row{display:flex;align-items:baseline;gap:10px;padding:7px 0;font-size:12.5px}
+  .menu-dot{flex:1;border-bottom:1px dotted rgba(244,241,234,.26);transform:translateY(-3px)}
+  .menu-price{font-variant-numeric:tabular-nums}
+
+  /* ---------------- rules ---------------- */
+  #rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+  #rules li{display:flex;flex-direction:column;gap:4px;padding:11px 0;font-size:12.5px;line-height:1.45;border-top:1px solid var(--line)}
+  #rules li span:last-child:not(:empty){font-family:var(--serif);font-size:17px}
+  #rules li span:empty{display:none}
+
+  /* ---------------- payment ---------------- */
+  .pay{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 0;padding:15px 16px;
+    border:1px solid rgba(244,241,234,.2);background:rgba(244,241,234,.04)}
+  .pay b{display:block;font-size:13px;font-weight:400}
+  .pay i{display:block;font-style:normal;font-size:10.5px;color:var(--dim);margin-top:5px;line-height:1.45}
+
+  /* ---------------- rating ---------------- */
+  #rateSec{text-align:center}
+  #rateSec .band-body{padding:26px 24px 34px}
+  .rate-line{display:flex;align-items:baseline;justify-content:center;gap:12px}
+  .rate-line b{font-family:var(--serif);font-size:56px;font-weight:400;line-height:1}
+  .rate-line span{font-size:11px;color:var(--dim);letter-spacing:.06em}
+  .stars{display:flex;justify-content:center;gap:12px;margin:16px 0 0}
+  .star{background:none;border:0;padding:4px;color:var(--ink);opacity:.9;cursor:pointer}
+  .star svg{width:23px;height:23px;display:block}
+  .q{font-family:var(--serif);font-size:17px;margin:14px 0 0}
+
+  /* ---------------- footer ---------------- */
+  footer{padding:40px 24px 54px;text-align:center;background:var(--ground)}
+  .mono{width:36px;height:36px;margin:0 auto 18px;border:1px solid rgba(244,241,234,.4);border-radius:50%;
+    display:grid;place-items:center;font-family:var(--serif);font-size:14px}
+  #foot{font-size:10.5px;line-height:2;color:var(--dim);letter-spacing:.04em}
+  #foot a{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<div id="intro" role="presentation">
+  <div class="ph" data-photo="intro"></div>
+  <div class="i-in">
+    <p class="i-welcome">Welcome to</p>
+    <h1 class="i-name" id="seqName"></h1>
+    <div class="i-rule"></div>
+  </div>
+</div>
+
+<main>
+  <header class="hero" data-photo="hero">
+    <p class="eyebrow sh" id="heroEyebrow"></p>
+    <h1 class="sh" id="heroName"></h1>
+    <div class="rule"></div>
+    <p class="where sh" id="heroFull"></p>
+    <a class="site" id="website" href="#"><span class="site-label"></span>
+      <svg class="out" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </header>
+
+  <section id="roomsSec">
+    <div class="rooms-head"><h2>Rooms</h2><span>Tariff per night</span></div>
+    <div id="rooms"></div>
+  </section>
+
+  <section class="band" id="deskSec">
+    <div class="band-ph" data-photo="desk"><div class="cap"><h2 class="sh">Front desk</h2><span>One tap to call</span></div></div>
+    <div class="band-body">
+      <div id="desk"></div>
+      <div class="wifi" id="wifiSec">
+        <div class="wifi-h"><b>Wi-Fi</b><button class="copy" id="wifiCopy" type="button">Copy</button></div>
+        <i class="wifi-lab" id="wifiName"></i>
+        <span class="pw" id="wifiPass"></span>
+        <p class="note">Join the network from your phone's Wi-Fi settings, then paste the password.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="eatSec">
+    <div class="band-ph" data-photo="eat"><div class="cap"><h2 class="sh">Eat &amp; drink</h2><span>In the hotel</span></div></div>
+    <div class="band-body">
+      <div id="restaurants"></div>
+      <div class="sub"><b id="menuTitle"></b><span>Sample menu</span></div>
+      <div id="menu"></div>
+    </div>
+  </section>
+
+  <section class="band" id="knowSec">
+    <div class="band-ph" data-photo="know"><div class="cap"><h2 class="sh">Good to know</h2><span>House rules</span></div></div>
+    <div class="band-body"><ul id="rules"></ul></div>
+  </section>
+
+  <section class="band" id="hereSec">
+    <div class="band-ph" data-photo="here"><div class="cap"><h2 class="sh">Getting here</h2><span>5 min from Mahakal Lok</span></div></div>
+    <div class="band-body">
+      <div id="here"></div>
+      <a class="pay" id="pay" href="#">
+        <span><b>Pay by UPI</b><i id="payNote">Opens your UPI app with our ID filled in</i></span>
+        <svg class="out" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="band" id="rateSec">
+    <div class="band-ph" data-photo="rate"><div class="cap" style="justify-content:center"><span>Rating &amp; reviews · Google</span></div></div>
+    <div class="band-body">
+      <div class="rate-line"><b id="ratingBig"></b><span id="ratingCount"></span></div>
+      <p class="q">How was your stay?</p>
+      <div class="stars" id="stars"></div>
+      <p class="note" style="text-align:center;padding:0 4px">Four and five go to our Google page. One to three come straight to us on WhatsApp, privately.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="mono" id="mono"></div>
+    <p id="foot"></p>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
