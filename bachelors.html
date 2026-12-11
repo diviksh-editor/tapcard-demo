@@ -543,7 +543,6 @@ function brownWipe(next){
   var c = document.createElement('div');
   c.className = 'wipe';
   c.style.width = d + 'px'; c.style.height = d + 'px';
-  c.style.marginLeft = (-d/2) + 'px'; c.style.marginTop = (-d/2) + 'px';
   c.style.transitionDuration = WIPE.dur + 'ms';
   body.appendChild(c);
   void c.offsetWidth;
@@ -555,6 +554,10 @@ function brownWipe(next){
     requestAnimationFrame(function(){
       body.style.transition = 'background-color .42s ease';
       body.style.backgroundColor = 'var(--base)';
+      setTimeout(function(){
+        body.style.transition = '';
+        delete body.dataset.wiping;
+      }, 460);
     });
   }, WIPE.hold);
 }
