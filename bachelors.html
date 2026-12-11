@@ -532,5 +532,113 @@ words(document.querySelector('.menu-title'), ['What are we', 'eating?'], 0.12);
   else show(s);
 })();
 </script>
+
+<!-- ===== effects layer 2: scroll, sticky chrome, character reveals, art swap, magnetic press ===== -->
+<style>
+/* hairline editorial frame, inset from both edges */
+.stage{background-image:linear-gradient(rgba(23,17,12,.055),rgba(23,17,12,.055)),linear-gradient(rgba(23,17,12,.055),rgba(23,17,12,.055));
+  background-size:1px 100%,1px 100%;background-position:17px 0,calc(100% - 17px) 0;background-repeat:no-repeat}
+
+/* reading progress, a 2px tomato hairline */
+#prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;
+  z-index:60;pointer-events:none;opacity:.85;transition:transform .08s linear}
+
+/* mono labels roll in a character at a time */
+.ch{display:inline-block;transform:translateY(120%);opacity:0;animation:chIn .52s cubic-bezier(.16,.84,.24,1) both}
+@keyframes chIn{to{transform:none;opacity:1}}
+
+/* the big cut-out swaps rather than snaps when you page through items */
+#art.swap .cutwrap{animation:artIn .52s cubic-bezier(.16,.84,.24,1) both}
+@keyframes artIn{from{opacity:0;transform:translateY(20px) scale(.93)}}
+
+/* the also-in chips arrive one after another */
+#also .row button{animation:chipIn .44s cubic-bezier(.16,.84,.24,1) both}
+@keyframes chipIn{from{opacity:0;transform:translateY(12px)}}
+
+/* pager buttons take the press like a physical key */
+.pager button{transition:transform .18s cubic-bezier(.16,.84,.24,1),background .2s,border-color .2s}
+
+@media (prefers-reduced-motion:reduce){
+  .ch,#art.swap .cutwrap,#also .row button{animation:none!important;opacity:1!important;transform:none!important}
+  #prog{display:none}
+}
+</style>
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var prog = document.createElement('div'); prog.id='prog'; document.body.appendChild(prog);
+
+  function maxScroll(el){ return Math.max(0, (el.scrollHeight||0) - (el.clientHeight||0)); }
+
+  function frame(){
+    var el = stageEls[current];
+    if(!el){ prog.style.transform='scaleX(0)'; return; }
+    var max = maxScroll(el);
+    prog.style.transform = 'scaleX(' + (max > 6 ? Math.min(1, el.scrollTop/max) : 0).toFixed(3) + ')';
+    if(current === 'item' && !reduce){
+      var w = document.querySelector('#art .cutwrap');
+      if(w) w.style.transform = 'translateY(' + (-el.scrollTop * 0.20).toFixed(1) + 'px)';
+    }
+  }
+  var queued = false;
+  function onScroll(){ if(queued) return; queued = true; requestAnimationFrame(function(){ frame(); queued=false; }); }
+  ['menu','cat','item'].forEach(function(k){
+    var el = stageEls[k]; if(el) el.addEventListener('scroll', onScroll, {passive:true});
+  });
+
+  function roll(el){
+    if(!el || reduce) return;
+    var txt = el.textContent;
+    el.textContent = '';
+    el.classList.add('rolling');
+    var frag = document.createDocumentFragment();
+    for(var i=0;i<txt.length;i++){
+      var ch = txt[i];
+      if(ch === ' '){ frag.appendChild(document.createTextNode('\u00a0')); continue; }
+      var sp = document.createElement('span');
+      sp.className = 'ch'; sp.textContent = ch;
+      sp.style.animationDelay = (0.02 + i*0.028).toFixed(3) + 's';
+      frag.appendChild(sp);
+    }
+    el.appendChild(frag);
+  }
+
+  var _show = show;
+  show = function(name){
+    _show(name);
+    prog.style.transform = 'scaleX(0)';
+    setTimeout(frame, 60);
+    if(name === 'cat') roll(document.getElementById('cat-kicker'));
+    if(name === 'item') roll(document.getElementById('item-crumb'));
+    if(name === 'welcome') roll(document.querySelector('.wel-eyebrow span'));
+  };
+
+  var _openItem = openItem;
+  openItem = function(i){
+    _openItem(i);
+    var a = document.getElementById('art');
+    if(a && !reduce){ a.classList.remove('swap'); void a.offsetWidth; a.classList.add('swap'); }
+    var chips = document.querySelectorAll('#also .row button');
+    for(var k=0;k<chips.length;k++) chips[k].style.animationDelay = (0.06 + k*0.055).toFixed(3) + 's';
+    setTimeout(frame, 40);
+  };
+
+  /* magnetic press on the pager */
+  [].forEach.call(document.querySelectorAll('.pager button'), function(b){
+    b.addEventListener('pointerdown', function(ev){
+      var r = b.getBoundingClientRect();
+      var dx = (ev.clientX - (r.left + r.width/2)) / Math.max(1,r.width) * 9;
+      var dy = (ev.clientY - (r.top + r.height/2)) / Math.max(1,r.height) * 7;
+      b.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(.984)';
+    });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(e){
+      b.addEventListener(e, function(){ b.style.transform = ''; });
+    });
+  });
+
+  setTimeout(frame, 200);
+})();
+</script>
+
 </body>
 </html>
