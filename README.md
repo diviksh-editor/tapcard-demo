@@ -113,6 +113,13 @@ taxi number, the owner WhatsApp number, and the UPI ID `anjushree@demo`.
 `chainagari@demo`, the coupon code `CHAI2026`, the delivery links and every price are
 placeholders.
 
+## Figure in the opening sequence
+
+The illustration of the man in the turban greeting with folded hands (`1-figure.png`) is
+a **placeholder**. It is not our artwork and not the venue's. Replace it with
+commissioned artwork (or drop it and set `introFigure: ""` in the config) before a real
+client uses this page.
+
 ## Photographs
 
 - Hotel page: five photographs from anjushree.com, used for this pitch only.
