@@ -809,6 +809,18 @@ words(document.querySelector('.menu-title'), ['What are we', 'eating?'], 0.12);
   if(h==='left') el.src='1-hand-black.png';
   else if(h==='solid') el.src='2-hand-solid-right.png';
 })();</script>
+<div class="dish" id="dish" aria-hidden="true">
+  <button class="dish-back" type="button" id="dishBack">Menu</button>
+  <div class="dish-body">
+    <p class="dish-group" id="dishGroup"></p>
+    <h3 class="dish-name" id="dishName"></h3>
+    <p class="dish-line" id="dishLine"></p>
+    <hr class="dish-rule">
+    <p class="dish-ing-label">Ingredients</p>
+    <p class="dish-ing" id="dishIng"></p>
+  </div>
+</div>
+
 <script>
 (function(){
   var dish=document.getElementById('dish');
@@ -838,16 +850,5 @@ words(document.querySelector('.menu-title'), ['What are we', 'eating?'], 0.12);
   });
 })();</script>
 
-<div class="dish" id="dish" aria-hidden="true">
-  <button class="dish-back" type="button" id="dishBack">Menu</button>
-  <div class="dish-body">
-    <p class="dish-group" id="dishGroup"></p>
-    <h3 class="dish-name" id="dishName"></h3>
-    <p class="dish-line" id="dishLine"></p>
-    <hr class="dish-rule">
-    <p class="dish-ing-label">Ingredients</p>
-    <p class="dish-ing" id="dishIng"></p>
-  </div>
-</div>
 </body>
 </html>
