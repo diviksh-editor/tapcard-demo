@@ -206,6 +206,22 @@ body{
 .drop{animation:drop .55s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes drop{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
 
+/* ---------- effects layer ---------- */
+.stage.on{animation:stageIn .52s cubic-bezier(.22,.61,.36,1) both}
+@keyframes stageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.rv{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.rv>i{display:inline-block;font-style:inherit;transform:translateY(112%);
+  animation:rvIn .95s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes rvIn{to{transform:translateY(0)}}
+.tapwrap{position:relative;overflow:hidden}
+.rip{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--accent);
+  opacity:.3;pointer-events:none;transform:translate(-50%,-50%) scale(0);
+  animation:rip .62s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(30);opacity:0}}
+.cat,.item{will-change:transform;transition:transform .18s cubic-bezier(.22,.61,.36,1)}
+.cat.press,.item.press{transform:scale(.978) rotate(-.4deg)}
+.cat.done,.item.done{animation:none;opacity:1;transform:none}
+
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s!important;animation-iteration-count:1!important}
 }
@@ -347,6 +363,49 @@ function catArt(c){
   return art(CAT_ART[c.id] || 'starter');
 }
 
+/* ---------- effects ---------- */
+function words(el, lines, base){
+  el.innerHTML = lines.map(function(line, li){
+    return line.split(' ').map(function(w, wi){
+      var d = (base + li*0.09 + wi*0.07).toFixed(2);
+      return '<span class="rv"><i style="animation-delay:' + d + 's">' + w + '</i></span>';
+    }).join(' ');
+  }).join('<br>');
+}
+
+function tick(el, to, dur){
+  var t0 = performance.now();
+  function step(now){
+    var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = '\u20b9' + Math.round(to * e);
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function ripple(host, ev){
+  var r = host.getBoundingClientRect();
+  var d = document.createElement('span');
+  d.className = 'rip';
+  d.style.left = (ev.clientX - r.left) + 'px';
+  d.style.top = (ev.clientY - r.top) + 'px';
+  host.appendChild(d);
+  setTimeout(function(){ d.remove(); }, 650);
+}
+
+var menuRows = [], menuTicking = false;
+function updRows(){
+  var st = stageEls.menu, vh = st.clientHeight || 1;
+  menuRows.forEach(function(r){
+    var b = r.getBoundingClientRect();
+    if (!b.height) return;
+    var t = Math.max(-1, Math.min(1, (b.top + b.height/2 - vh*0.52) / (vh*0.52)));
+    var sc = 1 - Math.min(0.05, Math.abs(t)*0.05);
+    r.style.transform = 'translateY(' + (t*7).toFixed(2) + 'px) scale(' + sc.toFixed(3) + ')';
+    r.style.opacity = (1 - Math.min(0.3, Math.abs(t)*0.3)).toFixed(3);
+  });
+}
+
 /* ---------- stage machine ---------- */
 var stageEls = { hi:document.getElementById('s-hi'), welcome:document.getElementById('s-welcome'),
                  menu:document.getElementById('s-menu'), cat:document.getElementById('s-cat'), item:document.getElementById('s-item') };
@@ -355,6 +414,7 @@ function show(name){
   Object.keys(stageEls).forEach(function(k){ stageEls[k].classList.toggle('on', k === name); });
   current = name;
   var el = stageEls[name]; if (el) el.scrollTop = 0;
+  if (name === 'menu') { updRows(); setTimeout(updRows, 60); }
 }
 
 /* marquee */
@@ -374,8 +434,14 @@ function show(name){
     b.innerHTML = '<span class="th' + (c.id === 'italian' ? ' duo' : '') + '">' + catArt(c) + '</span>'
       + '<span class="t">' + c.name + '<i>' + c.note + ' · ' + c.items.length + ' items</i></span>'
       + '<span class="a"><svg viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6" stroke="var(--text)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    b.classList.add('tapwrap');
+    b.addEventListener('animationend', function(){ b.classList.add('done'); updRows(); });
+    b.addEventListener('pointerdown', function(ev){ b.classList.add('press'); ripple(b, ev); });
+    b.addEventListener('pointerup', function(){ b.classList.remove('press'); });
+    b.addEventListener('pointercancel', function(){ b.classList.remove('press'); });
     b.addEventListener('click', function(){ openCat(c.id); });
     box.appendChild(b);
+    menuRows.push(b);
   });
 })();
 
@@ -385,7 +451,7 @@ function openCat(id){
   catId = id;
   var c = getCat(id);
   document.getElementById('cat-kicker').textContent = 'Counter ' + ('0' + (MENU.indexOf(c)+1)).slice(-2);
-  document.getElementById('cat-title').textContent = c.name;
+  words(document.getElementById('cat-title'), [c.name], 0.05);
   var box = document.getElementById('items');
   box.innerHTML = '';
   c.items.forEach(function(it, i){
@@ -393,6 +459,11 @@ function openCat(id){
     b.className = 'item';
     b.style.animationDelay = (0.08 + i * 0.07) + 's';
     b.innerHTML = '<span class="nm"><b>' + it.n + '</b><i>' + it.d + '</i></span><span class="pr">₹' + it.p + '</span>';
+    b.classList.add('tapwrap');
+    b.addEventListener('animationend', function(){ b.classList.add('done'); });
+    b.addEventListener('pointerdown', function(ev){ b.classList.add('press'); ripple(b, ev); });
+    b.addEventListener('pointerup', function(){ b.classList.remove('press'); });
+    b.addEventListener('pointercancel', function(){ b.classList.remove('press'); });
     b.addEventListener('click', function(){ openItem(i); });
     box.appendChild(b);
   });
@@ -404,9 +475,9 @@ function openItem(i){
   itemIdx = (i + c.items.length) % c.items.length;
   var it = c.items[itemIdx];
   document.getElementById('item-crumb').textContent = c.name;
-  document.getElementById('item-name').textContent = it.n;
+  words(document.getElementById('item-name'), [it.n], 0.28);
   document.getElementById('item-desc').textContent = it.d;
-  document.getElementById('item-price').textContent = '₹' + it.p;
+  tick(document.getElementById('item-price'), it.p, 780);
   document.getElementById('item-chip').textContent = it.c;
   var artBox = document.getElementById('art');
   artBox.innerHTML = '<span class="cutwrap">' + art(it.k) + '</span>';
@@ -439,8 +510,16 @@ function flow(){
   setTimeout(function(){ if (current === 'hi') show('welcome'); }, 2400);
   setTimeout(function(){ if (current === 'welcome') show('menu'); }, 5200);
 }
+stageEls.menu.addEventListener('scroll', function(){
+  if (menuTicking) return;
+  menuTicking = true;
+  requestAnimationFrame(function(){ updRows(); menuTicking = false; });
+}, {passive:true});
+
 stageEls.hi.addEventListener('click', function(){ show('welcome'); });
 stageEls.welcome.addEventListener('click', function(){ if (current === 'welcome') show('menu'); });
+
+words(document.querySelector('.menu-title'), ['What are we', 'eating?'], 0.12);
 
 /* deep links for screenshots: ?s=hi|welcome|menu|cat|item&c=coffee&i=0 */
 (function(){
