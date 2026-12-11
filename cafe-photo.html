@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" id="themeColor" content="#0B0F0D">
+<meta name="robots" content="noindex, nofollow">
+<title>Café La Ville · tap card</title>
+
+<!-- ==============================================================
+     THE ONLY BLOCK THAT CHANGES FOR A NEW CLIENT
+     ============================================================== -->
+<script>
+const CLIENT = {
+  themeColor:  "#0B0F0D",
+  name:        "La Ville",
+  nameFull:    "Café La Ville",
+  eyebrow:     "Café · Nanakheda, Ujjain",
+  initials:    "L",
+  established: "",
+
+  /* every section opens on a photograph of the cafe */
+  photos: {
+    intro:    "1-c-hero.jpg",
+    hero:     "1-c-hero.jpg",
+    menu:     "2-c-menu.jpg",
+    drink:    "3-c-drink.jpg",
+    counter:  "4-c-counter.jpg",
+    sandwich: "6-c-sandwich.jpg",
+    dessert:  "5-c-dessert.jpg"
+  },
+  introFigure: "",
+  introMs:     3200,
+
+  rating:      { value: "4.3", count: "194" },
+
+  websiteUrl:  "https://cafelaville.com/",
+  reviewUrl:   "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+La+Ville+Ujjain",
+  mapUrl:      "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+La+Ville+Ujjain",
+  address:     "C-3/6 Mahakal Vanijya Kendra, Nanakheda, Ujjain, MP 456010",
+
+  deskRows: [
+    { label: "Call the cafe",  note: "Table, takeaway, anything", phone: "+919244770477" },
+    { label: "WhatsApp us",    note: "Message the counter directly", whatsapp: "919244770477" },
+    { label: "Drive-through",  note: "Pick up without leaving the car", phone: "+919244770477" }
+  ],
+  whatsapp:    "919244770477",
+  whatsappMsg: "Hi Cafe La Ville, I am at the cafe and wanted to ask something.",
+
+  wifi:        { network: "LaVille_Guest", password: "laville2026" },
+  checkIn:     "",
+  checkOut:    "",
+  houseRules: [
+    "Dine-in and drive-through",
+    "Open till 11:30 pm",
+    "Cards, UPI and cash",
+    "No booking needed"
+  ],
+
+  foodMenuTitle: "From the kitchen",
+  foodMenu: [
+    { name: "Iced coffee",        price: "180" },
+    { name: "Margherita pizza",   price: "320" },
+    { name: "Pasta alfredo",      price: "340" },
+    { name: "Grilled sandwich",   price: "220" },
+    { name: "Cheesecake",         price: "200" }
+  ],
+
+  taxi: { name: "", phone: "" },
+  upi:  { vpa: "cafelaville@demo", payee: "Cafe La Ville" }
+};
+</script>
+<!-- ==================== END OF THE CONFIG BLOCK ================= -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#F6F3EC; --dim:rgba(246,243,236,.64); --line:rgba(246,243,236,.14);
+    --ground:#0B0F0D;
+    --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+    --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--ground)}
+  body{color:var(--ink);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;min-height:100dvh}
+  a{color:inherit;text-decoration:none}
+  [hidden]{display:none!important}
+  .sh{text-shadow:0 1px 24px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.5)}
+
+  #intro{position:fixed;inset:0;z-index:60;overflow:hidden;cursor:pointer;background:var(--ground);
+    display:grid;place-items:center;animation:introOut .95s ease 2.7s forwards}
+  #intro.gone{display:none}
+  #intro .ph{position:absolute;inset:0;background-size:cover;background-position:center;animation:drift 4.2s ease-out forwards}
+  #intro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,12,10,.5),rgba(9,12,10,.74))}
+  @keyframes drift{from{transform:scale(1.10)}to{transform:scale(1)}}
+  @keyframes introOut{to{opacity:0;transform:scale(1.05)}}
+  .i-in{position:relative;z-index:2;text-align:center;padding:0 28px}
+  .i-welcome{font-size:9px;letter-spacing:.5em;text-transform:uppercase;color:rgba(246,243,236,.85);
+    margin:0 0 18px;opacity:0;animation:up .9s ease .6s forwards}
+  .i-name{font-family:var(--serif);font-size:clamp(40px,13vw,56px);font-weight:400;line-height:1;margin:0;
+    opacity:0;animation:up 1.05s ease 1.05s forwards}
+  .i-rule{height:1px;width:0;background:rgba(246,243,236,.72);margin:22px auto 0;animation:rule .9s ease 1.6s forwards}
+  @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes rule{to{width:60px}}
+
+  main{max-width:430px;margin:0 auto;background:var(--ground)}
+
+  .hero{position:relative;height:86vh;min-height:470px;max-height:700px;background-size:cover;background-position:center;
+    display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 26px;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(9,12,10,.14) 0%,rgba(9,12,10,.26) 44%,rgba(9,12,10,.76) 80%,rgba(9,12,10,.97) 100%)}
+  .hero > *{position:relative;z-index:1}
+  .eyebrow{font-size:9px;letter-spacing:.38em;text-transform:uppercase;color:rgba(246,243,236,.85);margin:0 0 14px}
+  .hero h1{font-family:var(--serif);font-size:clamp(44px,14vw,60px);font-weight:400;line-height:.94;margin:0;letter-spacing:-.01em}
+  .hero .rule{height:1px;width:52px;background:rgba(246,243,236,.7);margin:20px 0 0}
+  .where{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin:16px 0 0}
+  .site{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 0;padding:14px 16px;
+    border:1px solid rgba(246,243,236,.34);background:rgba(9,12,10,.5);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+  .site .out{opacity:.8}
+
+  .band{position:relative}
+  .band-ph{position:relative;height:214px;background-size:cover;background-position:center;overflow:hidden}
+  .band-ph::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(11,15,13,.08) 0%,rgba(11,15,13,.32) 52%,rgba(11,15,13,.86) 86%,var(--ground) 100%)}
+  .band-ph .cap{position:absolute;left:24px;right:24px;bottom:16px;z-index:1;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .band-ph .cap h2{font-family:var(--serif);font-size:26px;font-weight:400;margin:0;letter-spacing:.01em;white-space:nowrap}
+  .band-ph .cap span{font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,243,236,.75)}
+  .band-body{padding:18px 24px 30px;background:var(--ground)}
+
+  .row{display:flex;align-items:center;gap:12px;padding:14px 0}
+  .row + .row{border-top:1px solid var(--line)}
+  .row-t{flex:1;min-width:0}
+  .row-t b{display:block;font-size:14px;font-weight:400;letter-spacing:.01em}
+  .row-t i{display:block;font-style:normal;font-size:11.5px;color:var(--dim);margin-top:4px;line-height:1.45}
+  .row-v{font-size:12.5px;white-space:nowrap;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .chev,.out{flex:none;opacity:.5}
+
+  .wifi{margin:20px 0 0;padding:17px 16px 15px;border:1px solid rgba(246,243,236,.2);background:rgba(246,243,236,.04)}
+  .wifi-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .wifi-h b{font-size:13.5px;font-weight:500;letter-spacing:.02em}
+  .copy{font-family:var(--sans);font-size:8.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--ink);background:transparent;border:1px solid rgba(246,243,236,.4);padding:9px 12px;cursor:pointer}
+  .wifi-lab{display:block;font-style:normal;font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+  .pw{display:block;font-family:var(--serif);font-size:24px;letter-spacing:.04em;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+  .pw::-webkit-scrollbar{display:none}
+  .note{font-size:11px;line-height:1.6;color:var(--dim);margin:10px 0 0}
+
+  .sub{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:4px 0 2px}
+  .sub b{font-family:var(--serif);font-size:16px;font-weight:400}
+  .sub span{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
+  .menu-row{display:flex;align-items:baseline;gap:10px;padding:9px 0;font-size:13px}
+  .menu-row + .menu-row{border-top:1px solid var(--line)}
+  .menu-dot{flex:1;border-bottom:1px dotted rgba(246,243,236,.24);transform:translateY(-3px)}
+  .menu-price{font-variant-numeric:tabular-nums}
+
+  #rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+  #rules li{display:flex;flex-direction:column;gap:4px;padding:11px 0;font-size:12.5px;line-height:1.45;border-top:1px solid var(--line)}
+  #rules li span:last-child:not(:empty){font-family:var(--serif);font-size:17px}
+  #rules li span:empty{display:none}
+
+  .pay{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 0;padding:15px 16px;
+    border:1px solid rgba(246,243,236,.2);background:rgba(246,243,236,.04)}
+  .pay b{display:block;font-size:13px;font-weight:400}
+  .pay i{display:block;font-style:normal;font-size:10.5px;color:var(--dim);margin-top:5px;line-height:1.45}
+
+  #rateSec{text-align:center}
+  #rateSec .band-body{padding:26px 24px 34px}
+  .rate-line{display:flex;align-items:baseline;justify-content:center;gap:12px}
+  .rate-line b{font-family:var(--serif);font-size:56px;font-weight:400;line-height:1}
+  .rate-line span{font-size:11px;color:var(--dim);letter-spacing:.06em}
+  .stars{display:flex;justify-content:center;gap:12px;margin:16px 0 0}
+  .star{background:none;border:0;padding:4px;color:var(--ink);opacity:.9;cursor:pointer}
+  .star svg{width:23px;height:23px;display:block}
+  .q{font-family:var(--serif);font-size:17px;margin:14px 0 0}
+
+  footer{padding:40px 24px 54px;text-align:center;background:var(--ground)}
+  .mono{width:36px;height:36px;margin:0 auto 18px;border:1px solid rgba(246,243,236,.4);border-radius:50%;
+    display:grid;place-items:center;font-family:var(--serif);font-size:14px}
+  #foot{font-size:10.5px;line-height:2;color:var(--dim);letter-spacing:.04em}
+  #foot a{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<div id="intro" role="presentation">
+  <div class="ph" data-photo="intro"></div>
+  <div class="i-in">
+    <p class="i-welcome">Welcome to</p>
+    <h1 class="i-name" id="seqName"></h1>
+    <div class="i-rule"></div>
+  </div>
+</div>
+
+<main>
+  <header class="hero" data-photo="hero">
+    <p class="eyebrow sh" id="heroEyebrow"></p>
+    <h1 class="sh" id="heroName"></h1>
+    <div class="rule"></div>
+    <p class="where sh" id="heroFull"></p>
+    <a class="site" id="website" href="#"><span class="site-label"></span>
+      <svg class="out" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </header>
+
+  <section class="band" id="eatSec">
+    <div class="band-ph" data-photo="menu"><div class="cap"><h2 class="sh">The kitchen</h2><span>Coffee, pizza, dessert</span></div></div>
+    <div class="band-body">
+      <div class="sub"><b id="menuTitle"></b><span>Sample menu</span></div>
+      <div id="menu"></div>
+    </div>
+  </section>
+
+  <section class="band" id="deskSec">
+    <div class="band-ph" data-photo="drink"><div class="cap"><h2 class="sh">At the counter</h2><span>One tap</span></div></div>
+    <div class="band-body">
+      <div id="desk"></div>
+      <div class="wifi" id="wifiSec">
+        <div class="wifi-h"><b>Wi-Fi</b><button class="copy" id="wifiCopy" type="button">Copy</button></div>
+        <i class="wifi-lab" id="wifiName"></i>
+        <span class="pw" id="wifiPass"></span>
+        <p class="note">Join the network from your phone's Wi-Fi settings, then paste the password.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="knowSec">
+    <div class="band-ph" data-photo="counter"><div class="cap"><h2 class="sh">Good to know</h2><span>House rules</span></div></div>
+    <div class="band-body"><ul id="rules"></ul></div>
+  </section>
+
+  <section class="band" id="hereSec">
+    <div class="band-ph" data-photo="hero"><div class="cap"><h2 class="sh">Getting here</h2><span>Nanakheda</span></div></div>
+    <div class="band-body">
+      <div id="here"></div>
+      <a class="pay" id="pay" href="#">
+        <span><b>Pay by UPI</b><i id="payNote">Opens your UPI app with our ID filled in</i></span>
+        <svg class="out" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="band" id="rateSec">
+    <div class="band-ph" data-photo="dessert"><div class="cap" style="justify-content:center"><span>Rating &amp; reviews · Google</span></div></div>
+    <div class="band-body">
+      <div class="rate-line"><b id="ratingBig"></b><span id="ratingCount"></span></div>
+      <p class="q">How was your coffee?</p>
+      <div class="stars" id="stars"></div>
+      <p class="note" style="text-align:center;padding:0 4px">Four and five go to our Google page. One to three come straight to us on WhatsApp, privately.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="mono" id="mono"></div>
+    <p id="foot"></p>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
