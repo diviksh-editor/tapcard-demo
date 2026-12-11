@@ -25,6 +25,7 @@ const CLIENT = {
   backgroundColor: "#FFFFFF",
 
   heroImage:       "3-aj-hero.jpg",
+  introFigure:     "1-figure.png",
   gallery:         ["7-aj-reception.jpg"],
 
   rating:          { value: "4.2", count: "6,410" },   // leave blank strings to hide
@@ -116,25 +117,32 @@ const CLIENT = {
     display:grid;place-items:center;overflow:hidden;cursor:pointer;
     animation:introZoom .8s cubic-bezier(.7,0,.25,1) 2.5s forwards;
   }
-  .i-in{text-align:center;padding:0 26px}
+  .i-in{display:flex;align-items:flex-end;gap:10px;width:100%;max-width:344px;padding:0 20px}
+  .i-text{flex:1;min-width:0;padding-bottom:6px}
+  .i-fig{
+    width:46%;max-width:172px;height:auto;display:block;
+    filter:drop-shadow(0 12px 16px rgba(23,18,14,.16));
+    animation:iFig .85s cubic-bezier(.2,.7,.3,1) both;
+  }
+  @keyframes iFig{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
   .i-welcome{
-    font-size:10.5px;font-weight:600;letter-spacing:.42em;text-transform:uppercase;color:var(--accent);
-    margin:0 0 15px;opacity:0;
+    font-size:10px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);
+    margin:0 0 12px;opacity:0;
     animation:iWelcome .64s cubic-bezier(.2,.7,.3,1) .16s forwards;
   }
   .i-name{
     font-family:"Playfair Display",Georgia,serif;font-weight:500;
-    font-size:clamp(40px,12.5vw,58px);line-height:.98;letter-spacing:-.02em;margin:0;color:var(--ink);
+    font-size:clamp(28px,9vw,40px);line-height:1;letter-spacing:-.015em;margin:0;color:var(--ink);
     clip-path:inset(0 0 100% 0);
     animation:iName .72s cubic-bezier(.2,.8,.2,1) .68s forwards, iBeat .46s cubic-bezier(.5,0,.2,1) 1.78s forwards;
   }
   .i-rule{
-    height:1px;background:rgba(var(--ink-rgb),.24);margin:19px auto 0;width:0;
+    height:1px;background:rgba(var(--ink-rgb),.24);margin:16px 0 0;width:0;
     animation:iRule .52s cubic-bezier(.3,.8,.3,1) 1.42s forwards;
   }
   @keyframes iWelcome{from{opacity:0;transform:translateY(9px);letter-spacing:.62em}to{opacity:1;transform:none;letter-spacing:.42em}}
   @keyframes iName{from{clip-path:inset(0 0 100% 0);transform:translateY(12px)}to{clip-path:inset(0 0 -30% 0);transform:none}}
-  @keyframes iRule{to{width:66px}}
+  @keyframes iRule{to{width:52px}}
   @keyframes iBeat{0%{transform:scale(1)}42%{transform:scale(1.075)}100%{transform:scale(1.02)}}
   @keyframes introZoom{to{opacity:0;visibility:hidden;transform:scale(1.24)}}
   #intro.gone{display:none}
@@ -245,7 +253,9 @@ const CLIENT = {
   .wifi-t{flex:1;min-width:0}
   .wifi-t b{display:block;font-size:14.5px;font-weight:500}
   .wifi-lab{display:block;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:5px}
-  .pw{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;letter-spacing:.05em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pw-row{padding:0 0 14px;border-bottom:1px solid var(--line)}
+  .pw{display:block;font-family:Inter,-apple-system,sans-serif;font-size:15px;font-weight:500;letter-spacing:.04em;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+  .pw::-webkit-scrollbar{display:none}
   .copy{
     border:1px solid rgba(var(--ink-rgb),.24);background:none;color:var(--ink);cursor:pointer;
     font:inherit;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
@@ -282,9 +292,12 @@ const CLIENT = {
 
 <div id="intro" role="presentation">
   <div class="i-in">
-    <p class="i-welcome">Welcome to</p>
-    <h1 class="i-name" id="seqName"></h1>
-    <div class="i-rule"></div>
+    <div class="i-text">
+      <p class="i-welcome">Welcome to</p>
+      <h1 class="i-name" id="seqName"></h1>
+      <div class="i-rule"></div>
+    </div>
+    <img class="i-fig" id="iFig" alt="" aria-hidden="true">
   </div>
 </div>
 <!-- ================= HOTEL ================= -->
@@ -300,10 +313,6 @@ const CLIENT = {
   </header>
 
   <div class="h-top">
-    <a class="h-btn h-btn-primary reveal d3" id="hReview" href="#" target="_blank" rel="noopener">
-      <span>Leave a Google review</span>
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
     <a class="h-btn h-btn-secondary reveal d4" id="hWebsite" href="#" target="_blank" rel="noopener">
       <span id="hWebsiteLabel">anjushree.com</span>
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -327,10 +336,10 @@ const CLIENT = {
       <div class="wifi-t">
         <b id="hWifiName"></b>
         <i class="wifi-lab">Password</i>
-        <span class="pw" id="hWifiPass"></span>
       </div>
       <button class="copy" id="hWifiCopy" type="button">Copy</button>
     </div>
+    <div class="pw-row"><span class="pw" id="hWifiPass"></span></div>
     <p class="funnel-note">Join the network from your phone's Wi-Fi settings, then paste the password.</p>
   </section>
 
@@ -566,6 +575,7 @@ const CLIENT = {
   document.body.setAttribute('data-layout', c.layout);
   document.title = c.nameFull || c.name;
   $('seqName').textContent = c.name;
+  if (c.introFigure) { $('iFig').src = c.introFigure; } else { $('iFig').style.display = 'none'; }
 
   if (c.layout === 'cafe') {
     buildCafe();
@@ -586,7 +596,6 @@ const CLIENT = {
       $('hRatingCount').textContent = (c.rating.count ? c.rating.count + ' ' : '') + 'Google reviews';
     }
 
-    $('hReview').href = c.reviewUrl || c.websiteUrl;
     $('hWebsite').href = c.websiteUrl;
     $('hWebsiteLabel').textContent = String(c.websiteUrl || '').replace(/^https?:\/\//,'').replace(/\/$/,'');
 
@@ -623,7 +632,8 @@ const CLIENT = {
       t.appendChild(el('i', null, r.size || ''));
       row.appendChild(t);
       var rate = el('div','room-rate', '');
-      rate.innerHTML = '\u20B9<span class="num" data-to="' + String(r.rate).replace(/[^0-9]/g,'') + '">0</span><small>a night</small>';
+      var rateN = parseInt(String(r.rate).replace(/[^0-9]/g,''), 10) || 0;
+      rate.innerHTML = '\u20B9<span class="num">' + rateN.toLocaleString('en-IN') + '</span><small>a night</small>';
       row.appendChild(rate);
       rooms.appendChild(row);
     });
@@ -862,18 +872,6 @@ const CLIENT = {
   }
 
   /* ---------- motion ---------- */
-  function countUp(node){
-    var to = parseInt(node.getAttribute('data-to'), 10) || 0;
-    var start = null, dur = 900;
-    function step(t){
-      if (!start) start = t;
-      var p = Math.min((t - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      node.textContent = Math.round(to * eased).toLocaleString('en-IN');
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
   function fillStars(){
     var stars = document.querySelectorAll('#hStars .star');
     [].forEach.call(stars, function(st, i){
@@ -892,8 +890,6 @@ const CLIENT = {
         var el = en.target;
         el.classList.add('in');
         io.unobserve(el);
-        var nums = el.querySelectorAll('.num');
-        [].forEach.call(nums, countUp);
         if (el.id === 'hFunnelSec') fillStars();
       });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
