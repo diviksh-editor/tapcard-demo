@@ -4,21 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bachelors Cafe</title>
-<meta name="theme-color" content="#1B120C">
+<meta name="theme-color" content="#FBF3E6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap">
 <style>
 /* ============================================================
    PALETTE — swap these three and the whole site follows.
    ============================================================ */
 :root{
-  --base:   #1B120C;
-  --text:   #F4E7D3;
-  --accent: #C6FF3D;
+  --base:   #FBF3E6;   /* page */
+  --text:   #17110C;   /* ink */
+  --accent: #FF5A3C;   /* tomato, fills and big type */
+  --card:   #FFFFFF;   /* cards, plates, thumbs */
 
-  --dim:    color-mix(in srgb, var(--text) 55%, var(--base));
-  --line:   color-mix(in srgb, var(--text) 16%, var(--base));
-  --card:   color-mix(in srgb, var(--text) 7%, var(--base));
-  --serif:  "Times New Roman", Georgia, serif;
-  --sans:   -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --dim:        color-mix(in srgb, var(--text) 64%, var(--base));
+  --line:       color-mix(in srgb, var(--text) 20%, var(--base));
+  --accent-ink: color-mix(in srgb, var(--accent) 74%, var(--text));
+  --serif:  "Instrument Serif", "Times New Roman", Georgia, serif;
+  --sans:   "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --float:  0 18px 44px -26px rgba(23,17,12,.42);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%}
@@ -28,7 +33,7 @@ body{
 }
 .stage{
   position:fixed;inset:0;display:none;flex-direction:column;
-  padding:calc(env(safe-area-inset-top) + 22px) 22px calc(env(safe-area-inset-bottom) + 22px);
+  padding:calc(env(safe-area-inset-top) + 28px) 24px calc(env(safe-area-inset-bottom) + 26px);
   overflow-y:auto;overscroll-behavior:contain;
 }
 .stage.on{display:flex}
@@ -43,16 +48,16 @@ body{
 .hand svg{width:100%;height:100%;display:block}
 @keyframes wave{from{transform:rotate(-16deg)}to{transform:rotate(14deg)}}
 .hi{
-  font-family:var(--sans);font-weight:800;letter-spacing:-.06em;line-height:.86;
-  font-size:clamp(92px,30vw,132px);margin:0;
+  font-family:var(--serif);font-weight:400;letter-spacing:.01em;line-height:.88;
+  font-size:clamp(104px,34vw,150px);margin:0;
 }
-.hi span{display:inline-block;opacity:0;transform:translateY(26px) scale(.92);
-  animation:pop .5s cubic-bezier(.2,.9,.2,1) forwards}
-.hi span:nth-child(1){animation-delay:.12s}
-.hi span:nth-child(2){animation-delay:.24s}
-@keyframes pop{to{opacity:1;transform:translateY(0) scale(1)}}
+.hi span{display:inline-block;opacity:0;transform:translateY(20px);
+  animation:pop .9s cubic-bezier(.22,.61,.36,1) forwards}
+.hi span:nth-child(1){animation-delay:.18s}
+.hi span:nth-child(2){animation-delay:.27s}
+@keyframes pop{to{opacity:1;transform:translateY(0)}}
 .hi-rule{height:6px;width:0;background:var(--accent);border-radius:6px;margin-top:10px;
-  animation:swipe .55s cubic-bezier(.6,0,.2,1) .55s forwards}
+  animation:swipe .9s cubic-bezier(.22,.61,.36,1) .6s forwards}
 @keyframes swipe{to{width:112px}}
 .tap-hint{margin-top:26px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);
   animation:fade 1s ease 1.1s both}
@@ -60,49 +65,53 @@ body{
 
 /* ---------- 2. WELCOME ---------- */
 #s-welcome{justify-content:center;gap:0}
-.wel-eyebrow{font-size:11.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--accent);
+.wel-eyebrow{font-size:11.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--accent-ink);
   overflow:hidden;margin:0 0 18px}
-.wel-eyebrow span{display:block;transform:translateY(120%);animation:riseIn .7s cubic-bezier(.2,.85,.2,1) .1s forwards}
-.wel-name{font-family:var(--sans);font-weight:800;letter-spacing:-.045em;line-height:.9;
-  font-size:clamp(52px,16.5vw,72px);margin:0}
+.wel-eyebrow span{display:block;transform:translateY(120%);animation:riseIn .9s cubic-bezier(.22,.61,.36,1) .12s forwards}
+.wel-name{font-family:var(--serif);font-weight:400;letter-spacing:.005em;line-height:.92;
+  font-size:clamp(58px,19vw,86px);margin:0}
 .wel-name .l{display:block;overflow:hidden}
-.wel-name .l i{display:block;font-style:normal;transform:translateY(105%);
-  animation:riseIn .8s cubic-bezier(.2,.85,.2,1) forwards}
-.wel-name .l:nth-child(1) i{animation-delay:.28s}
+.wel-name .l i{display:block;font-style:normal;transform:translateY(106%);
+  animation:riseIn 1s cubic-bezier(.22,.61,.36,1) forwards}
+.wel-name .l:nth-child(1) i{animation-delay:.3s}
 .wel-name .l:nth-child(2) i{animation-delay:.4s}
 @keyframes riseIn{to{transform:translateY(0)}}
 .wel-sub{margin:20px 0 0;font-size:13.5px;line-height:1.55;color:var(--dim);max-width:30ch;
   opacity:0;animation:fade .8s ease 1s forwards}
 .wel-tags{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;opacity:0;animation:fade .8s ease 1.25s forwards}
-.wel-tags b{font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-  border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--text)}
+.wel-tags b{font-weight:500;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  background:var(--card);border-radius:999px;padding:9px 14px;color:var(--text);box-shadow:var(--float)}
 
 /* ---------- 3. MENU ---------- */
 #s-menu{padding-top:calc(env(safe-area-inset-top) + 16px)}
 .brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.brand b{font-weight:800;letter-spacing:-.02em;font-size:15px}
-.brand b i{font-style:normal;color:var(--accent)}
+.brand b{font-family:var(--serif);font-weight:400;letter-spacing:.02em;font-size:19px}
+.brand b i{font-style:normal;color:var(--accent-ink)}
 .brand span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
-.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  padding:9px 0;margin:0 -22px 18px}
+.marquee{overflow:hidden;padding:10px 0;margin:2px -24px 26px;border-bottom:1px solid var(--line)}
 .marquee div{display:flex;gap:26px;white-space:nowrap;animation:slide 18s linear infinite;will-change:transform}
 .marquee span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
-.marquee span em{font-style:normal;color:var(--accent)}
+.marquee span em{font-style:normal;color:var(--accent-ink)}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.menu-title{font-weight:800;letter-spacing:-.04em;line-height:.94;font-size:clamp(34px,10vw,42px);margin:0 0 4px}
-.menu-note{font-size:12.5px;color:var(--dim);margin:0 0 18px}
-.cats{display:flex;flex-direction:column;gap:0;margin:0 -4px}
+.menu-title{font-family:var(--serif);font-weight:400;letter-spacing:.005em;line-height:.94;font-size:clamp(40px,12vw,52px);margin:0 0 6px}
+.menu-note{font-size:12.5px;color:var(--dim);margin:0 0 24px;letter-spacing:.02em}
+.cats{display:flex;flex-direction:column;gap:11px;margin:2px 0 6px}
 .cat{
-  display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;
-  border-top:1px solid var(--line);color:var(--text);padding:17px 4px;font:inherit;cursor:pointer;
-  opacity:0;transform:translateY(14px);animation:rowIn .5s cubic-bezier(.2,.85,.2,1) forwards;
+  display:flex;align-items:center;gap:15px;width:100%;text-align:left;background:var(--card);border:0;
+  border-radius:20px;box-shadow:var(--float);color:var(--text);padding:13px 16px 13px 13px;font:inherit;cursor:pointer;
+  opacity:0;transform:translateY(18px);animation:rowIn .85s cubic-bezier(.22,.61,.36,1) forwards;
+  transition:transform .25s cubic-bezier(.22,.61,.36,1),box-shadow .25s ease;
 }
-.cat:last-child{border-bottom:1px solid var(--line)}
+.cat:active{transform:scale(.985)}
 @keyframes rowIn{to{opacity:1;transform:none}}
-.cat .n{font-size:11px;letter-spacing:.16em;color:var(--accent);width:26px;flex:none}
-.cat .t{font-size:21px;font-weight:700;letter-spacing:-.02em;flex:1}
-.cat .t i{display:block;font-style:normal;font-size:11.5px;font-weight:400;letter-spacing:.04em;color:var(--dim);margin-top:3px}
-.cat .a{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;
+.cat .th{width:56px;height:56px;flex:none;border-radius:16px;background:color-mix(in srgb, var(--base) 70%, var(--card));
+  display:grid;place-items:center;overflow:hidden}
+.cat .th svg{width:46px;height:46px;overflow:visible}
+.cat .th.duo{display:flex;align-items:center;gap:0}
+.cat .th.duo svg{width:27px;height:44px}
+.cat .t{font-size:19px;font-weight:500;letter-spacing:-.01em;flex:1;min-width:0;line-height:1.15}
+.cat .t i{display:block;font-style:normal;font-size:10.5px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+.cat .a{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;
   transition:background .2s,border-color .2s,transform .2s}
 .cat .a svg{width:11px;height:11px}
 .cat:active .a{background:var(--accent);border-color:var(--accent);transform:rotate(45deg)}
@@ -114,51 +123,51 @@ body{
   flex:none;cursor:pointer}
 .back svg{width:12px;height:12px}
 .back:active{background:var(--card)}
-.cat-kicker{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
-.cat-title{font-weight:800;letter-spacing:-.045em;line-height:.92;font-size:clamp(40px,12.5vw,54px);margin:12px 0 18px}
-.items{display:flex;flex-direction:column}
+.cat-kicker{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-ink)}
+.cat-title{font-family:var(--serif);font-weight:400;letter-spacing:.005em;line-height:.94;font-size:clamp(46px,14vw,62px);margin:14px 0 22px}
+.items{display:flex;flex-direction:column;background:var(--card);border-radius:22px;padding:4px 18px;box-shadow:var(--float)}
 .item{
   display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:none;border:0;
-  border-top:1px solid var(--line);padding:15px 2px;color:var(--text);font:inherit;cursor:pointer;
-  opacity:0;transform:translateY(12px);animation:rowIn .45s cubic-bezier(.2,.85,.2,1) forwards;
+  border-top:1px solid var(--line);padding:18px 0;color:var(--text);font:inherit;cursor:pointer;
+  opacity:0;transform:translateY(16px);animation:rowIn .8s cubic-bezier(.22,.61,.36,1) forwards;
 }
-.item:last-child{border-bottom:1px solid var(--line)}
+.item:first-child{border-top:0}
 .item .nm{flex:1}
-.item .nm b{display:block;font-size:16.5px;font-weight:600;letter-spacing:-.01em}
-.item .nm i{display:block;font-style:normal;font-size:12px;color:var(--dim);margin-top:3px;line-height:1.45}
-.item .pr{font-size:15px;font-weight:700;color:var(--accent);flex:none;padding-top:2px}
+.item .nm b{display:block;font-size:17px;font-weight:500;letter-spacing:-.005em}
+.item .nm i{display:block;font-style:normal;font-size:12.5px;color:var(--dim);margin-top:5px;line-height:1.55}
+.item .pr{font-size:15px;font-weight:600;color:var(--accent-ink);flex:none;padding-top:3px}
 .item:active{background:var(--card)}
 
 /* ---------- 5. ITEM ---------- */
 #s-item{padding-top:calc(env(safe-area-inset-top) + 14px)}
 .item-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .item-crumb{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
-.art{height:270px;display:grid;place-items:center;margin:4px 0 6px;position:relative}
+.art{height:286px;display:grid;place-items:center;margin:4px 0 6px;position:relative}
 .art svg{width:262px;height:262px;overflow:visible}
-.item-name{font-weight:800;letter-spacing:-.045em;line-height:.92;font-size:clamp(38px,12vw,50px);margin:6px 0 10px}
-.item-desc{font-size:13.5px;line-height:1.6;color:var(--dim);margin:0 0 16px;max-width:34ch}
-.item-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.price{font-size:19px;font-weight:800;color:var(--accent);letter-spacing:-.01em}
-.chip{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
-  border:1px solid var(--line);border-radius:999px;padding:6px 11px}
-.also{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
+.item-name{font-family:var(--serif);font-weight:400;letter-spacing:.005em;line-height:.94;font-size:clamp(42px,13vw,56px);margin:8px 0 12px}
+.item-desc{font-size:13.5px;line-height:1.7;color:var(--dim);margin:0 0 20px;max-width:34ch}
+.item-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.price{font-size:19px;font-weight:800;color:var(--accent-ink);letter-spacing:-.01em}
+.chip{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
+  background:var(--card);border-radius:999px;padding:7px 12px;box-shadow:var(--float)}
+.also{display:flex;flex-direction:column;gap:11px;margin:0 0 24px}
 .also p{margin:0;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
 .also .row{display:flex;gap:8px;flex-wrap:wrap}
-.also .row button{background:none;border:1px solid var(--line);border-radius:999px;color:var(--text);
-  font:inherit;font-size:12px;padding:9px 13px;cursor:pointer}
+.also .row button{background:var(--card);border:0;border-radius:999px;color:var(--text);box-shadow:var(--float);
+  font:inherit;font-size:12px;padding:11px 15px;cursor:pointer}
 .also .row button:active{background:var(--card)}
 .pager{display:flex;gap:10px;margin-top:auto}
-.pager button{flex:1;background:none;border:1px solid var(--line);border-radius:12px;color:var(--text);
-  font:inherit;font-size:12.5px;letter-spacing:.06em;padding:13px 10px;cursor:pointer}
+.pager button{flex:1;background:var(--card);border:0;border-radius:16px;color:var(--text);box-shadow:var(--float);
+  font:inherit;font-size:12.5px;letter-spacing:.08em;padding:15px 10px;cursor:pointer}
 .pager button:active{background:var(--card)}
 .pager .next{border-color:var(--accent);color:var(--accent)}
 
 /* ---------- art motion ---------- */
-.plate{transform-origin:50% 50%;animation:plateIn .6s cubic-bezier(.2,.9,.2,1) both}
-@keyframes plateIn{from{opacity:0;transform:scale(.72) rotate(-14deg)}to{opacity:1;transform:none}}
-.pop{animation:artPop .5s cubic-bezier(.2,.9,.2,1) both}
-@keyframes artPop{from{opacity:0;transform:translateY(16px) scale(.8)}to{opacity:1;transform:none}}
-.d1{animation-delay:.12s}.d2{animation-delay:.22s}.d3{animation-delay:.32s}.d4{animation-delay:.42s}.d5{animation-delay:.52s}
+.plate{transform-origin:50% 50%;animation:plateIn .95s cubic-bezier(.22,.61,.36,1) both}
+@keyframes plateIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.pop{animation:artPop .85s cubic-bezier(.22,.61,.36,1) both}
+@keyframes artPop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+.d1{animation-delay:.15s}.d2{animation-delay:.23s}.d3{animation-delay:.31s}.d4{animation-delay:.39s}.d5{animation-delay:.47s}
 .steam path{stroke:var(--text);stroke-width:3;fill:none;opacity:.5;stroke-linecap:round;
   stroke-dasharray:26 40;animation:steam 2.6s linear infinite}
 .steam path:nth-child(2){animation-delay:.5s}
@@ -168,9 +177,9 @@ body{
 .bub circle:nth-child(2){animation-delay:.6s}
 .bub circle:nth-child(3){animation-delay:1.2s}
 @keyframes bub{0%{transform:translateY(6px);opacity:0}35%{opacity:.5}100%{transform:translateY(-22px);opacity:0}}
-.swirl{stroke:var(--text);stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:150;
+.swirl{fill:none;stroke-linecap:round;stroke-dasharray:220;
   animation:draw 1.1s ease .25s both}
-@keyframes draw{from{stroke-dashoffset:150}to{stroke-dashoffset:0}}
+@keyframes draw{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}
 .spin{transform-origin:50% 50%;animation:spin 7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bob{animation:bob 2.2s ease-in-out infinite alternate}
@@ -309,7 +318,7 @@ var MENU = [
 ];
 
 /* ---------- art: one animated illustration per kind ---------- */
-var A = 'var(--accent)', T = 'var(--text)', L = 'color-mix(in srgb, var(--text) 22%, var(--base))';
+var A = 'var(--accent)', T = 'var(--text)', L = 'var(--card)';
 function art(kind){
   var s = 'fill="none" stroke="' + T + '" stroke-width="4" stroke-linecap="round"';
   switch(kind){
@@ -398,6 +407,12 @@ function art(kind){
   }
 }
 
+var CAT_ART = { coffee:'coffee', shakes:'shake', starters:'fries', italian:'pasta', burgers:'burger', desserts:'dessert' };
+function catArt(c){
+  if (c.id === 'italian') return art('pasta') + art('pizza');
+  return art(CAT_ART[c.id] || 'starter');
+}
+
 /* ---------- stage machine ---------- */
 var stageEls = { hi:document.getElementById('s-hi'), welcome:document.getElementById('s-welcome'),
                  menu:document.getElementById('s-menu'), cat:document.getElementById('s-cat'), item:document.getElementById('s-item') };
@@ -421,8 +436,8 @@ function show(name){
   MENU.forEach(function(c, i){
     var b = document.createElement('button');
     b.className = 'cat';
-    b.style.animationDelay = (0.08 + i * 0.07) + 's';
-    b.innerHTML = '<span class="n">0' + (i+1) + '</span>'
+    b.style.animationDelay = (0.1 + i * 0.075) + 's';
+    b.innerHTML = '<span class="th' + (c.id === 'italian' ? ' duo' : '') + '">' + catArt(c) + '</span>'
       + '<span class="t">' + c.name + '<i>' + c.note + ' · ' + c.items.length + ' items</i></span>'
       + '<span class="a"><svg viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6" stroke="var(--text)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
     b.addEventListener('click', function(){ openCat(c.id); });
@@ -442,7 +457,7 @@ function openCat(id){
   c.items.forEach(function(it, i){
     var b = document.createElement('button');
     b.className = 'item';
-    b.style.animationDelay = (0.06 + i * 0.05) + 's';
+    b.style.animationDelay = (0.08 + i * 0.07) + 's';
     b.innerHTML = '<span class="nm"><b>' + it.n + '</b><i>' + it.d + '</i></span><span class="pr">₹' + it.p + '</span>';
     b.addEventListener('click', function(){ openItem(i); });
     box.appendChild(b);
