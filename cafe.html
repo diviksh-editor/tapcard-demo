@@ -9,25 +9,31 @@
 
 <!-- ==============================================================
      THE ONLY BLOCK THAT CHANGES FOR A NEW CLIENT
-     Name, tagline, initials, the details line, three colours,
-     optional photos, and the links. Nothing else in this file
-     needs to be touched.
      ============================================================== -->
 <script>
 const CLIENT = {
+  layout:          "cafe",
+
   name:            "Chai Nagari",
-  tagline:         "Ujjain · Coffee, chai & bakes",
+  tagline:         "Chai & coffee house · Ujjain",
   initials:        "CN",
   established:     "2019",
-  detail:          "4.8 ★ · 214 Google reviews",
-  note:            "Open 8 am to 11 pm · Two minutes from Tower Chowk",
+  detail:          "Open since 2019, one lane off Tower Chowk",
+  note:            "",
 
-  primaryColor:    "#EADAC4",
-  accentColor:     "#C9814B",
-  backgroundColor: "#171009",
+  primaryColor:    "#1C1714",
+  accentColor:     "#B4552D",
+  backgroundColor: "#FFFFFF",
 
   heroImage:       "2-hero-cafe.jpg",
   gallery:         [],
+
+  menu:            [{name:"Masala chai", price:"₹25"},
+                    {name:"Filter coffee", price:"₹40"},
+                    {name:"Bun maska", price:"₹45"}],
+  today:           "Today · Bun maska with any chai, ₹60 till 7 pm",
+  address:         "Sarafa Bazaar lane, Ujjain",
+  hours:           "8 am to 11 pm, every day",
 
   websiteUrl:      "https://example.com",
   reviewUrl:       "https://www.google.com/maps/search/?api=1&query=Chai+Nagari+Ujjain",
@@ -40,198 +46,246 @@ const CLIENT = {
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
   :root{
-    --bg:#F5F7FA;
-    --ink:#14284B;
-    --accent:#4A7BA7;
-    --on-primary:#FFFFFF;
-    --ink-rgb:20,40,75;
-    --accent-rgb:74,123,167;
+    --bg:#F5F7FA; --ink:#14284B; --accent:#4A7BA7;
+    --on-primary:#FFFFFF; --on-accent:#FFFFFF;
+    --ink-rgb:20,40,75; --accent-rgb:74,123,167;
     --line:rgba(var(--ink-rgb),.14);
     --muted:rgba(var(--ink-rgb),.60);
-    --radius:14px;
+    --radius:8px;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
-    background:var(--bg);
-    color:var(--ink);
+    background:var(--bg);color:var(--ink);
     font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    -webkit-font-smoothing:antialiased;
-    touch-action:manipulation;
-    min-height:100dvh;
+    -webkit-font-smoothing:antialiased;touch-action:manipulation;min-height:100dvh;
   }
-  main{
-    max-width:560px;margin:0 auto;
-    min-height:100dvh;
-    display:flex;flex-direction:column;
-    padding:calc(30px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom));
-  }
+  a{color:inherit}
 
-  /* top bar */
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:14px}
-  .mark{
-    width:38px;height:38px;border-radius:50%;
-    border:1px solid rgba(var(--ink-rgb),.22);
-    display:grid;place-items:center;
-    font-size:11px;font-weight:600;letter-spacing:.1em;
-    color:var(--ink);padding-left:.1em;
-  }
-  .est{
-    font-size:10.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;
-    color:var(--muted);
-  }
-  .bar-rule{height:1px;background:var(--line);margin-top:16px}
-
-  /* hero */
-  .hero{margin-top:30px}
-  .hero-img{margin:0 0 24px;border-radius:16px;overflow:hidden;aspect-ratio:3/2;background:rgba(var(--ink-rgb),.05)}
-  .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
-  .eyebrow{
-    font-size:10.5px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;
-    color:var(--accent);margin:0;
-  }
-  h1{
-    font-family:"Playfair Display",Georgia,serif;
-    font-weight:500;
-    font-size:clamp(42px,12.6vw,62px);
-    line-height:.98;letter-spacing:-.02em;
-    margin:12px 0 0;color:var(--ink);
-  }
-  .tagline{margin:18px 0 0;font-size:14.5px;letter-spacing:.01em;color:var(--muted)}
-  .detail{
-    margin:10px 0 0;font-size:11px;font-weight:500;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--muted);
-  }
-
-  /* actions */
-  .actions{margin-top:30px;display:flex;flex-direction:column;gap:10px}
-  .btn{
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    min-height:58px;padding:0 18px;border-radius:var(--radius);
-    font-size:15.5px;font-weight:600;letter-spacing:.005em;
-    text-decoration:none;border:1.5px solid transparent;
-    transition:transform .16s ease;-webkit-tap-highlight-color:transparent;
-  }
-  .btn:active{transform:scale(.988)}
-  .btn-primary{background:var(--ink);color:var(--on-primary)}
-  .btn-primary .arrow{opacity:.55}
-  .btn-secondary{
-    background:transparent;color:var(--ink);border-color:rgba(var(--ink-rgb),.18);
-    min-height:54px;font-size:15px;
-  }
-  .btn-secondary .arrow{opacity:.4}
-
-  /* gallery (only if the config lists images) */
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-  .gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}
-
-  /* contact */
-  .contact{margin-top:auto;padding-top:26px}
-  .contact-rule{height:1px;background:var(--line);margin-bottom:18px}
-  .label{
-    font-size:10.5px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;
-    color:var(--accent);margin:0 0 12px;
-  }
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .chip{
-    display:flex;align-items:center;justify-content:center;gap:8px;
-    min-height:52px;border-radius:12px;
-    background:rgba(var(--ink-rgb),.05);
-    border:1px solid rgba(var(--ink-rgb),.09);
-    color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:600;
-    transition:transform .16s ease;-webkit-tap-highlight-color:transparent;
-  }
-  .chip:active{transform:scale(.985)}
-
-  .note{
-    margin:22px 0 0;font-size:12px;letter-spacing:.02em;color:var(--muted);
-  }
-
-  /* welcome animation */
+  /* ---------- shared intro sequence ---------- */
   #intro{
     position:fixed;inset:0;z-index:50;background:var(--bg);
     display:grid;place-items:center;
-    animation:introOut .45s ease .85s forwards;
+    animation:introOut .34s ease 1.16s forwards;
   }
-  .intro-inner{display:grid;justify-items:center;gap:18px}
-  .intro-mark{
-    font-family:"Playfair Display",Georgia,serif;
-    font-size:34px;letter-spacing:.14em;padding-left:.14em;color:var(--ink);
-    animation:markIn .55s cubic-bezier(.2,.7,.3,1) both;
+  .seq{grid-area:1/1;opacity:0;text-align:center}
+  .seq-hi{
+    font-family:"Playfair Display",Georgia,serif;font-size:46px;letter-spacing:.01em;
+    animation:seqA .52s ease both;
   }
-  .intro-rule{
-    display:block;width:0;height:1px;background:rgba(var(--accent-rgb),.7);
-    animation:ruleIn .45s ease .08s forwards;
+  .seq-welcome{
+    font-size:10.5px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--accent);
+    animation:seqA .52s ease .4s both;
   }
-  @keyframes markIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  @keyframes ruleIn{to{width:72px}}
+  body[data-layout=cafe] .seq-name{font-family:Oswald,Inter,sans-serif;text-transform:uppercase;font-size:30px;letter-spacing:.02em}
+  .seq-name{
+    font-family:"Playfair Display",Georgia,serif;font-size:34px;letter-spacing:-.01em;padding:0 28px;
+    animation:seqA .52s ease .8s both;
+  }
+  @keyframes seqA{0%{opacity:0;transform:translateY(7px)}38%{opacity:1;transform:none}74%{opacity:1}100%{opacity:0}}
   @keyframes introOut{to{opacity:0;visibility:hidden}}
 
-  .reveal{animation:rise .6s cubic-bezier(.2,.7,.3,1) both}
-  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .d1{animation-delay:.9s}.d2{animation-delay:.96s}.d3{animation-delay:1.02s}
-  .d4{animation-delay:1.07s}.d5{animation-delay:1.12s}.d6{animation-delay:1.18s}
-  .d7{animation-delay:1.24s}.d8{animation-delay:1.3s}
+  .reveal{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  .d1{animation-delay:1.02s}.d2{animation-delay:1.07s}.d3{animation-delay:1.12s}
+  .d4{animation-delay:1.16s}.d5{animation-delay:1.2s}.d6{animation-delay:1.24s}
+  .d7{animation-delay:1.28s}.d8{animation-delay:1.32s}
+
+  /* ================= HOTEL LAYOUT ================= */
+  .hotel{
+    max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;
+    padding:calc(28px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
+  }
+  .h-bar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .h-mark{
+    width:40px;height:40px;border-radius:50%;border:1px solid rgba(var(--ink-rgb),.22);
+    display:grid;place-items:center;font-size:11px;font-weight:600;letter-spacing:.1em;
+    color:var(--ink);padding-left:.1em;
+  }
+  .h-est{font-size:10.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+  .h-rule{height:1px;background:var(--line);margin-top:16px}
+
+  .h-hero{margin-top:28px}
+  .h-photo{margin:0 0 22px;border-radius:8px;overflow:hidden;aspect-ratio:3/2;background:rgba(var(--ink-rgb),.05)}
+  .h-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .h-eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);margin:0}
+  .h-name{
+    font-family:"Playfair Display",Georgia,serif;font-weight:500;
+    font-size:clamp(46px,13.4vw,68px);line-height:.96;letter-spacing:-.022em;margin:12px 0 0;
+  }
+  .h-tagline{margin:16px 0 0;font-size:15px;color:var(--muted)}
+  .h-detail{margin:9px 0 0;font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+  .h-actions{margin-top:28px;display:flex;flex-direction:column;gap:10px}
+  .h-btn{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    min-height:58px;padding:0 18px;border-radius:8px;font-size:15.5px;font-weight:600;
+    text-decoration:none;border:1.5px solid transparent;transition:transform .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .h-btn:active{transform:scale(.988)}
+  .h-btn-primary{background:var(--ink);color:var(--on-primary)}
+  .h-btn-secondary{background:transparent;color:var(--ink);border-color:rgba(var(--ink-rgb),.2);min-height:54px;font-size:15px}
+  .h-btn svg{opacity:.5}
+
+  .h-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+  .h-gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block}
+
+  .h-contact{margin-top:auto;padding-top:26px}
+  .h-contact-rule{height:1px;background:var(--line);margin-bottom:18px}
+  .h-label{font-size:10.5px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+  .h-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .h-chip{
+    display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:8px;
+    background:rgba(var(--ink-rgb),.05);border:1px solid rgba(var(--ink-rgb),.1);
+    text-decoration:none;font-size:14.5px;font-weight:600;
+  }
+  .h-note{margin:22px 0 0;font-size:12px;color:var(--muted)}
+
+  /* ================= CAFE LAYOUT ================= */
+  .cafe{max-width:560px;margin:0 auto;min-height:100dvh;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .c-hero{position:relative;height:56vh;min-height:330px;max-height:520px;overflow:hidden;background:#000}
+  .c-hero img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.94) brightness(.9)}
+  .c-hero:after{content:"";position:absolute;inset:0;background:rgba(26,15,8,.36)}
+  .c-hero-inner{position:absolute;left:20px;right:20px;bottom:20px;z-index:2;color:var(--bg)}
+  .c-kicker{font-family:Oswald,Inter,sans-serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.85;margin:0 0 8px}
+  .c-name{
+    font-family:Oswald,Inter,sans-serif;font-weight:600;text-transform:uppercase;
+    font-size:clamp(40px,12.4vw,60px);line-height:.92;letter-spacing:.005em;margin:0;
+  }
+  .c-lead{
+    margin:16px 20px 0;font-family:Oswald,Inter,sans-serif;font-weight:400;
+    font-size:15px;letter-spacing:.01em;color:rgba(var(--ink-rgb),.72);
+  }
+  .c-menu{margin:20px 20px 0;border-top:1px solid var(--line)}
+  .c-menu-row{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    padding:11px 0;border-bottom:1px solid var(--line);
+    font-family:Oswald,Inter,sans-serif;font-size:15px;letter-spacing:.02em;
+  }
+  .c-menu-row span:last-child{color:var(--accent);font-weight:500}
+  .c-today{margin:14px 20px 0;font-size:12px;letter-spacing:.02em;color:rgba(var(--ink-rgb),.6)}
+  .c-actions{margin:20px 20px 0;display:flex;flex-direction:column;gap:9px}
+  .c-btn{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 16px;
+    border-radius:8px;font-family:Oswald,Inter,sans-serif;font-size:15px;font-weight:500;
+    letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:1.5px solid transparent;
+  }
+  .c-btn-primary{background:var(--accent);color:var(--on-accent)}
+  .c-btn-secondary{background:transparent;color:var(--ink);border-color:rgba(var(--ink-rgb),.28);min-height:52px}
+  .c-btn svg{opacity:.6}
+  .c-foot{margin:22px 20px 0;padding-top:16px;border-top:1px solid var(--line)}
+  .c-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .c-chip{
+    display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:8px;
+    background:rgba(var(--ink-rgb),.06);border:1px solid rgba(var(--ink-rgb),.12);
+    text-decoration:none;font-size:14px;font-weight:600;
+  }
+  .c-meta{margin:14px 0 0;font-size:12px;line-height:1.7;color:rgba(var(--ink-rgb),.6)}
+
+  [hidden]{display:none!important}
 
   @media (prefers-reduced-motion:reduce){
     #intro{display:none}
-    .reveal,.intro-mark{animation:none!important;opacity:1!important;transform:none!important}
-    .intro-rule{width:72px;animation:none}
+    .reveal,.seq-hi,.seq-welcome,.seq-name{animation:none!important;opacity:1!important;transform:none!important}
   }
 </style>
 </head>
 <body>
 
 <div id="intro" aria-hidden="true">
-  <div class="intro-inner"><span class="intro-mark" id="mark"></span><i class="intro-rule"></i></div>
+  <span class="seq seq-hi">Hi</span>
+  <span class="seq seq-welcome">Welcome to</span>
+  <span class="seq seq-name" id="seqName"></span>
 </div>
 
-<main>
-  <div class="bar reveal d1">
-    <div class="mark" id="logo" hidden></div>
-    <div class="est" id="est"></div>
+<!-- ================= HOTEL ================= -->
+<main class="hotel" id="hotelView" hidden>
+  <div class="h-bar reveal d1">
+    <div class="h-mark" id="hMark"></div>
+    <div class="h-est" id="hEst"></div>
   </div>
-  <div class="bar-rule reveal d1"></div>
+  <div class="h-rule reveal d1"></div>
 
-  <div class="hero">
-    <figure class="hero-img reveal d2" id="heroImg" hidden><img id="heroImgEl" alt=""></figure>
-    <p class="eyebrow reveal d2">Welcome to</p>
-    <h1 class="reveal d3" id="name"></h1>
-    <p class="tagline reveal d4" id="tagline"></p>
-    <p class="detail reveal d4" id="detail"></p>
+  <div class="h-hero">
+    <figure class="h-photo reveal d2" id="hPhoto" hidden><img id="hPhotoImg" alt=""></figure>
+    <p class="h-eyebrow reveal d2">Welcome to</p>
+    <h1 class="h-name reveal d3" id="hName"></h1>
+    <p class="h-tagline reveal d4" id="hTagline"></p>
+    <p class="h-detail reveal d4" id="hDetail"></p>
   </div>
 
-  <div class="actions">
-    <a class="btn btn-primary reveal d5" id="review" href="#" target="_blank" rel="noopener">
+  <div class="h-actions">
+    <a class="h-btn h-btn-primary reveal d5" id="hReview" href="#" target="_blank" rel="noopener">
       <span>Leave a Google review</span>
-      <svg class="arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
-    <a class="btn btn-secondary reveal d6" id="website" href="#" target="_blank" rel="noopener">
+    <a class="h-btn h-btn-secondary reveal d6" id="hWebsite" href="#" target="_blank" rel="noopener">
       <span>Visit our website</span>
-      <svg class="arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
   </div>
 
-  <div class="gallery" id="gallery" hidden></div>
+  <div class="h-gallery reveal d7" id="hGallery" hidden></div>
 
-  <div class="contact reveal d7">
-    <div class="contact-rule"></div>
-    <p class="label">Talk to us</p>
-    <div class="row">
-      <a class="chip" id="wa" href="#" target="_blank" rel="noopener">
+  <div class="h-contact reveal d8">
+    <div class="h-contact-rule"></div>
+    <p class="h-label">Talk to us</p>
+    <div class="h-row">
+      <a class="h-chip" id="hWa" href="#" target="_blank" rel="noopener">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.3 11.7a8.3 8.3 0 0 1-12.2 7.3L4 20.2l1.2-4A8.3 8.3 0 1 1 20.3 11.7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="9" cy="11.8" r="1" fill="currentColor"/><circle cx="12.2" cy="11.8" r="1" fill="currentColor"/><circle cx="15.4" cy="11.8" r="1" fill="currentColor"/></svg>
         WhatsApp
       </a>
-      <a class="chip" id="call" href="#">
+      <a class="h-chip" id="hCall" href="#">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.3 4.5h3l1.4 3.4-1.9 1.4a11 11 0 0 0 5.9 5.9l1.4-1.9 3.4 1.4v3a1.8 1.8 0 0 1-2 1.8A15.4 15.4 0 0 1 4.5 6.5a1.8 1.8 0 0 1 1.8-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
         Call
       </a>
     </div>
-    <p class="note reveal d8" id="note"></p>
+    <p class="h-note reveal d8" id="hNote"></p>
+  </div>
+</main>
+
+<!-- ================= CAFE ================= -->
+<main class="cafe" id="cafeView" hidden>
+  <header class="c-hero" id="cHero">
+    <img id="cHeroImg" alt="">
+    <div class="c-hero-inner">
+      <p class="c-kicker" id="cKicker"></p>
+      <h1 class="c-name" id="cName"></h1>
+    </div>
+  </header>
+
+  <p class="c-lead" id="cLead"></p>
+  <div class="c-menu" id="cMenu"></div>
+  <p class="c-today" id="cToday" hidden></p>
+
+  <div class="c-actions">
+    <a class="c-btn c-btn-primary" id="cReview" href="#" target="_blank" rel="noopener">
+      <span>Leave a Google review</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a class="c-btn c-btn-secondary" id="cWebsite" href="#" target="_blank" rel="noopener">
+      <span>Visit our website</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+
+  <div class="c-foot">
+    <div class="c-row">
+      <a class="c-chip" id="cWa" href="#" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.3 11.7a8.3 8.3 0 0 1-12.2 7.3L4 20.2l1.2-4A8.3 8.3 0 1 1 20.3 11.7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="9" cy="11.8" r="1" fill="currentColor"/><circle cx="12.2" cy="11.8" r="1" fill="currentColor"/><circle cx="15.4" cy="11.8" r="1" fill="currentColor"/></svg>
+        WhatsApp
+      </a>
+      <a class="c-chip" id="cCall" href="#">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.3 4.5h3l1.4 3.4-1.9 1.4a11 11 0 0 0 5.9 5.9l1.4-1.9 3.4 1.4v3a1.8 1.8 0 0 1-2 1.8A15.4 15.4 0 0 1 4.5 6.5a1.8 1.8 0 0 1 1.8-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Call
+      </a>
+    </div>
+    <p class="c-meta" id="cMeta"></p>
   </div>
 </main>
 
@@ -245,7 +299,7 @@ const CLIENT = {
     if (h.length === 3) h = h.replace(/./g, function(m){ return m + m; });
     return [parseInt(h.substr(0,2),16), parseInt(h.substr(2,2),16), parseInt(h.substr(4,2),16)];
   }
-  function luminance(v){
+  function lum(v){
     var a = v.map(function(x){ x = x/255; return x <= 0.03928 ? x/12.92 : Math.pow((x+0.055)/1.055, 2.4); });
     return 0.2126*a[0] + 0.7152*a[1] + 0.0722*a[2];
   }
@@ -257,39 +311,65 @@ const CLIENT = {
   root.style.setProperty('--accent', c.accentColor);
   root.style.setProperty('--ink-rgb', ink.join(','));
   root.style.setProperty('--accent-rgb', accent.join(','));
-  root.style.setProperty('--on-primary', luminance(ink) > 0.55 ? c.backgroundColor : '#FFFFFF');
+  root.style.setProperty('--on-primary', lum(ink) > 0.55 ? c.backgroundColor : '#FFFFFF');
+  root.style.setProperty('--on-accent', lum(accent) > 0.55 ? c.backgroundColor : '#FFFFFF');
 
-  var themeColor = $('themeColor');
-  if (themeColor) themeColor.setAttribute('content', c.backgroundColor);
-
+  var tc = $('themeColor'); if (tc) tc.setAttribute('content', c.backgroundColor);
+  document.body.setAttribute('data-layout', c.layout);
   document.title = c.name;
-  $('mark').textContent = c.initials;
-  $('name').textContent = c.name;
-  $('tagline').textContent = c.tagline;
-  $('detail').textContent = c.detail || '';
-  $('note').textContent = c.note || '';
+  $('seqName').textContent = c.name;
 
-  if (c.initials) { var logo = $('logo'); logo.textContent = c.initials; logo.hidden = false; }
-  if (c.established) $('est').textContent = 'Est. ' + c.established;
+  var waHref = 'https://wa.me/' + c.whatsapp + '?text=' + encodeURIComponent(c.whatsappMsg);
 
-  if (c.heroImage) {
-    var fig = $('heroImg'), img = $('heroImgEl');
-    img.src = c.heroImage; img.alt = c.name; fig.hidden = false;
-  }
-  if (c.gallery && c.gallery.length) {
-    var g = $('gallery');
-    c.gallery.forEach(function(src){
-      var im = document.createElement('img');
-      im.src = src; im.alt = c.name; im.loading = 'lazy';
-      g.appendChild(im);
+  if (c.layout === 'cafe') {
+    $('cafeView').hidden = false;
+    var hero = $('cHero');
+    if (c.heroImage) { $('cHeroImg').src = c.heroImage; $('cHeroImg').alt = c.name; }
+    else { hero.hidden = true; }
+    $('cKicker').textContent = c.tagline || '';
+    $('cName').textContent = c.name;
+    $('cLead').textContent = c.detail || '';
+    var menu = $('cMenu');
+    (c.menu || []).forEach(function(item){
+      var row = document.createElement('div');
+      row.className = 'c-menu-row';
+      var a = document.createElement('span'); a.textContent = item.name;
+      var b = document.createElement('span'); b.textContent = item.price;
+      row.appendChild(a); row.appendChild(b); menu.appendChild(row);
     });
-    g.hidden = false;
+    if (!c.menu || !c.menu.length) menu.hidden = true;
+    if (c.today) { $('cToday').textContent = c.today; $('cToday').hidden = false; }
+    $('cReview').href = c.reviewUrl;
+    $('cWebsite').href = c.websiteUrl;
+    $('cWa').href = waHref;
+    $('cCall').href = 'tel:' + c.phone;
+    var meta = [];
+    if (c.address) meta.push(c.address);
+    if (c.hours) meta.push(c.hours);
+    $('cMeta').textContent = meta.join(' · ');
+  } else {
+    $('hotelView').hidden = false;
+    $('hMark').textContent = c.initials;
+    if (c.established) $('hEst').textContent = 'Est. ' + c.established;
+    if (c.heroImage) { $('hPhotoImg').src = c.heroImage; $('hPhotoImg').alt = c.name; $('hPhoto').hidden = false; }
+    $('hName').textContent = c.name;
+    $('hTagline').textContent = c.tagline;
+    $('hDetail').textContent = c.detail || '';
+    $('hNote').textContent = c.note || '';
+    if (c.gallery && c.gallery.length) {
+      var g = $('hGallery');
+      c.gallery.forEach(function(src){
+        var im = document.createElement('img');
+        im.src = src; im.alt = c.name; im.loading = 'lazy';
+        g.appendChild(im);
+      });
+      g.hidden = false;
+    }
+    $('hReview').href = c.reviewUrl;
+    $('hWebsite').href = c.websiteUrl;
+    $('hWa').href = waHref;
+    $('hCall').href = 'tel:' + c.phone;
   }
-
-  $('review').href  = c.reviewUrl;
-  $('website').href = c.websiteUrl;
-  $('wa').href      = 'https://wa.me/' + c.whatsapp + '?text=' + encodeURIComponent(c.whatsappMsg);
-  $('call').href    = 'tel:' + c.phone;
 })();
 </script>
 </body>
