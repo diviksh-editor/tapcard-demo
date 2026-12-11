@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bachelors Cafe</title>
+<meta name="theme-color" content="#1B120C">
+<style>
+/* ============================================================
+   PALETTE — swap these three and the whole site follows.
+   ============================================================ */
+:root{
+  --base:   #1B120C;
+  --text:   #F4E7D3;
+  --accent: #C6FF3D;
+
+  --dim:    color-mix(in srgb, var(--text) 55%, var(--base));
+  --line:   color-mix(in srgb, var(--text) 16%, var(--base));
+  --card:   color-mix(in srgb, var(--text) 7%, var(--base));
+  --serif:  "Times New Roman", Georgia, serif;
+  --sans:   -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--base);color:var(--text);font-family:var(--sans);
+  overflow:hidden;
+}
+.stage{
+  position:fixed;inset:0;display:none;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 22px) 22px calc(env(safe-area-inset-bottom) + 22px);
+  overflow-y:auto;overscroll-behavior:contain;
+}
+.stage.on{display:flex}
+@media (min-width:520px){
+  .stage{max-width:430px;margin:0 auto;left:0;right:0}
+}
+
+/* ---------- 1. HI ---------- */
+#s-hi{align-items:center;justify-content:center;gap:14px;cursor:pointer}
+.hand{width:118px;height:148px;transform-origin:50% 92%;
+  animation:wave 1.05s cubic-bezier(.36,.07,.19,.97) infinite alternate}
+.hand svg{width:100%;height:100%;display:block}
+@keyframes wave{from{transform:rotate(-16deg)}to{transform:rotate(14deg)}}
+.hi{
+  font-family:var(--sans);font-weight:800;letter-spacing:-.06em;line-height:.86;
+  font-size:clamp(92px,30vw,132px);margin:0;
+}
+.hi span{display:inline-block;opacity:0;transform:translateY(26px) scale(.92);
+  animation:pop .5s cubic-bezier(.2,.9,.2,1) forwards}
+.hi span:nth-child(1){animation-delay:.12s}
+.hi span:nth-child(2){animation-delay:.24s}
+@keyframes pop{to{opacity:1;transform:translateY(0) scale(1)}}
+.hi-rule{height:6px;width:0;background:var(--accent);border-radius:6px;margin-top:10px;
+  animation:swipe .55s cubic-bezier(.6,0,.2,1) .55s forwards}
+@keyframes swipe{to{width:112px}}
+.tap-hint{margin-top:26px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);
+  animation:fade 1s ease 1.1s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- 2. WELCOME ---------- */
+#s-welcome{justify-content:center;gap:0}
+.wel-eyebrow{font-size:11.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--accent);
+  overflow:hidden;margin:0 0 18px}
+.wel-eyebrow span{display:block;transform:translateY(120%);animation:riseIn .7s cubic-bezier(.2,.85,.2,1) .1s forwards}
+.wel-name{font-family:var(--sans);font-weight:800;letter-spacing:-.045em;line-height:.9;
+  font-size:clamp(52px,16.5vw,72px);margin:0}
+.wel-name .l{display:block;overflow:hidden}
+.wel-name .l i{display:block;font-style:normal;transform:translateY(105%);
+  animation:riseIn .8s cubic-bezier(.2,.85,.2,1) forwards}
+.wel-name .l:nth-child(1) i{animation-delay:.28s}
+.wel-name .l:nth-child(2) i{animation-delay:.4s}
+@keyframes riseIn{to{transform:translateY(0)}}
+.wel-sub{margin:20px 0 0;font-size:13.5px;line-height:1.55;color:var(--dim);max-width:30ch;
+  opacity:0;animation:fade .8s ease 1s forwards}
+.wel-tags{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;opacity:0;animation:fade .8s ease 1.25s forwards}
+.wel-tags b{font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--text)}
+
+/* ---------- 3. MENU ---------- */
+#s-menu{padding-top:calc(env(safe-area-inset-top) + 16px)}
+.brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.brand b{font-weight:800;letter-spacing:-.02em;font-size:15px}
+.brand b i{font-style:normal;color:var(--accent)}
+.brand span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:9px 0;margin:0 -22px 18px}
+.marquee div{display:flex;gap:26px;white-space:nowrap;animation:slide 18s linear infinite;will-change:transform}
+.marquee span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.marquee span em{font-style:normal;color:var(--accent)}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.menu-title{font-weight:800;letter-spacing:-.04em;line-height:.94;font-size:clamp(34px,10vw,42px);margin:0 0 4px}
+.menu-note{font-size:12.5px;color:var(--dim);margin:0 0 18px}
+.cats{display:flex;flex-direction:column;gap:0;margin:0 -4px}
+.cat{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;
+  border-top:1px solid var(--line);color:var(--text);padding:17px 4px;font:inherit;cursor:pointer;
+  opacity:0;transform:translateY(14px);animation:rowIn .5s cubic-bezier(.2,.85,.2,1) forwards;
+}
+.cat:last-child{border-bottom:1px solid var(--line)}
+@keyframes rowIn{to{opacity:1;transform:none}}
+.cat .n{font-size:11px;letter-spacing:.16em;color:var(--accent);width:26px;flex:none}
+.cat .t{font-size:21px;font-weight:700;letter-spacing:-.02em;flex:1}
+.cat .t i{display:block;font-style:normal;font-size:11.5px;font-weight:400;letter-spacing:.04em;color:var(--dim);margin-top:3px}
+.cat .a{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;
+  transition:background .2s,border-color .2s,transform .2s}
+.cat .a svg{width:11px;height:11px}
+.cat:active .a{background:var(--accent);border-color:var(--accent);transform:rotate(45deg)}
+.cat:active .a svg path{stroke:var(--base)}
+
+/* ---------- 4. CATEGORY ---------- */
+.cat-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.back{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;
+  flex:none;cursor:pointer}
+.back svg{width:12px;height:12px}
+.back:active{background:var(--card)}
+.cat-kicker{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.cat-title{font-weight:800;letter-spacing:-.045em;line-height:.92;font-size:clamp(40px,12.5vw,54px);margin:12px 0 18px}
+.items{display:flex;flex-direction:column}
+.item{
+  display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:none;border:0;
+  border-top:1px solid var(--line);padding:15px 2px;color:var(--text);font:inherit;cursor:pointer;
+  opacity:0;transform:translateY(12px);animation:rowIn .45s cubic-bezier(.2,.85,.2,1) forwards;
+}
+.item:last-child{border-bottom:1px solid var(--line)}
+.item .nm{flex:1}
+.item .nm b{display:block;font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+.item .nm i{display:block;font-style:normal;font-size:12px;color:var(--dim);margin-top:3px;line-height:1.45}
+.item .pr{font-size:15px;font-weight:700;color:var(--accent);flex:none;padding-top:2px}
+.item:active{background:var(--card)}
+
+/* ---------- 5. ITEM ---------- */
+#s-item{padding-top:calc(env(safe-area-inset-top) + 14px)}
+.item-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.item-crumb{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.art{height:270px;display:grid;place-items:center;margin:4px 0 6px;position:relative}
+.art svg{width:262px;height:262px;overflow:visible}
+.item-name{font-weight:800;letter-spacing:-.045em;line-height:.92;font-size:clamp(38px,12vw,50px);margin:6px 0 10px}
+.item-desc{font-size:13.5px;line-height:1.6;color:var(--dim);margin:0 0 16px;max-width:34ch}
+.item-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.price{font-size:19px;font-weight:800;color:var(--accent);letter-spacing:-.01em}
+.chip{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+  border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+.also{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
+.also p{margin:0;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.also .row{display:flex;gap:8px;flex-wrap:wrap}
+.also .row button{background:none;border:1px solid var(--line);border-radius:999px;color:var(--text);
+  font:inherit;font-size:12px;padding:9px 13px;cursor:pointer}
+.also .row button:active{background:var(--card)}
+.pager{display:flex;gap:10px;margin-top:auto}
+.pager button{flex:1;background:none;border:1px solid var(--line);border-radius:12px;color:var(--text);
+  font:inherit;font-size:12.5px;letter-spacing:.06em;padding:13px 10px;cursor:pointer}
+.pager button:active{background:var(--card)}
+.pager .next{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- art motion ---------- */
+.plate{transform-origin:50% 50%;animation:plateIn .6s cubic-bezier(.2,.9,.2,1) both}
+@keyframes plateIn{from{opacity:0;transform:scale(.72) rotate(-14deg)}to{opacity:1;transform:none}}
+.pop{animation:artPop .5s cubic-bezier(.2,.9,.2,1) both}
+@keyframes artPop{from{opacity:0;transform:translateY(16px) scale(.8)}to{opacity:1;transform:none}}
+.d1{animation-delay:.12s}.d2{animation-delay:.22s}.d3{animation-delay:.32s}.d4{animation-delay:.42s}.d5{animation-delay:.52s}
+.steam path{stroke:var(--text);stroke-width:3;fill:none;opacity:.5;stroke-linecap:round;
+  stroke-dasharray:26 40;animation:steam 2.6s linear infinite}
+.steam path:nth-child(2){animation-delay:.5s}
+.steam path:nth-child(3){animation-delay:1s}
+@keyframes steam{from{stroke-dashoffset:66;transform:translateY(4px)}to{stroke-dashoffset:-26;transform:translateY(-6px)}}
+.bub circle{fill:var(--text);opacity:.35;animation:bub 2.4s ease-in-out infinite}
+.bub circle:nth-child(2){animation-delay:.6s}
+.bub circle:nth-child(3){animation-delay:1.2s}
+@keyframes bub{0%{transform:translateY(6px);opacity:0}35%{opacity:.5}100%{transform:translateY(-22px);opacity:0}}
+.swirl{stroke:var(--text);stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:150;
+  animation:draw 1.1s ease .25s both}
+@keyframes draw{from{stroke-dashoffset:150}to{stroke-dashoffset:0}}
+.spin{transform-origin:50% 50%;animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:bob 2.2s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.wob{transform-origin:50% 100%;animation:wob 2.4s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.drop{animation:drop .55s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;animation-iteration-count:1!important}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. HI -->
+<section class="stage" id="s-hi">
+  <div class="hand" aria-hidden="true">
+    <svg viewBox="0 0 120 150">
+      <g fill="var(--accent)">
+        <rect x="40" y="58" width="46" height="52" rx="22"/>
+        <rect x="41" y="14" width="15" height="56" rx="7.5"/>
+        <rect x="59" y="6"  width="15" height="64" rx="7.5"/>
+        <rect x="77" y="12" width="15" height="58" rx="7.5"/>
+        <rect x="94" y="26" width="14" height="44" rx="7"/>
+        <rect x="20" y="66" width="16" height="44" rx="8" transform="rotate(-22 28 88)"/>
+      </g>
+      <rect x="46" y="86" width="34" height="7" rx="3.5" fill="var(--base)" opacity=".18"/>
+    </svg>
+  </div>
+  <h1 class="hi"><span>H</span><span>i</span></h1>
+  <div class="hi-rule"></div>
+  <p class="tap-hint">Tap to come in</p>
+</section>
+
+<!-- 2. WELCOME -->
+<section class="stage" id="s-welcome">
+  <p class="wel-eyebrow"><span>Welcome to</span></p>
+  <h2 class="wel-name"><span class="l"><i>Bachelors</i></span><span class="l"><i>Cafe</i></span></h2>
+  <p class="wel-sub">Coffee, pasta and late plates in Nanakheda. Open till 11:30, every night.</p>
+  <div class="wel-tags"><b>Ujjain</b><b>Since 2019</b><b>Open till 11:30</b></div>
+</section>
+
+<!-- 3. MENU -->
+<section class="stage" id="s-menu">
+  <div class="brand"><b>Bachelors<i>.</i></b><span>Menu</span></div>
+  <div class="marquee" aria-hidden="true">
+    <div id="mq"></div>
+  </div>
+  <h2 class="menu-title">What are we<br>eating?</h2>
+  <p class="menu-note">Tap a counter to open it.</p>
+  <div class="cats" id="cats"></div>
+</section>
+
+<!-- 4. CATEGORY -->
+<section class="stage" id="s-cat">
+  <div class="cat-head">
+    <button class="back" data-go="menu" aria-label="Back">
+      <svg viewBox="0 0 12 12"><path d="M7.5 1.5 3 6l4.5 4.5" stroke="var(--text)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="cat-kicker" id="cat-kicker">Counter</span>
+  </div>
+  <h2 class="cat-title" id="cat-title">Coffee</h2>
+  <div class="items" id="items"></div>
+</section>
+
+<!-- 5. ITEM -->
+<section class="stage" id="s-item">
+  <div class="item-top">
+    <button class="back" data-go="cat" aria-label="Back">
+      <svg viewBox="0 0 12 12"><path d="M7.5 1.5 3 6l4.5 4.5" stroke="var(--text)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="item-crumb" id="item-crumb">Coffee</span>
+  </div>
+  <div class="art" id="art"></div>
+  <h2 class="item-name" id="item-name">Cappuccino</h2>
+  <p class="item-desc" id="item-desc"></p>
+  <div class="item-meta">
+    <span class="price" id="item-price">₹160</span>
+    <span class="chip" id="item-chip">Fresh brewed</span>
+  </div>
+  <div class="also" id="also"></div>
+  <div class="pager">
+    <button id="prev">Previous</button>
+    <button class="next" id="next">Next item</button>
+  </div>
+</section>
+
+<script>
+/* ============================================================
+   MENU DATA — edit here. Prices are demo values.
+   ============================================================ */
+var MENU = [
+  { id:'coffee', name:'Coffee', note:'All day, from 8 am', items:[
+    { n:'Espresso',        p:120, d:'Double shot, 30 ml. Straight up, no milk.',            k:'coffee', c:'Single origin' },
+    { n:'Cappuccino',      p:160, d:'Equal parts espresso, steamed milk and foam.',          k:'coffee', c:'House favourite' },
+    { n:'Cold Coffee',     p:180, d:'Blended with ice, milk and a little sugar. Thick.',     k:'coffee', c:'Most ordered' },
+    { n:'Hazelnut Latte',  p:190, d:'Roasted hazelnut syrup under a long milk pour.',        k:'coffee', c:'Sweet' },
+    { n:'Mocha',           p:200, d:'Espresso, dark cocoa and milk. Whipped on top.',        k:'coffee', c:'Rich' },
+    { n:'Filter Coffee',   p:110, d:'South Indian style, poured tall between two tumblers.', k:'coffee', c:'Classic' }
+  ]},
+  { id:'shakes', name:'Shakes & Coolers', note:'Cold things', items:[
+    { n:'Oreo Shake',      p:220, d:'Crushed Oreo through vanilla ice cream and milk.',      k:'shake', c:'Thick' },
+    { n:'KitKat Shake',    p:230, d:'Chocolate wafer blended in, chocolate sauce on the glass.', k:'shake', c:'Thick' },
+    { n:'Blue Lagoon',     p:150, d:'Blue curacao mix, lemon and soda over crushed ice.',    k:'shake', c:'Fizzy' },
+    { n:'Virgin Mojito',   p:140, d:'Lime, mint and soda, muddled to order.',                k:'shake', c:'Fizzy' },
+    { n:'Cold Brew Tonic', p:190, d:'Slow steeped cold brew, tonic and an orange peel.',     k:'shake', c:'Bitter' }
+  ]},
+  { id:'starters', name:'Starters', note:'To share, or not', items:[
+    { n:'Peri Peri Fries',  p:160, d:'Skin-on fries, peri peri dust, garlic mayo on the side.', k:'fries', c:'Spicy' },
+    { n:'Cheese Garlic Bread', p:180, d:'Toasted baguette, garlic butter, mozzarella pull.',  k:'starter', c:'Vegetarian' },
+    { n:'Veg Spring Rolls', p:170, d:'Six rolls, cabbage and carrot, sweet chilli dip.',      k:'starter', c:'Crisp' },
+    { n:'Chilli Paneer',    p:210, d:'Paneer tossed in a chilli-soy glaze with peppers.',      k:'starter', c:'Spicy' },
+    { n:'Corn Cheese Nuggets', p:190, d:'Sweetcorn and cheese, crumbed and fried.',            k:'starter', c:'Vegetarian' }
+  ]},
+  { id:'italian', name:'Italian', note:'Pasta and pizza, made to order', items:[
+    { n:'Alfredo Pasta',   p:280, d:'Penne in cream, parmesan and cracked pepper.',           k:'pasta', c:'Creamy' },
+    { n:'Arrabbiata Pasta',p:260, d:'Tomato, garlic and chilli. Penne or spaghetti.',         k:'pasta', c:'Spicy' },
+    { n:'Pesto Pasta',     p:290, d:'Basil, pine nut and olive oil, tossed warm.',            k:'pasta', c:'Vegetarian' },
+    { n:'Margherita Pizza',p:300, d:'San Marzano tomato, mozzarella, basil. 10 inch.',        k:'pizza', c:'Classic' },
+    { n:'Farmhouse Pizza', p:360, d:'Onion, capsicum, corn, mushroom, extra cheese.',         k:'pizza', c:'Loaded' }
+  ]},
+  { id:'burgers', name:'Burgers & Sandwiches', note:'Between bread', items:[
+    { n:'Classic Veg Burger',  p:150, d:'Patty, lettuce, tomato, house mayo, sesame bun.',    k:'burger', c:'Classic' },
+    { n:'Cheese Burst Burger', p:190, d:'Double cheese, jalapeno and a smoky sauce.',          k:'burger', c:'Loaded' },
+    { n:'Paneer Tikka Sandwich', p:180, d:'Grilled paneer, mint chutney, pressed on a grill.', k:'sandwich', c:'Grilled' },
+    { n:'Club Sandwich',       p:200, d:'Three layers, cheese, cucumber, tomato, fries.',       k:'sandwich', c:'Triple deck' }
+  ]},
+  { id:'desserts', name:'Desserts', note:'Last course', items:[
+    { n:'Choco Lava Cake',   p:180, d:'Warm centre, vanilla scoop on the side.',              k:'dessert', c:'Warm' },
+    { n:'Brownie & Ice Cream', p:200, d:'Walnut brownie, vanilla, chocolate sauce.',           k:'dessert', c:'Warm' },
+    { n:'Cheesecake',        p:220, d:'Baked New York style, berry compote.',                 k:'dessert', c:'Chilled' },
+    { n:'Tiramisu',          p:240, d:'Coffee soaked sponge, mascarpone, cocoa dust.',        k:'dessert', c:'Chilled' }
+  ]}
+];
+
+/* ---------- art: one animated illustration per kind ---------- */
+var A = 'var(--accent)', T = 'var(--text)', L = 'color-mix(in srgb, var(--text) 22%, var(--base))';
+function art(kind){
+  var s = 'fill="none" stroke="' + T + '" stroke-width="4" stroke-linecap="round"';
+  switch(kind){
+    case 'coffee': return '<svg viewBox="0 0 200 200">'
+      + '<g class="plate">'
+      + '<ellipse cx="100" cy="158" rx="66" ry="12" fill="' + L + '" opacity=".5"/>'
+      + '<path d="M56 88 h84 l-8 52 a18 18 0 0 1 -18 15 h-32 a18 18 0 0 1 -18 -15 z" fill="' + A + '"/>'
+      + '<path d="M140 96 h10 a18 18 0 0 1 0 36 h-12" ' + s + '/>'
+      + '<ellipse cx="98" cy="88" rx="42" ry="9" fill="' + T + '" opacity=".22"/>'
+      + '</g>'
+      + '<g class="steam">'
+      + '<path d="M78 74 c-8 -12 6 -16 -2 -28"/>'
+      + '<path d="M98 72 c-8 -14 8 -18 0 -30"/>'
+      + '<path d="M118 74 c-8 -12 6 -16 -2 -28"/>'
+      + '</g></svg>';
+    case 'shake': return '<svg viewBox="0 0 200 200">'
+      + '<g class="plate">'
+      + '<path d="M66 74 h68 l-9 76 a14 14 0 0 1 -14 12 h-22 a14 14 0 0 1 -14 -12 z" fill="' + A + '"/>'
+      + '<ellipse cx="100" cy="74" rx="34" ry="8" fill="' + T + '" opacity=".25"/>'
+      + '<rect x="104" y="34" width="9" height="46" rx="4.5" fill="' + T + '" transform="rotate(12 108 57)"/>'
+      + '<circle cx="100" cy="66" r="9" fill="' + T + '" opacity=".5"/>'
+      + '</g>'
+      + '<g class="bub"><circle cx="88" cy="120" r="4"/><circle cx="104" cy="132" r="3"/><circle cx="96" cy="108" r="2.5"/></g></svg>';
+    case 'pasta': return '<svg viewBox="0 0 200 200">'
+      + '<g class="plate">'
+      + '<ellipse cx="100" cy="118" rx="86" ry="60" fill="' + L + '"/>'
+      + '<ellipse cx="100" cy="118" rx="86" ry="60" fill="none" stroke="' + A + '" stroke-width="5" opacity=".55"/>'
+      + '<ellipse cx="100" cy="116" rx="64" ry="42" fill="' + T + '" opacity=".08"/>'
+      + '<path class="swirl" d="M52 120 c6 -26 96 -26 96 2 c0 26 -78 26 -78 3 c0 -20 58 -20 58 1" stroke="' + A + '" stroke-width="12"/>'
+      + '<path class="swirl d2" d="M62 106 c16 -16 60 -18 80 -3" stroke="' + T + '" stroke-width="6" opacity=".5"/>'
+      + '<circle class="pop d2" cx="120" cy="96" r="9" fill="' + A + '"/>'
+      + '<circle class="pop d3" cx="74" cy="130" r="8" fill="' + A + '" opacity=".9"/>'
+      + '<ellipse class="pop d4" cx="106" cy="86" rx="10" ry="5" fill="' + T + '" opacity=".75"/>'
+      + '<path d="M144 78 l18 -22 M154 92 l20 -18" stroke="' + T + '" stroke-width="5" opacity=".6" stroke-linecap="round"/>'
+      + '</g></svg>';
+    case 'pizza': return '<svg viewBox="0 0 200 200">'
+      + '<g class="plate"><g class="spin" style="animation-duration:14s">'
+      + '<circle cx="100" cy="104" r="68" fill="' + A + '"/>'
+      + '<circle cx="100" cy="104" r="58" fill="' + T + '" opacity=".14"/>'
+      + '<circle cx="78" cy="88" r="9" fill="' + T + '" opacity=".55"/>'
+      + '<circle cx="120" cy="96" r="8" fill="' + T + '" opacity=".55"/>'
+      + '<circle cx="96" cy="126" r="9" fill="' + T + '" opacity=".55"/>'
+      + '<path d="M100 36 v136 M32 104 h136 M52 56 l96 96 M148 56 l-96 96" stroke="' + L + '" stroke-width="3" opacity=".7"/>'
+      + '</g></g></svg>';
+    case 'burger': return '<svg viewBox="0 0 200 200">'
+      + '<g class="plate">'
+      + '<path class="drop d1" d="M56 82 a44 34 0 0 1 88 0 z" fill="' + A + '"/>'
+      + '<path class="drop d2" d="M54 90 h92 v10 a6 6 0 0 1 -6 6 h-80 a6 6 0 0 1 -6 -6 z" fill="' + T + '" opacity=".35"/>'
+      + '<rect class="drop d3" x="58" y="106" width="84" height="16" rx="8" fill="' + T + '" opacity=".6"/>'
+      + '<path class="drop d4" d="M56 126 h88 v10 a8 8 0 0 1 -8 8 h-72 a8 8 0 0 1 -8 -8 z" fill="' + A + '"/>'
+      + '</g></svg>';
+    case 'sandwich': return '<svg viewBox="0 0 200 200">'
+      + '<g class="plate">'
+      + '<path d="M46 96 l52 -44 l52 44 z" fill="' + A + '"/>'
+      + '<rect x="50" y="96" width="100" height="12" rx="6" fill="' + T + '" opacity=".3"/>'
+      + '<rect x="50" y="108" width="100" height="12" rx="6" fill="' + T + '" opacity=".55"/>'
+      + '<path d="M46 120 l52 44 l52 -44 z" fill="' + A + '"/>'
+      + '</g></svg>';
+    case 'fries': return '<svg viewBox="0 0 200 200">'
+      + '<g class="plate">'
+      + '<g class="wob">'
+      + '<rect x="74" y="46" width="12" height="76" rx="6" fill="' + A + '"/>'
+      + '<rect x="92" y="36" width="12" height="86" rx="6" fill="' + A + '"/>'
+      + '<rect x="110" y="44" width="12" height="78" rx="6" fill="' + A + '"/>'
+      + '<rect x="126" y="56" width="11" height="66" rx="5.5" fill="' + A + '"/>'
+      + '</g>'
+      + '<path d="M66 92 h72 l-10 62 a12 12 0 0 1 -12 10 h-28 a12 12 0 0 1 -12 -10 z" fill="' + T + '" opacity=".25"/>'
+      + '</g></svg>';
+    case 'starter': return '<svg viewBox="0 0 200 200">'
+      + '<g class="plate">'
+      + '<ellipse cx="100" cy="130" rx="72" ry="42" fill="' + L + '"/>'
+      + '<circle class="pop d1" cx="80" cy="118" r="17" fill="' + A + '"/>'
+      + '<circle class="pop d2" cx="112" cy="108" r="14" fill="' + A + '" opacity=".85"/>'
+      + '<circle class="pop d3" cx="104" cy="136" r="15" fill="' + A + '" opacity=".7"/>'
+      + '<path class="pop d4" d="M60 100 l16 -18" stroke="' + T + '" stroke-width="3" opacity=".5"/>'
+      + '</g></svg>';
+    default: return '<svg viewBox="0 0 200 200">'
+      + '<g class="plate">'
+      + '<ellipse cx="100" cy="158" rx="72" ry="13" fill="' + L + '"/>'
+      + '<path class="drop d1" d="M62 152 v-34 a38 20 0 0 1 76 0 v34 z" fill="' + A + '"/>'
+      + '<path class="drop d2" d="M62 132 h76 v9 h-76 z" fill="' + T + '" opacity=".45"/>'
+      + '<ellipse class="drop d3" cx="100" cy="118" rx="38" ry="19" fill="' + T + '" opacity=".22"/>'
+      + '<circle class="pop d4 bob" cx="100" cy="104" r="12" fill="' + T + '" opacity=".85"/>'
+      + '<path class="pop d4" d="M100 92 c2 -10 8 -14 15 -14" stroke="' + T + '" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/>'
+      + '</g></svg>';
+  }
+}
+
+/* ---------- stage machine ---------- */
+var stageEls = { hi:document.getElementById('s-hi'), welcome:document.getElementById('s-welcome'),
+                 menu:document.getElementById('s-menu'), cat:document.getElementById('s-cat'), item:document.getElementById('s-item') };
+var current = 'hi', catId = MENU[0].id, itemIdx = 0;
+function show(name){
+  Object.keys(stageEls).forEach(function(k){ stageEls[k].classList.toggle('on', k === name); });
+  current = name;
+  var el = stageEls[name]; if (el) el.scrollTop = 0;
+}
+
+/* marquee */
+(function(){
+  var bits = ['Open till 11:30','Nanakheda, Ujjain','Coffee','Pasta','Pizza','Shakes','No booking needed','Cash · UPI · Cards'];
+  var html = bits.map(function(b){ return '<span>' + b + ' <em>/</em></span>'; }).join('');
+  document.getElementById('mq').innerHTML = html + html;
+})();
+
+/* category list */
+(function(){
+  var box = document.getElementById('cats');
+  MENU.forEach(function(c, i){
+    var b = document.createElement('button');
+    b.className = 'cat';
+    b.style.animationDelay = (0.08 + i * 0.07) + 's';
+    b.innerHTML = '<span class="n">0' + (i+1) + '</span>'
+      + '<span class="t">' + c.name + '<i>' + c.note + ' · ' + c.items.length + ' items</i></span>'
+      + '<span class="a"><svg viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6" stroke="var(--text)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    b.addEventListener('click', function(){ openCat(c.id); });
+    box.appendChild(b);
+  });
+})();
+
+function getCat(id){ for (var i=0;i<MENU.length;i++) if (MENU[i].id === id) return MENU[i]; return MENU[0]; }
+
+function openCat(id){
+  catId = id;
+  var c = getCat(id);
+  document.getElementById('cat-kicker').textContent = 'Counter ' + ('0' + (MENU.indexOf(c)+1)).slice(-2);
+  document.getElementById('cat-title').textContent = c.name;
+  var box = document.getElementById('items');
+  box.innerHTML = '';
+  c.items.forEach(function(it, i){
+    var b = document.createElement('button');
+    b.className = 'item';
+    b.style.animationDelay = (0.06 + i * 0.05) + 's';
+    b.innerHTML = '<span class="nm"><b>' + it.n + '</b><i>' + it.d + '</i></span><span class="pr">₹' + it.p + '</span>';
+    b.addEventListener('click', function(){ openItem(i); });
+    box.appendChild(b);
+  });
+  show('cat');
+}
+
+function openItem(i){
+  var c = getCat(catId);
+  itemIdx = (i + c.items.length) % c.items.length;
+  var it = c.items[itemIdx];
+  document.getElementById('item-crumb').textContent = c.name;
+  document.getElementById('item-name').textContent = it.n;
+  document.getElementById('item-desc').textContent = it.d;
+  document.getElementById('item-price').textContent = '₹' + it.p;
+  document.getElementById('item-chip').textContent = it.c;
+  var artBox = document.getElementById('art');
+  artBox.innerHTML = art(it.k);
+  var also = document.getElementById('also');
+  also.innerHTML = '<p>Also in ' + c.name + '</p><div class="row"></div>';
+  var row = also.querySelector('.row');
+  c.items.forEach(function(o, oi){
+    if (oi === itemIdx) return;
+    var b = document.createElement('button');
+    b.textContent = o.n + '  ₹' + o.p;
+    b.addEventListener('click', function(){ openItem(oi); });
+    row.appendChild(b);
+  });
+  show('item');
+}
+
+document.getElementById('prev').addEventListener('click', function(){ openItem(itemIdx - 1); });
+document.getElementById('next').addEventListener('click', function(){ openItem(itemIdx + 1); });
+[].forEach.call(document.querySelectorAll('[data-go]'), function(b){
+  b.addEventListener('click', function(){
+    var to = b.getAttribute('data-go');
+    if (to === 'menu') show('menu');
+    if (to === 'cat') openCat(catId);
+  });
+});
+
+/* intro flow: hi -> welcome -> menu (tap skips ahead) */
+function flow(){
+  show('hi');
+  setTimeout(function(){ if (current === 'hi') show('welcome'); }, 2400);
+  setTimeout(function(){ if (current === 'welcome') show('menu'); }, 5200);
+}
+stageEls.hi.addEventListener('click', function(){ show('welcome'); });
+stageEls.welcome.addEventListener('click', function(){ if (current === 'welcome') show('menu'); });
+
+/* deep links for screenshots: ?s=hi|welcome|menu|cat|item&c=coffee&i=0 */
+(function(){
+  var q = new URLSearchParams(location.search);
+  var s = q.get('s');
+  if (!s){ flow(); return; }
+  if (q.get('c')) catId = q.get('c');
+  if (s === 'cat') openCat(catId);
+  else if (s === 'item'){ openCat(catId); openItem(parseInt(q.get('i') || '0', 10)); }
+  else show(s);
+})();
+</script>
+</body>
+</html>
