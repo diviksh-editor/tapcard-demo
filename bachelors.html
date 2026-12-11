@@ -80,6 +80,9 @@ body{
 
 /* ---------- 2. WELCOME ---------- */
 #s-welcome{justify-content:center;gap:0}
+/* the venue page is set in the coffee brown, not the ink */
+#s-welcome .wel-name,#s-welcome .wel-eyebrow,#s-welcome .wel-tags b{color:var(--brown)}
+#s-welcome .wel-sub{color:color-mix(in srgb, var(--brown) 76%, var(--base))}
 .wel-eyebrow{font-size:11.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--accent-ink);
   overflow:hidden;margin:0 0 18px}
 .wel-eyebrow span{display:block;transform:translateY(120%);animation:riseIn .9s cubic-bezier(.22,.61,.36,1) .12s forwards}
@@ -215,6 +218,16 @@ body{
   transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:80;will-change:transform;
   transition:transform .56s cubic-bezier(.55,.06,.68,.19)}
 .wipe.go{transform:translate(-50%,-50%) scale(1)}
+/* the Hi rides ON TOP of the brown while it opens. the wipe paints above the
+   stage (the stage owns a stacking context), so the row is lifted out of it and
+   its entrance animations are frozen at the values they had already settled on. */
+.hi-row.hi-lift{position:fixed;left:0;right:0;max-width:430px;margin:0 auto;z-index:85;
+  transition:opacity .22s ease}
+.hi-row.hi-lift,.hi-row.hi-lift *{animation:none!important}
+.hi-row.hi-lift .hi span,.hi-row.hi-lift .hi i{opacity:1;transform:none}
+.hi-row.hi-lift .hi-mark{opacity:1;transform:none}
+.hi-row.hi-lift .hi{color:var(--base)}
+.hi-row.hi-lift.out{opacity:0}
 
 /* ---------- effects layer ---------- */
 .stage.on{animation:stageIn .52s cubic-bezier(.22,.61,.36,1) both}
@@ -533,12 +546,17 @@ stageEls.menu.addEventListener('scroll', function(){
    welcome swaps in underneath it while the page itself is still brown. */
 var WIPE = (function(){
   var slow = parseFloat(new URLSearchParams(location.search).get('slow') || '1') || 1;
-  return { dur: 560 * slow, hold: 580 * slow };
+  return { dur: 560 * slow, out: 200 * slow, fade: 420 * slow };
 })();
 function brownWipe(next){
   var body = document.body;
   if (body.dataset.wiping) return;
   body.dataset.wiping = '1';
+
+  /* the Hi rides on top of the brown: lift it out of the stage's stacking context */
+  var row = document.querySelector('.hi-row');
+  if (row){ body.appendChild(row); row.classList.add('hi-lift'); }
+
   var d = Math.ceil(Math.sqrt(innerWidth*innerWidth + innerHeight*innerHeight)) + 4;
   var c = document.createElement('div');
   c.className = 'wipe';
@@ -547,19 +565,31 @@ function brownWipe(next){
   body.appendChild(c);
   void c.offsetWidth;
   c.classList.add('go');
-  setTimeout(function(){
-    body.style.backgroundColor = 'var(--brown)';
-    next();
-    c.remove();
-    requestAnimationFrame(function(){
-      body.style.transition = 'background-color .42s ease';
-      body.style.backgroundColor = 'var(--base)';
-      setTimeout(function(){
-        body.style.transition = '';
-        delete body.dataset.wiping;
-      }, 460);
-    });
-  }, WIPE.hold);
+
+  /* nothing swaps until the brown has actually filled the screen: transitionend
+     is the signal, with a timer as the fallback. */
+  var done = false;
+  function filled(){
+    if (done) return;
+    done = true;
+    if (row) row.classList.add('out');
+    setTimeout(function(){
+      body.style.backgroundColor = 'var(--brown)';
+      next();
+      c.remove();
+      if (row) row.remove();
+      requestAnimationFrame(function(){
+        body.style.transition = 'background-color ' + (WIPE.fade/1000) + 's ease';
+        body.style.backgroundColor = 'var(--base)';
+        setTimeout(function(){
+          body.style.transition = '';
+          delete body.dataset.wiping;
+        }, WIPE.fade + 60);
+      });
+    }, WIPE.out);
+  }
+  c.addEventListener('transitionend', filled, {once:true});
+  setTimeout(filled, WIPE.dur + 500);
 }
 stageEls.hi.addEventListener('click', function(){ brownWipe(function(){ show('welcome'); }); });
 stageEls.welcome.addEventListener('click', function(){ if (current === 'welcome') show('menu'); });
