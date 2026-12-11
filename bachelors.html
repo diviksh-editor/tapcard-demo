@@ -53,16 +53,16 @@ body{
   display:flex;align-items:center;justify-content:center;gap:22px;z-index:3}
 .hi{font-family:var(--serif);font-weight:400;line-height:.78;letter-spacing:-.015em;
   font-size:clamp(150px,53.8vw,210px);margin:0;position:relative;z-index:3}
-.hi span{display:inline-block;opacity:0;transform:translateY(22px);
+.hi>span{display:inline-block;opacity:0;transform:translateY(22px);
   animation:pop .95s cubic-bezier(.22,.61,.36,1) forwards}
-.hi span:nth-child(1){animation-delay:.14s}
-.hi span:nth-child(2){animation-delay:.22s}
+.hi>span:nth-child(1){animation-delay:.14s}
+.hi>span:nth-child(2){animation-delay:.22s}
 .hi i{font-style:normal;color:var(--accent);display:inline-block;opacity:0;transform:translateY(22px);
   animation:pop .9s cubic-bezier(.22,.61,.36,1) .34s forwards}
 @keyframes pop{to{opacity:1;transform:translateY(0)}}
 /* the mark: a 70px hand box. the wave frame is 444x362 with the hand inset in it,
    so the img is scaled and offset inside the box to land the hand exactly here. */
-.hi-mark{position:relative;width:70px;height:67.9px;flex:none;margin-top:-12px;z-index:3;
+.hi-mark{position:absolute;left:.739em;top:.0133em;width:70px;height:67.9px;z-index:3;
   animation:handIn 1s cubic-bezier(.22,.61,.36,1) .1s both}
 .hi-mark img{position:absolute;display:block;will-change:transform}
 .hi-mark .still{left:0;top:0;width:70px;height:67.9px;display:none}
@@ -79,9 +79,9 @@ body{
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
 /* ---------- 2. WELCOME ---------- */
-#s-welcome{justify-content:center;gap:0}
+#s-welcome{justify-content:center;gap:0;padding-top:calc(env(safe-area-inset-top) + 58px)}
 /* the venue page is set in the coffee brown, not the ink */
-#s-welcome .wel-name,#s-welcome .wel-eyebrow,#s-welcome .wel-tags b{color:var(--brown)}
+#s-welcome .wel-name,#s-welcome .wel-eyebrow{color:var(--brown)}
 #s-welcome .wel-sub{color:color-mix(in srgb, var(--brown) 76%, var(--base))}
 .wel-eyebrow{font-size:11.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--accent-ink);
   overflow:hidden;margin:0 0 18px}
@@ -96,9 +96,6 @@ body{
 @keyframes riseIn{to{transform:translateY(0)}}
 .wel-sub{margin:20px 0 0;font-size:13.5px;line-height:1.55;color:var(--dim);max-width:30ch;
   opacity:0;animation:fade .8s ease 1s forwards}
-.wel-tags{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;opacity:0;animation:fade .8s ease 1.25s forwards}
-.wel-tags b{font-weight:500;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
-  background:var(--card);border-radius:999px;padding:9px 14px;color:var(--text);box-shadow:var(--float)}
 
 /* ---------- 3. MENU ---------- */
 #s-menu{padding-top:calc(env(safe-area-inset-top) + 16px)}
@@ -224,7 +221,7 @@ body{
 .hi-row.hi-lift{position:fixed;left:0;right:0;max-width:430px;margin:0 auto;z-index:85;
   transition:opacity .22s ease}
 .hi-row.hi-lift,.hi-row.hi-lift *{animation:none!important}
-.hi-row.hi-lift .hi span,.hi-row.hi-lift .hi i{opacity:1;transform:none}
+.hi-row.hi-lift .hi>span,.hi-row.hi-lift .hi i{opacity:1;transform:none}
 .hi-row.hi-lift .hi-mark{opacity:1;transform:none}
 .hi-row.hi-lift .hi{color:var(--base)}
 .hi-row.hi-lift.out{opacity:0}
@@ -260,11 +257,10 @@ body{
     <span class="hi-brand">Nanakheda, Ujjain</span>
   </div>
   <div class="hi-row">
-    <h1 class="hi"><span>H</span><span>i</span><i>.</i></h1>
-    <span class="hi-mark" aria-hidden="true">
+    <h1 class="hi"><span>H</span><span>i</span><i>.</i><b class="hi-mark" aria-hidden="true">
       <img class="still" src="2-hand-black-right.png" alt="" width="70" height="68">
       <span class="handwrap"><img class="wave" src="2-hand-wave-right.webp" alt=""></span>
-    </span>
+    </b></h1>
   </div>
   </div>
   <p class="tap-hint">Tap to come in</p>
@@ -275,7 +271,6 @@ body{
   <p class="wel-eyebrow"><span>Welcome to</span></p>
   <h2 class="wel-name"><span class="l"><i>Bachelors</i></span><span class="l"><i>Cafe</i></span></h2>
   <p class="wel-sub">Coffee, pasta and late plates in Nanakheda. Open till 11:30, every night.</p>
-  <div class="wel-tags"><b>Ujjain</b><b>Since 2019</b><b>Open till 11:30</b></div>
 </section>
 
 <!-- 3. MENU -->
