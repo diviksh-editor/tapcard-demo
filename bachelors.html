@@ -80,7 +80,10 @@ body{
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
 /* ---------- 2. WELCOME ---------- */
-#s-welcome{justify-content:center;gap:0;padding-top:calc(env(safe-area-inset-top) + 58px)}
+#s-welcome{justify-content:flex-start;gap:0;padding:0 24px}
+/* the name block fills the first screen, the menu follows underneath */
+.wel-hero{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;
+  padding:calc(env(safe-area-inset-top) + 58px) 0 calc(env(safe-area-inset-bottom) + 26px)}
 /* the venue page is set in the coffee brown, not the ink */
 #s-welcome .wel-name,#s-welcome .wel-eyebrow{color:var(--brown)}
 #s-welcome .wel-sub{color:color-mix(in srgb, var(--brown) 76%, var(--base))}
@@ -97,6 +100,24 @@ body{
 @keyframes riseIn{to{transform:translateY(0)}}
 .wel-sub{margin:20px 0 0;font-size:13.5px;line-height:1.55;color:var(--dim);max-width:30ch;
   opacity:0;animation:fade .8s ease 1s forwards}
+/* the menu reads as part of the same page: same brown, same cream, no cards */
+.wel-menu{margin:0 0 calc(env(safe-area-inset-bottom) + 60px);
+  border-top:1px solid color-mix(in srgb, var(--brown) 22%, var(--base));padding-top:18px}
+.wm-head{display:flex;align-items:baseline;justify-content:space-between}
+.wm-head span{font-size:11px;letter-spacing:.34em;text-transform:uppercase;
+  color:color-mix(in srgb, var(--brown) 72%, var(--base))}
+.wm-head i{font-style:normal;font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:color-mix(in srgb, var(--brown) 46%, var(--base))}
+.wm-group{margin-top:30px}
+.wm-label{font-family:var(--serif);font-size:19px;line-height:1;margin:0 0 2px;color:var(--brown);
+  opacity:.78}
+.wm-item{padding:15px 0 0;margin-top:15px;
+  border-top:1px solid color-mix(in srgb, var(--brown) 13%, var(--base))}
+.wm-name{font-family:var(--serif);font-size:24px;line-height:1.05;margin:0;color:var(--brown)}
+.wm-line{margin:6px 0 0;font-size:12.5px;line-height:1.5;max-width:33ch;
+  color:color-mix(in srgb, var(--brown) 74%, var(--base))}
+.wm-ing{margin:8px 0 0;font-size:10px;line-height:1.6;letter-spacing:.08em;
+  color:color-mix(in srgb, var(--brown) 50%, var(--base))}
 
 /* ---------- 3. MENU ---------- */
 #s-menu{padding-top:calc(env(safe-area-inset-top) + 16px)}
@@ -269,9 +290,62 @@ body{
 
 <!-- 2. WELCOME -->
 <section class="stage" id="s-welcome">
+  <div class="wel-hero">
   <p class="wel-eyebrow"><span>Welcome to</span></p>
   <h2 class="wel-name"><span class="l"><i>Bachelors</i></span><span class="l"><i>Cafe</i></span></h2>
   <p class="wel-sub">Coffee, pasta and late plates in Nanakheda. Open till 11:30, every night.</p>
+  </div>
+
+  <div class="wel-menu">
+    <div class="wm-head"><span>The menu</span><i>All day</i></div>
+    <div class="wm-group">
+      <p class="wm-label">Coffee</p>
+      <div class="wm-item">
+        <p class="wm-name">Cappuccino</p>
+        <p class="wm-line">Double shot, steamed milk, a thin cap of foam.</p>
+        <p class="wm-ing">espresso, milk, milk foam</p>
+      </div>
+      <div class="wm-item">
+        <p class="wm-name">Cold Coffee</p>
+        <p class="wm-line">Blended thick with ice, vanilla and a little sugar.</p>
+        <p class="wm-ing">espresso, milk, sugar, ice, vanilla</p>
+      </div>
+    </div>
+    <div class="wm-group">
+      <p class="wm-label">Chai</p>
+      <div class="wm-item">
+        <p class="wm-name">Kadak Chai</p>
+        <p class="wm-line">Boiled hard with ginger, poured sweet and hot.</p>
+        <p class="wm-ing">assam tea, milk, sugar, ginger, cardamom</p>
+      </div>
+    </div>
+    <div class="wm-group">
+      <p class="wm-label">Plates</p>
+      <div class="wm-item">
+        <p class="wm-name">Indori Poha</p>
+        <p class="wm-line">Steamed poha, sev and peanuts over the top, lemon on the side.</p>
+        <p class="wm-ing">flattened rice, onion, peanuts, sev, curry leaves, lemon</p>
+      </div>
+      <div class="wm-item">
+        <p class="wm-name">Masala Maggi</p>
+        <p class="wm-line">Buttered, tossed with onion and tomato, a slice of cheese on top.</p>
+        <p class="wm-ing">noodles, butter, onion, tomato, garam masala, cheese</p>
+      </div>
+    </div>
+    <div class="wm-group">
+      <p class="wm-label">Sweet</p>
+      <div class="wm-item">
+        <p class="wm-name">Gulab Jamun</p>
+        <p class="wm-line">Warm and syrup-soaked, two to a plate.</p>
+        <p class="wm-ing">khoya, sugar syrup, cardamom, saffron</p>
+      </div>
+      <div class="wm-item">
+        <p class="wm-name">Chocolate Mousse</p>
+        <p class="wm-line">Dark chocolate, whipped cream, set cold.</p>
+        <p class="wm-ing">dark chocolate, cream, egg, sugar</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- 3. MENU -->
