@@ -22,6 +22,9 @@ body{background:#F4F0E6;color:#1A1813;font-family:"Space Grotesk",-apple-system,
   transition:transform var(--m-dur) var(--m-ease)}
 .rule.in{transform:scaleX(1)}
 .rule.d{border-top:1px solid #1A1813;border-bottom:1px solid #1A1813;height:4px;background:none;opacity:.5}
+.veil{position:fixed;inset:0;background:#B3241C;transform:scaleX(0);transform-origin:left center;z-index:95;
+  pointer-events:none;transition:transform .58s cubic-bezier(.72,0,.28,1)}
+.veil.go{transform:scaleX(1)}
 .mast{padding-top:26px}
 .logo-c{display:flex;justify-content:center;margin:12px 0 8px}
 .orn{text-align:center;color:#B3241C;font-size:11px;letter-spacing:.4em;margin:26px 0 0}
@@ -77,6 +80,13 @@ q{display:block;font-family:"Fraunces",serif;font-style:italic;font-size:clamp(1
 @keyframes draw{to{stroke-dashoffset:0}}
 .logo .mark circle[fill]{stroke:none;opacity:0;animation:dotIn var(--m-dur) var(--m-ease) .12s forwards}
 @keyframes dotIn{to{opacity:1}}
+
+#intro{position:fixed;inset:0;z-index:90;background:var(--intro-bg);display:grid;place-items:center;
+  padding:0 24px;cursor:pointer;transition:opacity .3s ease}
+#intro.gone{opacity:0;pointer-events:none}
+.i-in{opacity:0;transform:translateY(10px);animation:iIn .8s cubic-bezier(.22,.61,.36,1) .1s forwards}
+@keyframes iIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#intro,.veil{display:none}}
 @media (prefers-reduced-motion:reduce){
   .logo,.logo .mark path,.logo .mark circle{animation:none;opacity:1;stroke-dashoffset:0}
   [data-m]{opacity:1;transform:none;transition:none}
@@ -85,6 +95,14 @@ q{display:block;font-family:"Fraunces",serif;font-style:italic;font-size:clamp(1
 </style>
 </head>
 <body>
+<div id="intro" data-dur="580" style="--intro-bg:#F4F0E6">
+  <div class="i-in" style="text-align:center;max-width:430px;width:100%">
+    <div style="border-top:1px solid #1A1813;border-bottom:1px solid #1A1813;padding:9px 0;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#6f6a5e">Est. 2019 · Sarafa, Ujjain · No. 14</div>
+    <p style="font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(40px,12.5vw,60px);line-height:.98;letter-spacing:-.02em;margin:26px 0 0">Good morning</p>
+    <p style="font-family:Fraunces,Georgia,serif;font-style:italic;font-size:15px;color:#514c42;margin:12px 0 0">The Corner Press</p>
+  </div>
+</div>
+<div class="veil" aria-hidden="true"></div>
 <div class="wrap">
   <header class="mast">
     <div class="rule d" data-mr></div>
@@ -161,6 +179,29 @@ q{display:block;font-family:"Fraunces",serif;font-style:italic;font-size:clamp(1
   </section>
   <footer class="foot" data-m><span>8 am – 11 pm daily<br>Sarafa, Ujjain</span><span>Demo page<br>Not a real venue</span></footer>
 </div>
+
+<script>
+/* opening: greet, then a transition carries you in. tap, scroll or any key skips it. */
+(function(){
+  var intro=document.getElementById('intro'); if(!intro) return;
+  var veil=document.querySelector('.veil');
+  var dur=parseInt(intro.getAttribute('data-dur')||'600',10);
+  var done=false;
+  function cover(){
+    if(done) return; done=true;
+    if(veil) veil.classList.add('go');
+    setTimeout(function(){ intro.classList.add('gone'); }, Math.max(120, dur-120));
+    setTimeout(function(){ if(veil){ veil.style.transition='opacity .42s ease'; veil.style.opacity='0'; } }, dur+60);
+    setTimeout(function(){ if(veil) veil.remove(); intro.remove(); document.body.style.overflow=''; }, dur+640);
+  }
+  document.body.style.overflow='hidden';
+  intro.addEventListener('click', cover);
+  ['wheel','touchmove','keydown'].forEach(function(e){
+    window.addEventListener(e, cover, {passive:true, once:true});
+  });
+  setTimeout(cover, 2200);
+})();
+</script>
 
 <script>
 /* ============================================================
