@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fig &amp;amp; Feather · Freeganj, Ujjain</title>
+<meta name="description" content="A small clothing shop. Linen, cotton, quiet colours.">
+<meta name="theme-color" content="#FDFCFA">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20fill%3D%27%23FDFCFA%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%239C6B5A%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M16%208c4%203%206%206%206%209a6%206%200%200%201-12%200c0-3%202-6%206-9z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+*{box-sizing:border-box}
+img{height:auto}
+html,body{margin:0;padding:0}
+body{background:#FDFCFA;color:#23201D;font-family:"Jost",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:14.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:0 24px}
+.veil{position:fixed;inset:0;z-index:95;background:#FDFCFA;pointer-events:none;transition:opacity .7s ease .1s}
+.veil.go{opacity:0}
+header{padding:26px 0 0;text-align:center}
+.word{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;font-size:clamp(40px,12.5vw,62px);
+  line-height:1;letter-spacing:.02em;margin:0}
+.word span{display:inline-block;opacity:0;transform:translateY(14px);
+  animation:letterIn .8s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes letterIn{to{opacity:1;transform:none}}
+.tag{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#9C6B5A;margin:14px 0 0}
+.nav{display:flex;justify-content:center;gap:20px;margin:20px 0 0;padding:14px 0;border-top:1px solid #EAE4DD;border-bottom:1px solid #EAE4DD}
+.nav a{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#5f5952;text-decoration:none}
+.hero{margin:22px 0 0;border-radius:4px;overflow:hidden}
+.hero img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
+.intro{margin:26px 0 0;text-align:center}
+.intro p{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(20px,6vw,26px);line-height:1.4;font-style:italic;color:#3a352f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 0}
+.item{background:#fff;border-radius:2px;box-shadow:0 16px 34px -26px rgba(35,32,29,.4);overflow:hidden}
+.item .ph{aspect-ratio:1/1;background:#F4EFE9}
+.item .tx{padding:11px 12px 13px}
+.item b{display:block;font-family:"Cormorant Garamond",serif;font-size:17px;font-weight:500;line-height:1.2}
+.item span{display:block;font-size:11px;letter-spacing:.08em;color:#8a8279;margin-top:4px}
+.item i{display:block;font-style:normal;font-size:12.5px;margin-top:7px;color:#9C6B5A}
+.h{display:flex;align-items:baseline;justify-content:space-between;margin:36px 0 0;padding-bottom:8px;border-bottom:1px solid #EAE4DD}
+.h h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:22px;margin:0;letter-spacing:.01em}
+.h span{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#a49c93}
+.rows .r{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #F2EDE7;font-size:13px;color:#4a453f}
+.rows .r b{font-weight:500;color:#23201D}
+.cardnote{margin:30px 0 0;text-align:center;padding:22px 18px;border:1px solid #EAE4DD;border-radius:2px}
+.cardnote h3{margin:0 0 8px;font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:500}
+.cardnote p{margin:0;font-size:12.5px;color:#6d665e;line-height:1.7}
+.acts{display:grid;gap:9px;margin:18px 0 0}
+.acts a{display:flex;align-items:center;justify-content:center;min-height:50px;text-decoration:none;font-size:11.5px;
+  letter-spacing:.18em;text-transform:uppercase;border-radius:2px}
+.acts .p{background:#9C6B5A;color:#fff}
+.acts .r2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.acts .s{border:1px solid #DDD5CC;color:#23201D}
+.foot{margin:26px 0 0;padding:18px 0 44px;border-top:1px solid #EAE4DD;text-align:center;
+  font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#a49c93}
+
+:root{--m-dur:760ms;--m-ease:cubic-bezier(.22,.61,.36,1);--m-dist:24px;--m-stagger:70ms}
+[data-m]{opacity:0;transform:translateY(var(--m-dist));
+  transition:opacity var(--m-dur) var(--m-ease),transform var(--m-dur) var(--m-ease);
+  transition-delay:calc(var(--i,0) * var(--m-stagger))}
+[data-m].in{opacity:1;transform:none}
+#intro{position:fixed;inset:0;z-index:90;background:var(--intro-bg);display:grid;place-items:center;
+  padding:0 24px;cursor:pointer;transition:opacity .3s ease}
+#intro.gone{opacity:0;pointer-events:none}
+.i-in{opacity:0;transform:translateY(10px);animation:iIn .8s cubic-bezier(.22,.61,.36,1) .1s forwards}
+@keyframes iIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  [data-m]{opacity:1;transform:none;transition:none}
+  #intro,.veil{display:none}
+}
+</style>
+</head>
+<body>
+<div id="intro" data-dur="700" style="--intro-bg:#FDFCFA">
+  <div class="i-in" style="text-align:center">
+    <p style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:clamp(38px,11.5vw,56px);line-height:1;letter-spacing:.04em;margin:0">fig &amp; feather</p>
+    <p style="font:400 9.5px/1 Jost,sans-serif;letter-spacing:.4em;text-transform:uppercase;color:#9C6B5A;margin:20px 0 0">Freeganj · Ujjain</p>
+  </div>
+</div>
+<div class="veil" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <h1 class="word"><span style="animation-delay:0.08s">f</span><span style="animation-delay:0.14s">i</span><span style="animation-delay:0.19s">g</span><span style="animation-delay:0.24s"> </span><span style="animation-delay:0.30s">&</span><span style="animation-delay:0.36s">a</span><span style="animation-delay:0.41s">m</span><span style="animation-delay:0.47s">p</span><span style="animation-delay:0.52s">;</span><span style="animation-delay:0.57s"> </span><span style="animation-delay:0.63s">f</span><span style="animation-delay:0.68s">e</span><span style="animation-delay:0.74s">a</span><span style="animation-delay:0.79s">t</span><span style="animation-delay:0.85s">h</span><span style="animation-delay:0.90s">e</span><span style="animation-delay:0.96s">r</span></h1>
+    <p class="tag">Clothing · Freeganj, Ujjain</p>
+    <nav class="nav"><a href="#new">New in</a><a href="#shop">Shop</a><a href="#visit">Visit</a></nav>
+  </header>
+  <figure class="hero" data-m><img src="nb-boutique.jpg" alt="A rail of linen garments in a bright boutique" width="1080" height="1350"></figure>
+  <div class="intro" data-m><p>Six racks, one fitting room, and clothes chosen for the heat.</p></div>
+  <div class="h" id="new" data-m><h2>New in</h2><span>This week</span></div>
+  <div class="grid">
+      <article class="item" data-m><div class="ph" style="background:#E8DFD1"></div><div class="tx"><b>Linen shirt</b><span>Oat, white, clay</span><i>₹1,850</i></div></article>
+      <article class="item" data-m><div class="ph" style="background:#DED3C0"></div><div class="tx"><b>Wide trouser</b><span>Sand</span><i>₹2,150</i></div></article>
+      <article class="item" data-m><div class="ph" style="background:#F1EBE0"></div><div class="tx"><b>Cotton dress</b><span>Ivory</span><i>₹2,600</i></div></article>
+      <article class="item" data-m><div class="ph" style="background:#C7A196"></div><div class="tx"><b>Silk scarf</b><span>Rosewood</span><i>₹950</i></div></article>
+      <article class="item" data-m><div class="ph" style="background:#C3C4A6"></div><div class="tx"><b>Knitted vest</b><span>Moss</span><i>₹1,650</i></div></article>
+      <article class="item" data-m><div class="ph" style="background:#E2D8C8"></div><div class="tx"><b>Canvas tote</b><span>Natural</span><i>₹780</i></div></article>
+  </div>
+  <div class="h" id="visit" data-m><h2>Visit</h2><span>Freeganj</span></div>
+  <div class="rows" data-m>
+    <div class="r"><span>Monday – Saturday</span><b>11 am – 8 pm</b></div>
+    <div class="r"><span>Sunday</span><b>12 pm – 6 pm</b></div>
+    <div class="r"><span>Fitting room</span><b>Walk in</b></div>
+    <div class="r"><span>Address</span><b>Freeganj, Ujjain</b></div>
+  </div>
+  <section class="cardnote" data-m>
+    <h3>The card</h3>
+    <p>Printed on the same card stock as the tags, and sitting in every bag. This page is what it carries: the new pieces, the hours, our number.</p>
+  </section>
+  <div class="acts" data-m>
+    <a class="p" href="https://www.google.com/maps/search/?api=1&query=Fig+and+Feather+Ujjain+Ujjain" target="_blank" rel="noopener">Leave a review</a>
+    <div class="r2"><a class="s" href="https://wa.me/917583083647?text=Fig%20and%20Feather" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="s" href="tel:917583083647">Call</a></div>
+  </div>
+  <footer class="foot">Fig &amp; Feather · Demo page · not a real venue</footer>
+</div>
+
+<script>
+(function(){
+  var intro=document.getElementById('intro'); if(!intro) return;
+  var veil=document.querySelector('.veil');
+  var dur=parseInt(intro.getAttribute('data-dur')||'620',10), done=false;
+  function cover(){
+    if(done) return; done=true;
+    if(veil) veil.classList.add('go');
+    setTimeout(function(){ intro.classList.add('gone'); }, Math.max(120,dur-140));
+    setTimeout(function(){ if(veil){veil.style.transition='opacity .4s ease';veil.style.opacity='0';} }, dur+40);
+    setTimeout(function(){ if(veil) veil.remove(); intro.remove(); document.body.style.overflow=''; }, dur+620);
+  }
+  document.body.style.overflow='hidden';
+  intro.addEventListener('click', cover);
+  ['wheel','touchmove','keydown'].forEach(function(e){ window.addEventListener(e, cover, {passive:true, once:true}); });
+  setTimeout(cover, 2200);
+})();
+</script>
+
+<script>
+var MOTION={dur:760,ease:"cubic-bezier(.22,.61,.36,1)",dist:24,stagger:70};
+(function(){
+  var r=document.documentElement.style;
+  r.setProperty("--m-dur",MOTION.dur+"ms");r.setProperty("--m-ease",MOTION.ease);
+  r.setProperty("--m-dist",MOTION.dist+"px");r.setProperty("--m-stagger",MOTION.stagger+"ms");
+  var els=[].slice.call(document.querySelectorAll("[data-m]")),parent=null,n=0;
+  els.forEach(function(el){ if(el.parentNode!==parent){parent=el.parentNode;n=0;} el.style.setProperty("--i",n++); });
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.06});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+
+</body></html>
