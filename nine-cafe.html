@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nine · Sarafa, Ujjain</title>
-<meta name="description" content="Eight tables, six in the morning, one tap.">
+<meta name="description" content="Eight tables, six in the morning, one card each.">
 <meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20fill%3D%27%23fff%27%2F%3E%3Cg%20fill%3D%27%230A0A0A%27%3E%3Ccircle%20cx%3D%278%27%20cy%3D%278%27%20r%3D%272.6%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%278%27%20r%3D%272.6%27%2F%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%278%27%20r%3D%272.6%27%2F%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2716%27%20r%3D%272.6%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%272.6%27%2F%3E%3Ccircle%20cx%3D%278%27%20cy%3D%2724%27%20r%3D%272.6%27%2F%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2724%27%20r%3D%272.6%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2716%27%20r%3D%272.6%27%20fill%3D%27%231B3BFF%27%2F%3E%3Ccircle%20cx%3D%2724%27%20cy%3D%2724%27%20r%3D%272.6%27%20fill%3D%27%230A0A0A%27%2F%3E%3C%2Fsvg%3E">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,78 +20,176 @@ body{background:#fff;color:#0A0A0A;font-family:"Inter",-apple-system,BlinkMacSys
 .wrap{max-width:620px;margin:0 auto;padding:0 16px}
 .top{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:2px solid #0A0A0A}
 .top b{font-family:"Archivo Black",sans-serif;font-size:16px;letter-spacing:-.02em}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand .logo{gap:0}
+.ruleblue{height:3px;background:#1B3BFF;border-radius:2px;margin:20px 0 0}
 .top span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#1B3BFF;font-weight:600}
-.hero{padding:26px 0 22px;border-bottom:1px solid #0A0A0A}
+.hero{padding:24px 0 20px}
 h1{font-family:"Archivo Black",sans-serif;font-size:clamp(64px,23vw,108px);line-height:.82;letter-spacing:-.045em;margin:0}
 .hero p{margin:14px 0 0;font-size:13.5px;max-width:32ch;color:#3a3a3a}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #0A0A0A;margin-top:20px}
-.stats div{padding:12px 0 2px;border-right:1px solid #0A0A0A}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;border:1px solid #E6E6E6;border-radius:16px;overflow:hidden}
+.stats div{padding:12px 14px 10px;border-right:1px solid #E6E6E6}
 .stats div:last-child{border-right:0}
 .stats b{display:block;font-family:"Archivo Black",sans-serif;font-size:20px;letter-spacing:-.03em}
 .stats span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#6b6b6b}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#0A0A0A;margin:0 -16px}
-.tiles figure{margin:0;background:#fff}
-.tiles img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;filter:grayscale(1) contrast(1.06)}
-.tiles figcaption{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#6b6b6b;padding:7px 8px 9px}
-.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:30px 0 0;padding-bottom:8px;border-bottom:2px solid #0A0A0A}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0}
+.tiles figure{margin:0;border-radius:18px;overflow:hidden;background:#F4F4F4}
+.tiles img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05)}
+.tiles figcaption{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#6b6b6b;padding:8px 10px 10px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 10px;padding-bottom:8px;border-bottom:2px solid #0A0A0A}
 .sec-h h2{font-family:"Archivo Black",sans-serif;font-size:14px;letter-spacing:.02em;text-transform:uppercase;margin:0}
 .sec-h span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#6b6b6b}
-.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#0A0A0A}
-.mgrid article{background:#fff;padding:14px 12px 13px;min-height:112px;display:flex;flex-direction:column}
-.mgrid .no{font-family:"Archivo Black",sans-serif;font-size:11px;color:#1B3BFF}
-.mgrid h3{font-size:14px;font-weight:600;line-height:1.2;margin:8px 0 4px;letter-spacing:-.01em}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mgrid article{background:#fff;border:1px solid #E6E6E6;border-radius:16px;padding:13px 12px 12px;display:flex;flex-direction:column;min-height:106px}
+.mgrid .cat{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:#1B3BFF;font-weight:600}
+.mgrid h3{font-size:13.5px;font-weight:600;line-height:1.2;margin:6px 0 3px;letter-spacing:-.01em}
 .mgrid p{font-size:10.5px;line-height:1.45;color:#6b6b6b;margin:0}
-.mgrid b{margin-top:auto;padding-top:10px;font-size:13px;font-weight:600}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#0A0A0A;margin-top:1px}
-.steps div{background:#fff;padding:14px 12px 16px}
-.steps b{display:block;font-family:"Archivo Black",sans-serif;font-size:22px;color:#1B3BFF;letter-spacing:-.03em}
-.steps h4{margin:8px 0 4px;font-size:12px;font-weight:600;line-height:1.25}
-.steps p{margin:0;font-size:10.5px;line-height:1.45;color:#6b6b6b}
-.cta{margin:26px -16px 0;background:#1B3BFF;color:#fff;padding:22px 16px 24px}
+.mgrid b{margin-top:auto;padding-top:9px;font-size:13px;font-weight:600}
+.cardblk{margin-top:26px;border:1px solid #E6E6E6;border-radius:20px;padding:18px 18px 20px}
+.cardblk h3{margin:0 0 8px;font-family:"Archivo Black",sans-serif;font-size:15px;letter-spacing:-.02em;text-transform:uppercase}
+.cardblk p{margin:0;font-size:12.5px;line-height:1.6;color:#3a3a3a}
+.cta{margin:16px 0 0;background:#1B3BFF;color:#fff;border-radius:20px;padding:20px 18px 22px}
 .cta p{margin:0 0 14px;font-family:"Archivo Black",sans-serif;font-size:19px;line-height:1.15;letter-spacing:-.02em}
 .cta div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cta a{display:flex;align-items:center;justify-content:center;min-height:46px;text-decoration:none;font-size:12.5px;font-weight:600;
-  background:#fff;color:#0A0A0A;border:1px solid #fff}
-.cta a.g{background:transparent;color:#fff}
+  background:#fff;color:#0A0A0A;border-radius:999px}
+.cta a.g{background:transparent;color:#fff;border:1px solid #fff}
 .foot{display:flex;justify-content:space-between;gap:14px;padding:16px 0 40px;font-size:9.5px;letter-spacing:.14em;
-  text-transform:uppercase;color:#6b6b6b;border-top:1px solid #0A0A0A;margin-top:26px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  text-transform:uppercase;color:#6b6b6b;border-top:1px solid #E6E6E6;margin-top:24px}
+
+:root{--m-dur:760ms;--m-ease:cubic-bezier(.22,.61,.36,1);--m-dist:26px;--m-stagger:70ms}
+[data-m]{opacity:0;transform:translateY(var(--m-dist));
+  transition:opacity var(--m-dur) var(--m-ease),transform var(--m-dur) var(--m-ease);
+  transition-delay:calc(var(--i,0) * var(--m-stagger))}
+[data-m].in{opacity:1;transform:none}
+[data-mx]{overflow:hidden;display:block}
+[data-mx]>*{display:block;transform:translateY(104%);
+  transition:transform var(--m-dur) var(--m-ease);transition-delay:calc(var(--i,0) * var(--m-stagger))}
+[data-mx].in>*{transform:none}
+[data-mp]{will-change:transform}
+.logo{display:inline-flex;align-items:center;gap:9px;opacity:0;
+  animation:logoIn var(--m-dur) var(--m-ease) .05s forwards}
+@keyframes logoIn{from{opacity:0;transform:translateY(7px) scale(.94)}to{opacity:1;transform:none}}
+.logo .mark path,.logo .mark circle{stroke-dasharray:150;stroke-dashoffset:150;
+  animation:draw var(--m-dur) var(--m-ease) .1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.logo .mark circle[fill]{stroke:none;opacity:0;animation:dotIn var(--m-dur) var(--m-ease) .12s forwards}
+@keyframes dotIn{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .logo,.logo .mark path,.logo .mark circle{animation:none;opacity:1;stroke-dashoffset:0}
+  [data-m]{opacity:1;transform:none;transition:none}
+  [data-mx]>*{transform:none;transition:none}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><b>NINE</b><span>Open 8 – 11</span></div>
+  <div class="top"><b class="brand"><span class="logo"><svg class="mark" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><g fill="#0A0A0A"><circle cx="7" cy="7" r="2.4"/><circle cx="16" cy="7" r="2.4"/><circle cx="25" cy="7" r="2.4"/><circle cx="7" cy="16" r="2.4"/><circle cx="16" cy="16" r="2.4"/><circle cx="7" cy="25" r="2.4"/><circle cx="16" cy="25" r="2.4"/><circle cx="25" cy="25" r="2.4"/></g><circle cx="25" cy="16" r="2.4" fill="#1B3BFF"/></svg></span>NINE</b><span>Open 8 – 11</span></div>
   <section class="hero">
-    <h1>NINE</h1>
-    <p>A small room, a short list, and everything made between six and seven in the morning.</p>
-    <div class="stats"><div><b>08</b><span>Tables</span></div><div><b>06</b><span>Bakes at</span></div><div><b>01</b><span>Tap</span></div></div>
+    <h1 data-m>NINE</h1>
+    <p data-m>A small room, a short list, and everything made between six and seven in the morning.</p>
+    <div class="stats" data-m><div><b>08</b><span>Tables</span></div><div><b>06</b><span>Bakes at</span></div><div><b>33</b><span>Dishes</span></div></div>
   </section>
+  <div class="ruleblue" data-m></div>
   <div class="tiles">
-    <figure><img src="lt-plate.jpg" alt="Hand-cut pasta with tomato and basil" width="1080" height="1080"><figcaption>Hand-cut pasta</figcaption></figure>
-    <figure><img src="lt-room.jpg" alt="Bright dining room with pale oak tables" width="1080" height="1350"><figcaption>The room</figcaption></figure>
+    <figure data-m><img src="lt-plate.jpg" alt="Hand-cut pasta with tomato and basil" width="1080" height="1080"><figcaption>Hand-cut pasta</figcaption></figure>
+    <figure data-m><img src="lt-room.jpg" alt="Bright dining room with pale oak tables" width="1080" height="1350"><figcaption>The room</figcaption></figure>
   </div>
-  <div class="sec-h"><h2>The list</h2><span>All day</span></div>
+  <div class="sec-h"><h2 data-m>The list</h2><span data-m>All day</span></div>
   <div class="mgrid">
-      <article><span class="no">01</span><h3>Flat White</h3><p>Double shot, steamed milk</p><b>₹160</b></article>
-      <article><span class="no">02</span><h3>Cold Brew</h3><p>Eighteen hours, over ice</p><b>₹190</b></article>
-      <article><span class="no">03</span><h3>Cappuccino</h3><p>House blend, cocoa dust</p><b>₹150</b></article>
-      <article><span class="no">04</span><h3>Butter Croissant</h3><p>Baked at seven every morning</p><b>₹140</b></article>
-      <article><span class="no">05</span><h3>Mushroom Toast</h3><p>Sourdough, garlic cream, thyme</p><b>₹280</b></article>
-      <article><span class="no">06</span><h3>Hand-cut Pasta</h3><p>Tomato, basil, parmesan</p><b>₹340</b></article>
-      <article><span class="no">07</span><h3>Basement Burger</h3><p>Cheddar, pickles, house sauce</p><b>₹290</b></article>
-      <article><span class="no">08</span><h3>Chocolate Cake</h3><p>Dark, salted, warm</p><b>₹200</b></article>
+      <article data-m><span class="cat">Coffee</span><h3>Espresso</h3><p>Single shot, 30 ml</p><b>₹120</b></article>
+      <article data-m><span class="cat">Coffee</span><h3>Doppio</h3><p>Two shots, straight up</p><b>₹140</b></article>
+      <article data-m><span class="cat">Coffee</span><h3>Flat White</h3><p>Double shot, steamed milk</p><b>₹160</b></article>
+      <article data-m><span class="cat">Coffee</span><h3>Cappuccino</h3><p>House blend, cocoa dust</p><b>₹150</b></article>
+      <article data-m><span class="cat">Coffee</span><h3>Latte</h3><p>Long pour, thin foam</p><b>₹170</b></article>
+      <article data-m><span class="cat">Coffee</span><h3>Mocha</h3><p>Dark cocoa, whipped cream</p><b>₹200</b></article>
+      <article data-m><span class="cat">Coffee</span><h3>Cold Brew</h3><p>Eighteen hours, over ice</p><b>₹190</b></article>
+      <article data-m><span class="cat">Coffee</span><h3>Iced Latte</h3><p>Double shot, cold milk</p><b>₹180</b></article>
+      <article data-m><span class="cat">Coffee</span><h3>Filter Coffee</h3><p>South Indian, poured tall</p><b>₹110</b></article>
+      <article data-m><span class="cat">Tea &amp; Cold</span><h3>Masala Chai</h3><p>Boiled hard with ginger</p><b>₹90</b></article>
+      <article data-m><span class="cat">Tea &amp; Cold</span><h3>Green Tea</h3><p>Loose leaf, honey alongside</p><b>₹100</b></article>
+      <article data-m><span class="cat">Tea &amp; Cold</span><h3>Lemon Iced Tea</h3><p>Cold brewed, no syrup</p><b>₹130</b></article>
+      <article data-m><span class="cat">Tea &amp; Cold</span><h3>Virgin Mojito</h3><p>Lime, mint, soda</p><b>₹150</b></article>
+      <article data-m><span class="cat">Tea &amp; Cold</span><h3>Cold Coffee</h3><p>Blended thick with ice</p><b>₹180</b></article>
+      <article data-m><span class="cat">Breakfast</span><h3>Butter Croissant</h3><p>Baked at seven</p><b>₹140</b></article>
+      <article data-m><span class="cat">Breakfast</span><h3>Almond Croissant</h3><p>Frangipane, flaked almonds</p><b>₹170</b></article>
+      <article data-m><span class="cat">Breakfast</span><h3>Mushroom Toast</h3><p>Sourdough, garlic cream, thyme</p><b>₹280</b></article>
+      <article data-m><span class="cat">Breakfast</span><h3>Avocado Toast</h3><p>Chilli, lime, seeds</p><b>₹300</b></article>
+      <article data-m><span class="cat">Breakfast</span><h3>Big Breakfast</h3><p>Eggs, toast, sausage, tomato</p><b>₹320</b></article>
+      <article data-m><span class="cat">Breakfast</span><h3>Eggs Benedict</h3><p>Ham, hollandaise, muffin</p><b>₹340</b></article>
+      <article data-m><span class="cat">Kitchen</span><h3>Hand-cut Pasta</h3><p>Tomato, basil, parmesan</p><b>₹340</b></article>
+      <article data-m><span class="cat">Kitchen</span><h3>Arrabbiata</h3><p>Chilli, garlic, penne</p><b>₹320</b></article>
+      <article data-m><span class="cat">Kitchen</span><h3>Pesto Pasta</h3><p>Basil, pine nut, olive oil</p><b>₹350</b></article>
+      <article data-m><span class="cat">Kitchen</span><h3>Margherita Pizza</h3><p>San Marzano, mozzarella</p><b>₹300</b></article>
+      <article data-m><span class="cat">Kitchen</span><h3>Farmhouse Pizza</h3><p>Peppers, corn, mushroom</p><b>₹380</b></article>
+      <article data-m><span class="cat">Kitchen</span><h3>Basement Burger</h3><p>Cheddar, pickles, house sauce</p><b>₹290</b></article>
+      <article data-m><span class="cat">Kitchen</span><h3>Chicken Burger</h3><p>Buttermilk fried, slaw</p><b>₹330</b></article>
+      <article data-m><span class="cat">Kitchen</span><h3>Club Sandwich</h3><p>Three layers, fries</p><b>₹260</b></article>
+      <article data-m><span class="cat">Sweet</span><h3>Chocolate Cake</h3><p>Dark, salted</p><b>₹200</b></article>
+      <article data-m><span class="cat">Sweet</span><h3>Cheesecake</h3><p>Baked, berry compote</p><b>₹240</b></article>
+      <article data-m><span class="cat">Sweet</span><h3>Brownie &amp; Ice Cream</h3><p>Walnut, vanilla</p><b>₹220</b></article>
+      <article data-m><span class="cat">Sweet</span><h3>Tiramisu</h3><p>Coffee, mascarpone</p><b>₹260</b></article>
+      <article data-m><span class="cat">Sweet</span><h3>Gulab Jamun</h3><p>Two to a plate</p><b>₹120</b></article>
   </div>
-  <div class="sec-h"><h2>How it works</h2><span>The card</span></div>
-  <div class="steps">
-    <div><b>01</b><h4>Tap</h4><p>Touch the card on the table to a phone.</p></div>
-    <div><b>02</b><h4>It opens</h4><p>This page loads. No app, no QR, no typing.</p></div>
-    <div><b>03</b><h4>You choose</h4><p>Read the list, call us, or leave a review.</p></div>
-  </div>
-  <section class="cta">
+  <section class="cardblk" data-m>
+    <h3>The card</h3>
+    <p>Nine tables, one card each, printed in the same blue as the numerals above. This page is its contents: the list, the hours, and our number.</p>
+  </section>
+  <section class="cta" data-m>
     <p>Nine tables. One card each.</p>
     <div><a href="https://www.google.com/maps/search/?api=1&query=Nine+Cafe+Ujjain+Ujjain" target="_blank" rel="noopener">Leave a review</a>
       <a class="g" href="https://wa.me/917583083647?text=Nine%20Cafe%20Ujjain" target="_blank" rel="noopener">WhatsApp</a></div>
   </section>
-  <footer class="foot"><span>8 am – 11 pm daily · Sarafa</span><span>Demo page · not a real venue</span></footer>
+  <footer class="foot" data-m><span>8 am – 11 pm daily · Sarafa</span><span>Demo page · not a real venue</span></footer>
 </div>
+
+<script>
+/* ============================================================
+   MOTION — one place. Change a number here and the whole page follows.
+   dur: ms per element. stagger: ms between siblings. dist: px travelled.
+   parallax: 0 = off, 0.08 = subtle drift. Set them all to 0 for no motion.
+   ============================================================ */
+var MOTION = { dur: 760, ease: "cubic-bezier(.22,.61,.36,1)", dist: 26, stagger: 70, parallax: 0.07 };
+(function(){
+  var r = document.documentElement.style;
+  r.setProperty("--m-dur", MOTION.dur + "ms");
+  r.setProperty("--m-ease", MOTION.ease);
+  r.setProperty("--m-dist", MOTION.dist + "px");
+  r.setProperty("--m-stagger", MOTION.stagger + "ms");
+
+  function group(list){
+    var parent = null, n = 0;
+    list.forEach(function(el){
+      if (el.parentNode !== parent) { parent = el.parentNode; n = 0; }
+      el.style.setProperty("--i", n++);
+    });
+  }
+  var reveal = [].slice.call(document.querySelectorAll("[data-m],[data-mx]"));
+  group(reveal);
+  if (!("IntersectionObserver" in window)) { reveal.forEach(function(el){ el.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function(en){
+    en.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+  reveal.forEach(function(el){ io.observe(el); });
+
+  /* parallax on marked images */
+  var mp = [].slice.call(document.querySelectorAll("[data-mp]"));
+  if (mp.length && MOTION.parallax){
+    var tick = false;
+    function frame(){
+      tick = false;
+      var vh = window.innerHeight;
+      mp.forEach(function(el){
+        var b = el.getBoundingClientRect();
+        var off = (b.top + b.height / 2 - vh / 2) * MOTION.parallax;
+        el.style.transform = "translate3d(0," + off.toFixed(1) + "px,0)";
+      });
+    }
+    window.addEventListener("scroll", function(){ if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
+    window.addEventListener("resize", frame);
+    frame();
+  }
+})();
+</script>
+
 </body></html>
