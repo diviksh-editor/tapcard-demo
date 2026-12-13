@@ -6,6 +6,7 @@
 <title>The Corner Press · Sarafa, Ujjain</title>
 <meta name="description" content="Coffee, plates and a long table, served all day.">
 <meta name="theme-color" content="#F4F0E6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20fill%3D%27%23F4F0E6%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23B3241C%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%3E%3Ccircle%20cx%3D%2716%27%20cy%3D%2716%27%20r%3D%2711%27%2F%3E%3Cpath%20d%3D%27M10.5%2013.5h11M10.5%2017h11M13%2020.5h6%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,73 +18,140 @@ html,body{margin:0;padding:0}
 body{background:#F4F0E6;color:#1A1813;font-family:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   font-size:14px;line-height:1.62;-webkit-font-smoothing:antialiased}
 .wrap{max-width:600px;margin:0 auto;padding:0 22px}
-.rule{height:1px;background:#1A1813;opacity:.55}
-.rule.d{border-top:1px solid #1A1813;border-bottom:1px solid #1A1813;height:4px;background:none;opacity:.55}
+.rule{height:1px;background:#1A1813;opacity:.5;transform:scaleX(0);transform-origin:left;
+  transition:transform var(--m-dur) var(--m-ease)}
+.rule.in{transform:scaleX(1)}
+.rule.d{border-top:1px solid #1A1813;border-bottom:1px solid #1A1813;height:4px;background:none;opacity:.5}
 .mast{padding-top:26px}
+.logo-c{display:flex;justify-content:center;margin:12px 0 8px}
+.orn{text-align:center;color:#B3241C;font-size:11px;letter-spacing:.4em;margin:26px 0 0}
 .mast .k{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;font-size:9.5px;
   letter-spacing:.18em;text-transform:uppercase;color:#6f6a5e;padding:8px 0 14px}
 h1{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;font-weight:600;font-size:clamp(46px,15.5vw,74px);
   line-height:.92;letter-spacing:-.025em;margin:14px 0 12px;text-align:center}
 .deck{text-align:center;font-size:13.5px;line-height:1.55;color:#514c42;max-width:34ch;margin:0 auto 18px}
-.lede{padding:26px 0 6px;columns:1}
+.lede{padding:24px 0 4px}
 .lede p{margin:0;font-size:13.5px;line-height:1.72;color:#332f28}
 .lede p:first-child:first-letter{float:left;font-family:"Fraunces",serif;font-size:54px;line-height:.8;
   padding:6px 8px 0 0;font-weight:600}
-.menu-t{display:flex;align-items:baseline;justify-content:space-between;margin:34px 0 0;padding-bottom:8px}
+.menu-t{display:flex;align-items:baseline;justify-content:space-between;margin:30px 0 0;padding-bottom:8px}
 .menu-t h2{font-family:"Fraunces",serif;font-weight:600;font-size:19px;letter-spacing:.01em;margin:0;text-transform:uppercase}
 .menu-t span{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#6f6a5e}
+.cat-h{font-family:"Fraunces",serif;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:#B3241C;margin:24px 0 2px;padding-bottom:6px;border-bottom:1px solid rgba(26,24,19,.28)}
 ol.bill{list-style:none;margin:0;padding:0;counter-reset:b}
-ol.bill li{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:baseline;
-  padding:13px 0;border-bottom:1px solid rgba(26,24,19,.16);counter-increment:b}
-ol.bill li:before{content:counter(b,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;font-size:10px;color:#B3241C}
-ol.bill .nm{font-family:"Fraunces",serif;font-size:18px;font-weight:600;line-height:1.15}
-ol.bill .ds{grid-column:2/4;font-size:11.5px;color:#6f6a5e;margin-top:2px}
-ol.bill .pr{font-family:"IBM Plex Mono",monospace;font-size:12.5px;font-weight:500}
-q{display:block;font-family:"Fraunces",serif;font-style:italic;font-size:clamp(20px,5.6vw,24px);line-height:1.4;
-  text-align:center;margin:36px 0;padding:22px 0;quotes:"“" "”";border-top:1px solid rgba(26,24,19,.35);border-bottom:1px solid rgba(26,24,19,.35)}
-.cardbox{margin:32px 0 0;border:1px solid #1A1813;padding:18px 18px 16px}
+ol.bill li{display:grid;grid-template-columns:20px 1fr auto;gap:8px;align-items:baseline;
+  padding:11px 0;border-bottom:1px solid rgba(26,24,19,.14);counter-increment:b}
+ol.bill li:before{content:counter(b,decimal-leading-zero);font-family:"IBM Plex Mono",monospace;font-size:9.5px;color:#B3241C}
+ol.bill .nm{font-family:"Fraunces",serif;font-size:17px;font-weight:600;line-height:1.18}
+ol.bill .ds{grid-column:2/4;font-size:11px;color:#6f6a5e;margin-top:2px}
+ol.bill .pr{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500}
+q{display:block;font-family:"Fraunces",serif;font-style:italic;font-size:clamp(19px,5.4vw,23px);line-height:1.4;
+  text-align:center;margin:34px 0;padding:22px 0;border-top:1px solid rgba(26,24,19,.35);border-bottom:1px solid rgba(26,24,19,.35)}
+.cardbox{margin:30px 0 0;border:1px solid #1A1813;border-radius:16px;padding:18px;overflow:hidden}
 .cardbox h3{margin:0 0 10px;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#B3241C}
 .cardbox p{margin:0;font-size:12.5px;line-height:1.7;color:#332f28}
 .cardbox p b{font-weight:600}
-.links{display:flex;flex-wrap:wrap;gap:0;margin:16px 0 0;border-top:1px solid rgba(26,24,19,.16)}
-.links a{flex:1 1 50%;padding:13px 0;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.16em;
+.links{display:flex;flex-wrap:wrap;margin:16px -18px -18px;border-top:1px solid rgba(26,24,19,.16)}
+.links a{flex:1 1 50%;padding:13px 18px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;
   text-transform:uppercase;text-decoration:none;color:#1A1813;border-bottom:1px solid rgba(26,24,19,.16)}
-.links a+a{border-left:1px solid rgba(26,24,19,.16);padding-left:14px}
-.foot{padding:20px 0 40px;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;
+.links a:nth-child(even){border-left:1px solid rgba(26,24,19,.16)}
+.foot{padding:18px 0 40px;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;
   text-transform:uppercase;color:#6f6a5e;display:flex;justify-content:space-between;gap:14px}
+
+:root{--m-dur:760ms;--m-ease:cubic-bezier(.22,.61,.36,1);--m-dist:26px;--m-stagger:70ms}
+[data-m]{opacity:0;transform:translateY(var(--m-dist));
+  transition:opacity var(--m-dur) var(--m-ease),transform var(--m-dur) var(--m-ease);
+  transition-delay:calc(var(--i,0) * var(--m-stagger))}
+[data-m].in{opacity:1;transform:none}
+[data-mx]{overflow:hidden;display:block}
+[data-mx]>*{display:block;transform:translateY(104%);
+  transition:transform var(--m-dur) var(--m-ease);transition-delay:calc(var(--i,0) * var(--m-stagger))}
+[data-mx].in>*{transform:none}
+[data-mp]{will-change:transform}
+.logo{display:inline-flex;align-items:center;gap:9px;opacity:0;
+  animation:logoIn var(--m-dur) var(--m-ease) .05s forwards}
+@keyframes logoIn{from{opacity:0;transform:translateY(7px) scale(.94)}to{opacity:1;transform:none}}
+.logo .mark path,.logo .mark circle{stroke-dasharray:150;stroke-dashoffset:150;
+  animation:draw var(--m-dur) var(--m-ease) .1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.logo .mark circle[fill]{stroke:none;opacity:0;animation:dotIn var(--m-dur) var(--m-ease) .12s forwards}
+@keyframes dotIn{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .logo,.logo .mark path,.logo .mark circle{animation:none;opacity:1;stroke-dashoffset:0}
+  [data-m]{opacity:1;transform:none;transition:none}
+  [data-mx]>*{transform:none;transition:none}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="mast">
-    <div class="rule d"></div>
+    <div class="rule d" data-mr></div>
     <div class="k"><span>Est. 2019 · Sarafa, Ujjain</span><span>No. 14</span></div>
-    <h1>The Corner<br>Press</h1>
-    <p class="deck">Coffee, plates and one long table. Open from eight until the last cup at eleven.</p>
-    <div class="rule"></div>
+    <div class="logo-c"><span class="logo"><svg class="mark" viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="#B3241C" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M10 13h12M10 17h12M13 21h6"/></svg></span></div>
+    <h1 data-m>The Corner<br>Press</h1>
+    <p class="deck" data-m>Coffee, plates and one long table. Open from eight until the last cup at eleven.</p>
+    <div class="rule" data-mr></div>
   </header>
-
   <section class="lede">
-    <p>We roast on Tuesdays, bake at seven, and keep the kitchen open through the quiet hours of the afternoon. Everything on the list below is made in the room behind the counter.</p>
+    <p data-m>We roast on Tuesdays, bake at seven, and keep the kitchen open through the quiet hours of the afternoon. Everything on the list below is made in the room behind the counter.</p>
   </section>
-
-  <div class="menu-t"><h2>Bill of fare</h2><span>Prices in rupees</span></div>
+  <div class="menu-t"><h2 data-m>Bill of fare</h2><span data-m>33 items</span></div>
+  <div class="cat-h" data-m>Coffee</div>
   <ol class="bill">
-      <li><span class="nm">Flat White</span><span class="pr">₹160</span><span class="ds">Double shot, steamed milk</span></li>
-      <li><span class="nm">Cold Brew</span><span class="pr">₹190</span><span class="ds">Eighteen hours, over ice</span></li>
-      <li><span class="nm">Cappuccino</span><span class="pr">₹150</span><span class="ds">House blend, cocoa dust</span></li>
-      <li><span class="nm">Butter Croissant</span><span class="pr">₹140</span><span class="ds">Baked at seven every morning</span></li>
-      <li><span class="nm">Mushroom Toast</span><span class="pr">₹280</span><span class="ds">Sourdough, garlic cream, thyme</span></li>
-      <li><span class="nm">Hand-cut Pasta</span><span class="pr">₹340</span><span class="ds">Tomato, basil, parmesan</span></li>
-      <li><span class="nm">Basement Burger</span><span class="pr">₹290</span><span class="ds">Cheddar, pickles, house sauce</span></li>
-      <li><span class="nm">Chocolate Cake</span><span class="pr">₹200</span><span class="ds">Dark, salted, warm</span></li>
+    <li data-m><span class="nm">Espresso</span><span class="pr">₹120</span><span class="ds">Single shot, 30 ml</span></li>
+    <li data-m><span class="nm">Doppio</span><span class="pr">₹140</span><span class="ds">Two shots, straight up</span></li>
+    <li data-m><span class="nm">Flat White</span><span class="pr">₹160</span><span class="ds">Double shot, steamed milk</span></li>
+    <li data-m><span class="nm">Cappuccino</span><span class="pr">₹150</span><span class="ds">House blend, cocoa dust</span></li>
+    <li data-m><span class="nm">Latte</span><span class="pr">₹170</span><span class="ds">Long pour, thin foam</span></li>
+    <li data-m><span class="nm">Mocha</span><span class="pr">₹200</span><span class="ds">Dark cocoa, whipped cream</span></li>
+    <li data-m><span class="nm">Cold Brew</span><span class="pr">₹190</span><span class="ds">Eighteen hours, over ice</span></li>
+    <li data-m><span class="nm">Iced Latte</span><span class="pr">₹180</span><span class="ds">Double shot, cold milk</span></li>
+    <li data-m><span class="nm">Filter Coffee</span><span class="pr">₹110</span><span class="ds">South Indian, poured tall</span></li>
+  </ol>
+  <div class="cat-h" data-m>Tea &amp; Cold</div>
+  <ol class="bill">
+    <li data-m><span class="nm">Masala Chai</span><span class="pr">₹90</span><span class="ds">Boiled hard with ginger</span></li>
+    <li data-m><span class="nm">Green Tea</span><span class="pr">₹100</span><span class="ds">Loose leaf, honey alongside</span></li>
+    <li data-m><span class="nm">Lemon Iced Tea</span><span class="pr">₹130</span><span class="ds">Cold brewed, no syrup</span></li>
+    <li data-m><span class="nm">Virgin Mojito</span><span class="pr">₹150</span><span class="ds">Lime, mint, soda</span></li>
+    <li data-m><span class="nm">Cold Coffee</span><span class="pr">₹180</span><span class="ds">Blended thick with ice</span></li>
+  </ol>
+  <div class="cat-h" data-m>Breakfast</div>
+  <ol class="bill">
+    <li data-m><span class="nm">Butter Croissant</span><span class="pr">₹140</span><span class="ds">Baked at seven</span></li>
+    <li data-m><span class="nm">Almond Croissant</span><span class="pr">₹170</span><span class="ds">Frangipane, flaked almonds</span></li>
+    <li data-m><span class="nm">Mushroom Toast</span><span class="pr">₹280</span><span class="ds">Sourdough, garlic cream, thyme</span></li>
+    <li data-m><span class="nm">Avocado Toast</span><span class="pr">₹300</span><span class="ds">Chilli, lime, seeds</span></li>
+    <li data-m><span class="nm">Big Breakfast</span><span class="pr">₹320</span><span class="ds">Eggs, toast, sausage, tomato</span></li>
+    <li data-m><span class="nm">Eggs Benedict</span><span class="pr">₹340</span><span class="ds">Ham, hollandaise, muffin</span></li>
+  </ol>
+  <div class="cat-h" data-m>Kitchen</div>
+  <ol class="bill">
+    <li data-m><span class="nm">Hand-cut Pasta</span><span class="pr">₹340</span><span class="ds">Tomato, basil, parmesan</span></li>
+    <li data-m><span class="nm">Arrabbiata</span><span class="pr">₹320</span><span class="ds">Chilli, garlic, penne</span></li>
+    <li data-m><span class="nm">Pesto Pasta</span><span class="pr">₹350</span><span class="ds">Basil, pine nut, olive oil</span></li>
+    <li data-m><span class="nm">Margherita Pizza</span><span class="pr">₹300</span><span class="ds">San Marzano, mozzarella</span></li>
+    <li data-m><span class="nm">Farmhouse Pizza</span><span class="pr">₹380</span><span class="ds">Peppers, corn, mushroom</span></li>
+    <li data-m><span class="nm">Basement Burger</span><span class="pr">₹290</span><span class="ds">Cheddar, pickles, house sauce</span></li>
+    <li data-m><span class="nm">Chicken Burger</span><span class="pr">₹330</span><span class="ds">Buttermilk fried, slaw</span></li>
+    <li data-m><span class="nm">Club Sandwich</span><span class="pr">₹260</span><span class="ds">Three layers, fries</span></li>
+  </ol>
+  <div class="cat-h" data-m>Sweet</div>
+  <ol class="bill">
+    <li data-m><span class="nm">Chocolate Cake</span><span class="pr">₹200</span><span class="ds">Dark, salted</span></li>
+    <li data-m><span class="nm">Cheesecake</span><span class="pr">₹240</span><span class="ds">Baked, berry compote</span></li>
+    <li data-m><span class="nm">Brownie &amp; Ice Cream</span><span class="pr">₹220</span><span class="ds">Walnut, vanilla</span></li>
+    <li data-m><span class="nm">Tiramisu</span><span class="pr">₹260</span><span class="ds">Coffee, mascarpone</span></li>
+    <li data-m><span class="nm">Gulab Jamun</span><span class="pr">₹120</span><span class="ds">Two to a plate</span></li>
   </ol>
 
-  <q>The card on the table is not a menu. It is the door to it.</q>
-
-  <section class="cardbox">
+  <q data-m>The card on the table is not a menu. It is the door to it.</q>
+  <div class="orn" data-m>◆ ◆ ◆</div>
+  <section class="cardbox" data-m>
     <h3>The card</h3>
-    <p>A card the size of a credit card sits on every table. <b>Tap it against a phone</b> and this page opens — the menu, our number, and the review form. Nothing to install, nothing to scan.</p>
+    <p>A card the size of a credit card sits on every table, printed with the same red as this heading. <b>This page is what it carries</b> — the list, our number, and the review form.</p>
     <div class="links">
       <a href="https://www.google.com/maps/search/?api=1&query=The+Corner+Press+Ujjain" target="_blank" rel="noopener">Leave a review</a>
       <a href="https://wa.me/917583083647?text=The%20Corner%20Press" target="_blank" rel="noopener">WhatsApp us</a>
@@ -91,7 +159,64 @@ q{display:block;font-family:"Fraunces",serif;font-style:italic;font-size:clamp(2
       <a href="#top">Back to top</a>
     </div>
   </section>
-
-  <footer class="foot"><span>8 am – 11 pm daily<br>Sarafa, Ujjain</span><span>Demo page<br>Not a real venue</span></footer>
+  <footer class="foot" data-m><span>8 am – 11 pm daily<br>Sarafa, Ujjain</span><span>Demo page<br>Not a real venue</span></footer>
 </div>
+
+<script>
+/* ============================================================
+   MOTION — one place. Change a number here and the whole page follows.
+   dur: ms per element. stagger: ms between siblings. dist: px travelled.
+   parallax: 0 = off, 0.08 = subtle drift. Set them all to 0 for no motion.
+   ============================================================ */
+var MOTION = { dur: 760, ease: "cubic-bezier(.22,.61,.36,1)", dist: 26, stagger: 70, parallax: 0.07 };
+(function(){
+  var r = document.documentElement.style;
+  r.setProperty("--m-dur", MOTION.dur + "ms");
+  r.setProperty("--m-ease", MOTION.ease);
+  r.setProperty("--m-dist", MOTION.dist + "px");
+  r.setProperty("--m-stagger", MOTION.stagger + "ms");
+
+  function group(list){
+    var parent = null, n = 0;
+    list.forEach(function(el){
+      if (el.parentNode !== parent) { parent = el.parentNode; n = 0; }
+      el.style.setProperty("--i", n++);
+    });
+  }
+  var reveal = [].slice.call(document.querySelectorAll("[data-m],[data-mx]"));
+  group(reveal);
+  if (!("IntersectionObserver" in window)) { reveal.forEach(function(el){ el.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function(en){
+    en.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+  reveal.forEach(function(el){ io.observe(el); });
+
+  /* parallax on marked images */
+  var mp = [].slice.call(document.querySelectorAll("[data-mp]"));
+  if (mp.length && MOTION.parallax){
+    var tick = false;
+    function frame(){
+      tick = false;
+      var vh = window.innerHeight;
+      mp.forEach(function(el){
+        var b = el.getBoundingClientRect();
+        var off = (b.top + b.height / 2 - vh / 2) * MOTION.parallax;
+        el.style.transform = "translate3d(0," + off.toFixed(1) + "px,0)";
+      });
+    }
+    window.addEventListener("scroll", function(){ if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
+    window.addEventListener("resize", frame);
+    frame();
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var rs=[].slice.call(document.querySelectorAll('[data-mr]'));
+  if(!('IntersectionObserver' in window)){rs.forEach(function(r){r.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});
+  rs.forEach(function(r){io.observe(r)});
+})();
+</script>
 </body></html>
