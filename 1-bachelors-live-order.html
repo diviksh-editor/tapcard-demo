@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bachelors Cafe · Connected Ordering Trial</title>
+<meta name="theme-color" content="#FBF3E6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+/* ============================================================
+   PALETTE — swap these three and the whole site follows.
+   ============================================================ */
+:root{
+  --base:   #FBF3E6;   /* page */
+  --text:   #17110C;   /* ink */
+  --accent: #FF5A3C;   /* tomato, fills and big type */
+  --card:   #FFFFFF;   /* cards, plates, thumbs */
+
+  --dim:        color-mix(in srgb, var(--text) 64%, var(--base));
+  --line:       color-mix(in srgb, var(--text) 20%, var(--base));
+  --accent-ink: color-mix(in srgb, var(--accent) 74%, var(--text));
+  --serif:  "Instrument Serif", "Times New Roman", Georgia, serif;
+  --sans:   "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --brown:  #4A2612;   /* the coffee: the dark of the cut-out drink, not the ink */
+  --float:  0 18px 44px -26px rgba(23,17,12,.42);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--base);color:var(--text);font-family:var(--sans);
+  overflow:hidden;
+}
+.stage{
+  position:fixed;inset:0;display:none;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 28px) 24px calc(env(safe-area-inset-bottom) + 26px);
+  overflow-y:auto;overscroll-behavior:contain;
+}
+.stage.on{display:flex}
+@media (min-width:520px){
+  .stage{max-width:430px;margin:0 auto;left:0;right:0}
+}
+
+/* ---------- 1. HI ---------- */
+#s-hi{justify-content:flex-start;padding-top:calc(env(safe-area-inset-top) + 30px);cursor:pointer}
+.hi-mid{position:absolute;left:0;right:0;top:0;z-index:3}
+.hi-top{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 30px);display:flex;justify-content:center;align-items:baseline;gap:26px}
+.hi-brand{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
+/* Hi and the hand are one centred row: the hand is a small mark at the Hi's cap
+   height, clear of the i, and the flex gap keeps that gap at any viewport width. */
+.hi-row{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 341.5px);
+  display:flex;align-items:center;justify-content:center;gap:22px;z-index:3}
+.hi{font-family:var(--serif);font-weight:400;line-height:.78;letter-spacing:-.015em;
+  font-size:clamp(150px,53.8vw,210px);margin:0;position:relative;z-index:3}
+.hi>span{display:inline-block;opacity:0;transform:translateY(22px);
+  animation:pop .95s cubic-bezier(.22,.61,.36,1) forwards}
+.hi>span:nth-child(1){animation-delay:.14s}
+.hi>span:nth-child(2){animation-delay:.22s}
+.hi i{font-style:normal;color:var(--accent);display:inline-block;opacity:0;transform:translateY(22px);
+  animation:pop .9s cubic-bezier(.22,.61,.36,1) .34s forwards}
+@keyframes pop{to{opacity:1;transform:translateY(0)}}
+/* the mark: a 70px hand box. the wave frame is 444x362 with the hand inset in it,
+   so the img is scaled and offset inside the box to land the hand exactly here. */
+.hi-mark{position:absolute;left:.8398em;top:-.138em;width:70px;height:67.9px;z-index:3;
+  animation:handIn 1s cubic-bezier(.22,.61,.36,1) .1s both}
+.hi-mark img{position:absolute;display:block;will-change:transform}
+.hi-mark .still{left:0;top:0;width:70px;height:67.9px;display:none}
+.hi-mark .handwrap{position:absolute;left:0;top:0;width:70px;height:67.9px;overflow:visible;pointer-events:none}
+.hi-mark .wave{width:110.2px;height:89.8px;left:-25.4px;top:-5.2px}
+.hi-mark .handwrap,.hi-mark .still{transform:rotate(7deg)}
+@media (prefers-reduced-motion:reduce){.hi-mark .handwrap{display:none}.hi-mark .still{display:block}}
+@keyframes handIn{from{opacity:0;transform:translateY(34px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes wave{from{transform:rotate(-9deg)}to{transform:rotate(5deg)}}
+@keyframes scIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes drift1{from{transform:translateY(0) rotate(-2.5deg)}to{transform:translateY(-9px) rotate(-1deg)}}
+@keyframes drift2{from{transform:translateY(0) rotate(3deg)}to{transform:translateY(-7px) rotate(1.4deg)}}
+.tap-hint{margin-top:auto;text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);
+  animation:fade 1s ease 1.3s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- 2. WELCOME ---------- */
+#s-welcome{justify-content:flex-start;gap:0;padding:0 24px}
+/* the name block fills the first screen, the menu follows underneath */
+.wel-hero{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;
+  padding:calc(env(safe-area-inset-top) + 28px) 0 calc(env(safe-area-inset-bottom) + 28px)}
+/* the venue page is set in the coffee brown, not the ink */
+#s-welcome .wel-name,#s-welcome .wel-eyebrow{color:var(--brown)}
+#s-welcome .wel-sub{color:color-mix(in srgb, var(--brown) 76%, var(--base))}
+.wel-eyebrow{font-size:11.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--accent-ink);
+  overflow:hidden;margin:0 0 18px}
+.wel-eyebrow span{display:block;transform:translateY(120%);animation:riseIn .9s cubic-bezier(.22,.61,.36,1) .12s forwards}
+.wel-name{font-family:var(--serif);font-weight:400;letter-spacing:.005em;line-height:.92;
+  font-size:clamp(58px,19vw,86px);margin:0}
+.wel-name .l{display:block;overflow:hidden}
+.wel-name .l i{display:block;font-style:normal;transform:translateY(106%);
+  animation:riseIn 1s cubic-bezier(.22,.61,.36,1) forwards}
+.wel-name .l:nth-child(1) i{animation-delay:.3s}
+.wel-name .l:nth-child(2) i{animation-delay:.4s}
+@keyframes riseIn{to{transform:translateY(0)}}
+.wel-sub{margin:20px 0 0;font-size:13.5px;line-height:1.55;color:var(--dim);max-width:30ch;
+  opacity:0;animation:fade .8s ease 1s forwards}
+/* the menu reads as part of the same page: same brown, same cream, no cards */
+.wel-menu{margin:0 0 calc(env(safe-area-inset-bottom) + 60px);
+  border-top:1px solid color-mix(in srgb, var(--brown) 22%, var(--base));padding-top:18px}
+.wm-head{display:flex;align-items:baseline;justify-content:space-between}
+.wm-head span{font-size:11px;letter-spacing:.34em;text-transform:uppercase;
+  color:color-mix(in srgb, var(--brown) 72%, var(--base))}
+.wm-head i{font-style:normal;font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:color-mix(in srgb, var(--brown) 46%, var(--base))}
+.wm-group{margin-top:26px}
+.wm-label{font-family:var(--serif);font-size:19px;line-height:1;margin:0 0 4px;color:var(--brown);opacity:.78}
+.wm-item{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  width:100%;background:none;border:0;text-align:left;font:inherit;cursor:pointer;
+  padding:16px 0 0;margin-top:16px;color:var(--brown);
+  border-top:1px solid color-mix(in srgb, var(--brown) 13%, var(--base));
+  -webkit-tap-highlight-color:transparent}
+.wm-name{font-family:var(--serif);font-size:24px;line-height:1.05}
+.wm-plus{width:7px;height:7px;flex:none;margin-right:3px;
+  border-top:1px solid color-mix(in srgb, var(--brown) 58%, var(--base));
+  border-right:1px solid color-mix(in srgb, var(--brown) 58%, var(--base));
+  transform:rotate(45deg)}
+.wm-item:active .wm-name{opacity:.6}
+
+/* the dish view: the same page opening up, opened through the brown circle */
+.dish{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 30px) 24px calc(env(safe-area-inset-bottom) + 34px);
+  overflow-y:auto}
+.dish.on{display:flex}
+.dish-back{position:absolute;top:calc(env(safe-area-inset-top) + 26px);left:24px;
+  background:none;border:0;padding:6px 0;margin:0;font:inherit;cursor:pointer;
+  font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;
+  color:color-mix(in srgb, var(--brown) 62%, var(--base))}
+.dish-body{margin:auto 0;padding:26px 0 0}
+.dish-group{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;margin:0 0 16px;
+  color:color-mix(in srgb, var(--brown) 55%, var(--base))}
+.dish-name{font-family:var(--serif);font-weight:400;font-size:clamp(42px,13vw,58px);line-height:.95;
+  margin:0;color:var(--brown)}
+.dish-line{margin:18px 0 0;font-size:13.5px;line-height:1.55;max-width:30ch;
+  color:color-mix(in srgb, var(--brown) 76%, var(--base))}
+.dish-rule{height:1px;background:color-mix(in srgb, var(--brown) 20%, var(--base));
+  margin:32px 0 0;border:0}
+.dish-ing-label{margin:16px 0 9px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+  color:color-mix(in srgb, var(--brown) 52%, var(--base))}
+.dish-ing{margin:0;font-size:14.5px;line-height:1.8;color:var(--brown);max-width:26ch}
+@media (prefers-reduced-motion:reduce){
+  .wm-plus{transition:none!important}
+}
+
+/* ---------- 3. MENU ---------- */
+#s-menu{padding-top:calc(env(safe-area-inset-top) + 16px)}
+.brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.brand b{font-family:var(--serif);font-weight:400;letter-spacing:.02em;font-size:19px}
+.brand b i{font-style:normal;color:var(--accent-ink)}
+.brand span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.marquee{overflow:hidden;padding:10px 0;margin:2px -24px 26px;border-bottom:1px solid var(--line)}
+.marquee div{display:flex;gap:26px;white-space:nowrap;animation:slide 18s linear infinite;will-change:transform}
+.marquee span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.marquee span em{font-style:normal;color:var(--accent-ink)}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.menu-title{font-family:var(--serif);font-weight:400;letter-spacing:.005em;line-height:.94;font-size:clamp(40px,12vw,52px);margin:0 0 6px}
+.menu-note{font-size:12.5px;color:var(--dim);margin:0 0 24px;letter-spacing:.02em}
+.cats{display:flex;flex-direction:column;gap:11px;margin:2px 0 6px}
+.cat{
+  display:flex;align-items:center;gap:15px;width:100%;text-align:left;background:var(--card);border:0;
+  border-radius:20px;box-shadow:var(--float);color:var(--text);padding:13px 16px 13px 13px;font:inherit;cursor:pointer;
+  opacity:0;transform:translateY(18px);animation:rowIn .85s cubic-bezier(.22,.61,.36,1) forwards;
+  transition:transform .25s cubic-bezier(.22,.61,.36,1),box-shadow .25s ease;
+}
+.cat:active{transform:scale(.985)}
+@keyframes rowIn{to{opacity:1;transform:none}}
+.cat .th{width:56px;height:56px;flex:none;border-radius:16px;background:color-mix(in srgb, var(--base) 70%, var(--card));
+  display:grid;place-items:center;overflow:hidden}
+.cat .th img{width:50px;height:50px;object-fit:contain;transform:scale(1.07);filter:drop-shadow(0 6px 7px rgba(23,17,12,.16))}
+.cat .th.duo{display:flex;align-items:center;gap:0}
+.cat .th.duo img{width:29px;height:48px;transform:scale(1)}
+.cat .t{font-size:19px;font-weight:500;letter-spacing:-.01em;flex:1;min-width:0;line-height:1.15}
+.cat .t i{display:block;font-style:normal;font-size:10.5px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+.cat .a{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex:none;
+  transition:background .2s,border-color .2s,transform .2s}
+.cat .a svg{width:11px;height:11px}
+.cat:active .a{background:var(--accent);border-color:var(--accent);transform:rotate(45deg)}
+.cat:active .a svg path{stroke:var(--base)}
+
+/* ---------- 4. CATEGORY ---------- */
+.cat-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.back{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;
+  flex:none;cursor:pointer}
+.back svg{width:12px;height:12px}
+.back:active{background:var(--card)}
+.cat-kicker{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-ink)}
+.cat-title{font-family:var(--serif);font-weight:400;letter-spacing:.005em;line-height:.94;font-size:clamp(46px,14vw,62px);margin:14px 0 22px}
+.items{display:flex;flex-direction:column;background:var(--card);border-radius:22px;padding:4px 18px;box-shadow:var(--float)}
+.item{
+  display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:none;border:0;
+  border-top:1px solid var(--line);padding:18px 0;color:var(--text);font:inherit;cursor:pointer;
+  opacity:0;transform:translateY(16px);animation:rowIn .8s cubic-bezier(.22,.61,.36,1) forwards;
+}
+.item:first-child{border-top:0}
+.item .nm{flex:1}
+.item .nm b{display:block;font-size:17px;font-weight:500;letter-spacing:-.005em}
+.item .nm i{display:block;font-style:normal;font-size:12.5px;color:var(--dim);margin-top:5px;line-height:1.55}
+.item .pr{font-size:15px;font-weight:600;color:var(--accent-ink);flex:none;padding-top:3px}
+.item:active{background:var(--card)}
+
+/* ---------- 5. ITEM ---------- */
+#s-item{padding-top:calc(env(safe-area-inset-top) + 14px)}
+.item-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.item-crumb{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.art{height:286px;display:grid;place-items:center;margin:4px 0 6px;position:relative}
+.art img{width:274px;height:274px;object-fit:contain;
+  filter:drop-shadow(0 22px 24px rgba(23,17,12,.18))}
+.cutwrap{display:grid;place-items:center;animation:plateIn 1s cubic-bezier(.22,.61,.36,1) both}
+.art .m-coffee,.art .m-shake,.art .m-dessert{animation:bob 2.8s ease-in-out infinite alternate}
+.art .m-pasta,.art .m-burger,.art .m-sandwich,.art .m-fries,.art .m-starter{animation:wob 3.4s ease-in-out infinite alternate}
+.art .m-pizza{animation:spinSlow 30s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.item-name{font-family:var(--serif);font-weight:400;letter-spacing:.005em;line-height:.94;font-size:clamp(42px,13vw,56px);margin:8px 0 12px}
+.item-desc{font-size:13.5px;line-height:1.7;color:var(--dim);margin:0 0 20px;max-width:34ch}
+.item-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.price{font-size:19px;font-weight:800;color:var(--accent-ink);letter-spacing:-.01em}
+.chip{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
+  background:var(--card);border-radius:999px;padding:7px 12px;box-shadow:var(--float)}
+.also{display:flex;flex-direction:column;gap:11px;margin:0 0 24px}
+.also p{margin:0;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.also .row{display:flex;gap:8px;flex-wrap:wrap}
+.also .row button{background:var(--card);border:0;border-radius:999px;color:var(--text);box-shadow:var(--float);
+  font:inherit;font-size:12px;padding:11px 15px;cursor:pointer}
+.also .row button:active{background:var(--card)}
+.pager{display:flex;gap:10px;margin-top:auto}
+.pager button{flex:1;background:var(--card);border:0;border-radius:16px;color:var(--text);box-shadow:var(--float);
+  font:inherit;font-size:12.5px;letter-spacing:.08em;padding:15px 10px;cursor:pointer}
+.pager button:active{background:var(--card)}
+.pager .next{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- art motion ---------- */
+.plate{transform-origin:50% 50%;animation:plateIn .95s cubic-bezier(.22,.61,.36,1) both}
+@keyframes plateIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.pop{animation:artPop .85s cubic-bezier(.22,.61,.36,1) both}
+@keyframes artPop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+.d1{animation-delay:.15s}.d2{animation-delay:.23s}.d3{animation-delay:.31s}.d4{animation-delay:.39s}.d5{animation-delay:.47s}
+.steam path{stroke:var(--text);stroke-width:3;fill:none;opacity:.5;stroke-linecap:round;
+  stroke-dasharray:26 40;animation:steam 2.6s linear infinite}
+.steam path:nth-child(2){animation-delay:.5s}
+.steam path:nth-child(3){animation-delay:1s}
+@keyframes steam{from{stroke-dashoffset:66;transform:translateY(4px)}to{stroke-dashoffset:-26;transform:translateY(-6px)}}
+.bub circle{fill:var(--text);opacity:.35;animation:bub 2.4s ease-in-out infinite}
+.bub circle:nth-child(2){animation-delay:.6s}
+.bub circle:nth-child(3){animation-delay:1.2s}
+@keyframes bub{0%{transform:translateY(6px);opacity:0}35%{opacity:.5}100%{transform:translateY(-22px);opacity:0}}
+.swirl{fill:none;stroke-linecap:round;stroke-dasharray:220;
+  animation:draw 1.1s ease .25s both}
+@keyframes draw{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}
+.spin{transform-origin:50% 50%;animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:bob 2.2s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.wob{transform-origin:50% 100%;animation:wob 2.4s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.drop{animation:drop .55s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+
+/* ---------- tap transition: a dark brown circle opens out of the middle ---------- */
+.wipe{position:fixed;left:50%;top:50%;border-radius:50%;background:var(--brown);
+  transform:translate(-50%,-50%) scale(0);pointer-events:none;z-index:80;will-change:transform;
+  transition:transform .56s cubic-bezier(.55,.06,.68,.19)}
+.wipe.go{transform:translate(-50%,-50%) scale(1)}
+/* the Hi rides ON TOP of the brown while it opens. the wipe paints above the
+   stage (the stage owns a stacking context), so the row is lifted out of it and
+   its entrance animations are frozen at the values they had already settled on. */
+.hi-row.hi-lift{position:fixed;left:0;right:0;max-width:430px;margin:0 auto;z-index:85;
+  transition:opacity .22s ease}
+.hi-row.hi-lift,.hi-row.hi-lift *{animation:none!important}
+.hi-row.hi-lift .hi>span,.hi-row.hi-lift .hi i{opacity:1;transform:none}
+.hi-row.hi-lift .hi-mark{opacity:1;transform:none}
+.hi-row.hi-lift .hi{color:var(--base)}
+.hi-row.hi-lift.out{opacity:0}
+
+/* ---------- effects layer ---------- */
+.stage.on{animation:stageIn .52s cubic-bezier(.22,.61,.36,1) both}
+@keyframes stageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.rv{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.rv>i{display:inline-block;font-style:inherit;transform:translateY(112%);
+  animation:rvIn .95s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes rvIn{to{transform:translateY(0)}}
+.tapwrap{position:relative;overflow:hidden}
+.rip{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--accent);
+  opacity:.3;pointer-events:none;transform:translate(-50%,-50%) scale(0);
+  animation:rip .62s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(30);opacity:0}}
+.cat,.item{will-change:transform;transition:transform .18s cubic-bezier(.22,.61,.36,1)}
+.cat.press,.item.press{transform:scale(.978) rotate(-.4deg)}
+.cat.done,.item.done{animation:none;opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;animation-iteration-count:1!important}
+}
+</style>
+<style>*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}
+.bc-app{--cream:#fbf3e6;--brown:#4a2612;--paper:#fff;--ink:#25190f;--soft:#685347;--rule:#e4d2bd;--warm:#f2dfcc;--tomato:#ae3926;--pink:#ffded0;--serif:Instrument Serif,Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);min-height:100dvh;font:16px/1.45 system-ui,Arial,sans-serif;overflow-wrap:anywhere}
+.bc-app button,.bc-app a{color:inherit}.bc-app button:focus-visible,.bc-app a:focus-visible,.bc-app input:focus-visible,.bc-app textarea:focus-visible,.bc-app select:focus-visible{outline:3px solid #9d3b25;outline-offset:3px}.bc-app button:disabled{opacity:.50;cursor:not-allowed}
+.bc-bar{display:flex;justify-content:space-between;align-items:center;padding:12px clamp(15px,5vw,44px);border-bottom:1px solid var(--rule);gap:4px;max-width:1160px;margin:auto}.bc-nav{display:flex;align-items:center;gap:2px}.bc-brand,.bc-navbtn,.bc-cart,.bc-back{padding:8px;border:0;background:transparent;cursor:pointer;min-height:44px;font-weight:600;font-size:14px}.bc-brand{font:28px/1 var(--serif);letter-spacing:-.03em;padding-left:0;text-align:left;color:var(--brown);max-width:55%}.bc-brand i{color:var(--tomato)}.bc-cart{display:flex;gap:4px;align-items:center}.bc-cart svg{width:23px;height:23px}.bc-banner{font-size:10px;padding:8px 13px;background:var(--warm);text-align:center;letter-spacing:.16em;font-weight:750;color:#6e3825}
+.bc-shell{width:min(100%,1080px);margin:0 auto;padding:27px clamp(16px,5vw,44px) 26px}.bc-lede{margin:0 0 21px}.bc-title{font:clamp(47px,10vw,88px)/.91 var(--serif);letter-spacing:-.027em;color:var(--brown);margin:7px 0 12px;outline:none}.bc-sub{font:29px/1.1 var(--serif);margin:14px 0 6px;color:var(--brown)}.bc-eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:.17em;font-weight:730;color:var(--tomato)}.bc-caption{margin:5px 0 10px;color:var(--soft);font-size:14px}.bc-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);cursor:pointer;font-size:14px;font-weight:700;text-decoration:none;text-align:center}.bc-app .bc-primary{background:var(--brown);border-color:var(--brown);color:var(--cream)}.bc-app .bc-light{background:transparent;border-color:#cbb096}.bc-wide{margin-top:16px;width:100%}.bc-linkset{display:flex;gap:7px;flex-wrap:wrap}.bc-back{padding-left:0;color:var(--soft)!important}.bc-low{max-width:1080px;margin:0 auto;padding:0 clamp(16px,5vw,44px) 12px;display:flex;gap:12px;align-items:center;color:var(--soft);flex-wrap:wrap}
+.bc-welcome{margin-top:16px;min-height:65vh;display:grid;place-items:center;text-align:center}.bc-welcome-inner{width:100%;border:1px solid var(--rule);border-radius:25px;padding:26px 16px;background:#f8ebd8;position:relative;overflow:hidden}.bc-hi .bc-title{font-size:clamp(90px,24vw,180px);animation:bc-rise .48s ease both}.bc-welcome-food{display:flex;justify-content:center;align-items:center;height:clamp(160px,26vw,235px);max-width:590px;margin:auto}.bc-welcome-food .bc-food{width:50%;height:100%;animation:bc-float 3s ease-in-out infinite alternate}.bc-welcome-food .bc-food:first-child{animation-delay:-1.7s}.bc-table-card{background:var(--brown);color:var(--cream);border-radius:21px;padding:22px 27px;min-height:124px;margin:0 0 15px;max-width:540px}.bc-table-card .bc-eyebrow{color:#ffd8c8}.bc-table-card strong{display:block;font:52px/1 var(--serif);margin-top:5px}.bc-table-grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));max-width:540px}.bc-table-grid button{min-height:49px}.bc-table-actions{max-width:540px}.bc-table-note{margin-bottom:18px;display:flex;gap:8px;align-items:center;color:var(--soft);font-size:14px}.bc-table-note b{color:var(--brown)}
+.bc-feature{width:100%;background:var(--warm);border:1px solid var(--rule);border-radius:23px;text-align:left;display:flex;align-items:center;justify-content:space-between;padding:13px 16px 14px;cursor:pointer;min-height:139px;overflow:hidden;margin:0 0 15px}.bc-feature-copy{display:grid;gap:4px}.bc-serif{font:clamp(27px,6vw,47px)/1 var(--serif);color:var(--brown)}.bc-feature-price{font-weight:750;font-size:14px;color:var(--brown)}.bc-food{width:100%;object-fit:contain;display:block}.bc-feature .bc-food{width:47%;max-width:310px;height:130px;animation:bc-float 3s ease-in-out infinite alternate}.bc-food-empty{display:grid!important;place-items:center;color:var(--soft);font-size:11px;text-align:center}.bc-counters,.bc-dishes{display:grid;gap:9px}.bc-counter{width:100%;cursor:pointer;display:grid;grid-template-columns:51px minmax(0,1fr) auto;align-items:center;gap:11px;background:var(--paper);border:1px solid var(--rule);padding:9px;border-radius:15px;text-align:left;min-height:66px}.bc-counter .bc-food{height:45px;background:#f3e4d4;border-radius:9px}.bc-counter strong{display:block;line-height:1.2}.bc-counter small{display:block;color:var(--soft);line-height:1.3;margin-top:3px;font-size:12px}.bc-arrow{padding:3px 8px;color:var(--tomato);font-size:18px}.bc-footer{margin-top:18px;border-top:1px solid var(--rule);padding-top:13px}.bc-footer .bc-linkset{margin:7px 0}.bc-price,.bc-itemprice{color:var(--brown);white-space:nowrap}.bc-itemprice{font-size:23px;font-weight:750;margin:5px 0}.bc-item-grid{display:grid;gap:12px}.bc-itemlead{margin:8px 0 0}.bc-itemlead .bc-lede{margin-bottom:8px}.bc-label{font-size:13px;color:var(--tomato);font-weight:650}.bc-plate{border-radius:19px;background:var(--warm);margin:0;display:flex;align-items:center;justify-content:center;min-height:173px;overflow:hidden;padding:8px 20px}.bc-plate .bc-food{height:clamp(166px,31vw,270px);width:min(100%,440px);animation:bc-rise .45s ease both,bc-float 2.5s .5s ease-in-out infinite alternate}.bc-row,.bc-grand{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.bc-controls{margin-top:17px}.bc-step{display:inline-flex;align-items:center;justify-content:flex-end;gap:5px;font-variant-numeric:tabular-nums}.bc-stepbtn{border:1px solid var(--rule);border-radius:10px;background:white;width:44px;height:44px;font-size:21px;cursor:pointer}.bc-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.bc-check{display:flex;align-items:center;gap:7px;min-height:44px;border:1px solid var(--rule);border-radius:9px;background:var(--paper);padding:7px;font-size:13px;cursor:pointer}.bc-check input{accent-color:var(--brown);width:17px;height:17px;min-width:17px;margin:0}.bc-check:has(input:checked){background:var(--pink);border-color:#d59581}.bc-basket-row,.bc-order-card{border-radius:14px;padding:12px;background:white;border:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;margin-bottom:9px}.bc-basket-row .bc-back{text-align:right}.bc-grand{border-top:1px solid var(--rule);padding:13px 0;font-size:18px;color:var(--brown)}.bc-field{display:grid;gap:5px;font-size:14px;font-weight:650;margin:12px 0}.bc-input{width:100%;min-height:44px;background:white;border:1px solid #bfa78d;border-radius:10px;color:var(--ink);padding:9px 11px;min-width:0}.bc-input[type=checkbox]{padding:0}.bc-input[type=file]{font-size:13px}textarea.bc-input{min-height:76px;resize:vertical}.bc-status{font-size:14px;color:var(--soft);margin:8px 0}.bc-status:not(:empty){padding:8px 11px;background:var(--warm);border-radius:8px}.bc-error{color:#812d1f;background:var(--pink)!important}.bc-editphoto{padding:7px;margin:4px 0 12px;background:var(--warm);border-radius:12px}.bc-editphoto img,.bc-editphoto .bc-food-empty{height:110px}.bc-stars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:395px}.bc-star{border-radius:9px;border:1px solid #cbb298;min-height:45px;background:var(--paper);cursor:pointer}.bc-active{background:var(--pink)!important;border-color:#c47562!important;color:#872d21!important}.bc-basket-rail{position:sticky;bottom:0;z-index:2;max-width:1080px;margin:0 auto;padding:8px 16px;background:var(--cream);border-top:1px solid var(--rule)}.bc-basket-rail .bc-btn{width:100%}.bc-order-card{display:block}.bc-list{margin:7px 0 0;padding-left:20px}.bc-alert{background:var(--pink);padding:12px 14px;border:1px solid #d59581;border-radius:12px;color:#872d21;font-weight:700;margin:12px 0}.bc-desk-led{font-size:13px;color:var(--soft);margin:10px 0}.bc-access{max-width:620px}
+@keyframes bc-rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}@keyframes bc-float{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-6px) rotate(1deg)}}
+@media(min-width:680px){.bc-counters,.bc-dishes{grid-template-columns:repeat(2,minmax(0,1fr))}.bc-feature{padding:17px 28px}.bc-feature .bc-food{height:184px}.bc-item-grid{grid-template-columns:.86fr 1.14fr;align-items:center}.bc-controls,.bc-shell:has(.bc-stars) .bc-linkset{max-width:640px}.bc-stars{margin-top:16px}}@media(prefers-reduced-motion:reduce){.bc-app *{animation:none!important;scroll-behavior:auto!important}}
+.bc-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:640px}.bc-metrics>div{background:white;border:1px solid var(--rule);border-radius:12px;padding:12px}.bc-metrics small,.bc-metrics strong{display:block}.bc-metrics strong{font-size:26px;color:var(--brown)}.bc-chart{display:flex;gap:2px;height:155px;padding:9px 4px 0;border-bottom:1px solid var(--rule);width:100%;max-width:780px}.bc-lane{height:100%;width:0;flex:1;text-align:center;position:relative;color:var(--soft);font-size:9px}.bc-lane meter{appearance:none;transform:rotate(-90deg);position:absolute;width:118px;height:clamp(4px,1.9vw,16px);left:50%;top:49%;transform-origin:center;translate:-50% -50%}.bc-lane meter::-webkit-meter-bar{background:#f0e2d3;border:none;border-radius:3px}.bc-lane meter::-webkit-meter-optimum-value,.bc-lane meter::-webkit-meter-suboptimum-value,.bc-lane meter::-webkit-meter-even-less-good-value{background:#a9402a}.bc-lane span{position:absolute;bottom:0;left:50%;transform:translateX(-50%)}.bc-stats-details{margin-top:12px}.bc-stats-details summary{cursor:pointer;padding:10px 0;font-size:14px;font-weight:700}
+.bc-notice{max-width:992px;margin:10px auto 0;padding:8px 12px;background:var(--pink);color:#832e1e;border:1px solid #d59581;border-radius:10px;font-size:14px;font-weight:700}.bc-notice .bc-btn{margin:4px 0 0 6px}.bc-picks{margin:20px 0}.bc-nav{flex-wrap:wrap;justify-content:flex-end}.bc-app{min-height:100vh;min-height:100dvh}.bc-basket-row .bc-step{justify-content:flex-start}
+.bc-cart-art{display:flex;align-items:center;min-height:39px;margin:4px 0 3px;padding-left:2px}.bc-cart-art .bc-food{width:44px;height:39px;object-fit:contain;border-radius:10px;background:#f8efe4;border:1px solid #eadac7;margin-left:-2px}.bc-cart-art .bc-food+.bc-food{margin-left:-6px}.bc-cart-over{font-size:12px;line-height:1;color:var(--brown);font-weight:750;background:var(--warm);border-radius:99px;padding:6px;margin-left:3px}
+.bc-brand{flex-shrink:0}.bc-chart .bc-lane span{white-space:nowrap}.bc-navbtn{padding:6px;font-size:13px}.bc-nav{gap:0}
+.bc-metrics{gap:10px}.bc-metrics>div{padding:13px 15px 16px;min-height:102px}.bc-metrics>div:first-child{background:var(--brown);color:var(--cream);border-color:var(--brown)}.bc-metrics small{font-size:12px;font-weight:710;letter-spacing:.01em}.bc-metrics strong{font:clamp(36px,10vw,57px)/1 var(--serif);margin-top:5px;color:inherit}.bc-stats-note{line-height:1.4;margin:8px 0 18px}.bc-trend{border:1px solid var(--rule);border-radius:16px;background:#fffdf9;padding:12px;max-width:790px}.bc-trend svg{width:100%;display:block}.bc-trend-top,.bc-axis{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;color:var(--soft);font-size:11px}.bc-trend-top b{color:var(--brown);white-space:nowrap}.bc-trend-caption{margin:0}.bc-chart-empty{min-height:110px;display:grid;align-content:center;gap:5px;text-align:center}.bc-chart-empty strong{font:27px var(--serif);color:var(--brown)}.bc-ranked{list-style:none;padding:0;margin:7px 0 0;max-width:790px}.bc-ranked li{display:grid;grid-template-columns:22px 42px minmax(0,1fr) auto;align-items:center;gap:8px;background:white;border:1px solid var(--rule);border-radius:13px;margin-bottom:6px;padding:8px;font-size:13px}.bc-ranked img,.bc-ranked .bc-food-empty{width:42px;height:41px;background:var(--warm);border-radius:9px}.bc-ranked b,.bc-rank{font-size:11px;color:var(--brown);white-space:nowrap}
+.bc-track-card{background:var(--warm);border:1px solid var(--rule);padding:16px;border-radius:16px}.bc-desk-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:7px}.bc-desk-form>.bc-btn{grid-column:1/-1;justify-self:start}.bc-order-status{font-weight:720;color:var(--tomato);font-size:14px;margin:10px 0 0}
+.bc-plate-motion{position:fixed;inset:0;display:grid;place-items:center;z-index:999;pointer-events:none;background:#4a261218;animation:bc-plate-fade .64s ease both}.bc-plate-surface{position:relative;min-width:min(78vw,310px);height:clamp(98px,33vw,145px);border-radius:26px;background:#fffdf9;border:5px solid #efe8de;box-shadow:0 17px 40px #43251040,inset 0 0 0 1px #dfd5c7;display:flex;align-items:center;justify-content:center;gap:3px;padding:8px 14px;animation:bc-plate-land .6s cubic-bezier(.17,.63,.27,1) both}.bc-motion-dish{display:block;object-fit:contain;width:clamp(58px,19vw,96px);height:90%;animation:bc-plate-food .48s ease both}.bc-plate-surface[data-count="1"] .bc-motion-dish{width:min(50vw,175px)}.bc-plate-surface[data-count="2"] .bc-motion-dish{width:min(31vw,121px)}.bc-motion-more{position:absolute;right:9px;bottom:8px;font:700 12px system-ui;color:#4a2612;background:#f8e6d8;padding:3px 6px;border-radius:12px}@keyframes bc-plate-land{0%{transform:translateY(33px) scale(.9);opacity:0}38%,76%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-11px) scale(.98);opacity:0}}@keyframes bc-plate-fade{0%,100%{opacity:0}24%,76%{opacity:1}}@keyframes bc-plate-food{0%{transform:scale(.84)}100%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){.bc-plate-motion{display:none}}
+
+html:not(.bc-core-visible) #app{display:none}html.bc-core-visible body{overflow:auto}html.bc-core-visible #prog,.bc-core-visible .stage{display:none!important}html.bc-staff #app{display:block}.bc-original-addon{margin:16px 0 12px}.bc-original-addon .bc-app{min-height:0;background:transparent;font-family:var(--sans)}.bc-menu-tools{display:flex;justify-content:space-between;gap:6px;align-items:center;font-size:13px}.bc-trial-label{font-size:10px;letter-spacing:.1em}.bc-core-visible .bc-app{max-width:600px;margin:auto}.bc-core-visible .bc-title,.bc-original-addon .bc-sub{font-family:var(--serif)}</style></head>
+<body>
+
+<!-- 1. HI -->
+<section class="stage" id="s-hi">
+  <div class="hi-mid">
+  <div class="hi-top">
+    <span class="hi-brand">Bachelors Cafe</span>
+    <span class="hi-brand">Nanakheda, Ujjain</span>
+  </div>
+  <div class="hi-row">
+    <h1 class="hi"><span>H</span><span>i</span><i>.</i><b class="hi-mark" aria-hidden="true">
+      <img class="still" src="2-hand-black-right.png" alt="" width="70" height="68">
+      <span class="handwrap"><img class="wave" src="2-hand-wave-right.webp" alt=""></span>
+    </b></h1>
+  </div>
+  </div>
+  <p class="tap-hint">Tap to come in</p>
+</section>
+
+<!-- 2. WELCOME -->
+<section class="stage" id="s-welcome">
+  <div class="wel-hero">
+  <p class="wel-eyebrow"><span>Welcome to</span></p>
+  <h2 class="wel-name"><span class="l"><i>Bachelors</i></span><span class="l"><i>Cafe</i></span></h2>
+  <p class="wel-sub">Coffee, pasta and late plates in Nanakheda. Open till 11:30, every night.</p>
+  </div>
+
+  <div class="wel-menu">
+    <div class="wm-head"><span>The menu</span><i>Tap a dish</i></div>
+    <div class="wm-group">
+      <p class="wm-label">Coffee</p>
+      <button class="wm-item" type="button" data-group="Coffee" data-name="Cappuccino" data-line="Double shot, steamed milk, a thin cap of foam." data-ing="espresso, milk, milk foam">
+        <span class="wm-name">Cappuccino</span><span class="wm-plus" aria-hidden="true"></span>
+      </button>
+      <button class="wm-item" type="button" data-group="Coffee" data-name="Cold Coffee" data-line="Blended thick with ice, vanilla and a little sugar." data-ing="espresso, milk, sugar, ice, vanilla">
+        <span class="wm-name">Cold Coffee</span><span class="wm-plus" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="wm-group">
+      <p class="wm-label">Chai</p>
+      <button class="wm-item" type="button" data-group="Chai" data-name="Kadak Chai" data-line="Boiled hard with ginger, poured sweet and hot." data-ing="assam tea, milk, sugar, ginger, cardamom">
+        <span class="wm-name">Kadak Chai</span><span class="wm-plus" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="wm-group">
+      <p class="wm-label">Plates</p>
+      <button class="wm-item" type="button" data-group="Plates" data-name="Indori Poha" data-line="Steamed poha, sev and peanuts over the top, lemon on the side." data-ing="flattened rice, onion, peanuts, sev, curry leaves, lemon">
+        <span class="wm-name">Indori Poha</span><span class="wm-plus" aria-hidden="true"></span>
+      </button>
+      <button class="wm-item" type="button" data-group="Plates" data-name="Masala Maggi" data-line="Buttered, tossed with onion and tomato, a slice of cheese on top." data-ing="noodles, butter, onion, tomato, garam masala, cheese">
+        <span class="wm-name">Masala Maggi</span><span class="wm-plus" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="wm-group">
+      <p class="wm-label">Sweet</p>
+      <button class="wm-item" type="button" data-group="Sweet" data-name="Gulab Jamun" data-line="Warm and syrup-soaked, two to a plate." data-ing="khoya, sugar syrup, cardamom, saffron">
+        <span class="wm-name">Gulab Jamun</span><span class="wm-plus" aria-hidden="true"></span>
+      </button>
+      <button class="wm-item" type="button" data-group="Sweet" data-name="Chocolate Mousse" data-line="Dark chocolate, whipped cream, set cold." data-ing="dark chocolate, cream, egg, sugar">
+        <span class="wm-name">Chocolate Mousse</span><span class="wm-plus" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 3. MENU -->
+<section class="stage" id="s-menu">
+  <div class="brand"><b>Bachelors<i>.</i></b><span>Menu</span></div>
+  <div class="marquee" aria-hidden="true">
+    <div id="mq"></div>
+  </div>
+  <h2 class="menu-title">What are we<br>eating?</h2>
+  <p class="menu-note">Tap a counter to open it.</p>
+  <div class="cats" id="cats"></div>
+</section>
+
+<!-- 4. CATEGORY -->
+<section class="stage" id="s-cat">
+  <div class="cat-head">
+    <button class="back" data-go="menu" aria-label="Back">
+      <svg viewBox="0 0 12 12"><path d="M7.5 1.5 3 6l4.5 4.5" stroke="var(--text)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="cat-kicker" id="cat-kicker">Counter</span>
+  </div>
+  <h2 class="cat-title" id="cat-title">Coffee</h2>
+  <div class="items" id="items"></div>
+</section>
+
+<!-- 5. ITEM -->
+<section class="stage" id="s-item">
+  <div class="item-top">
+    <button class="back" data-go="cat" aria-label="Back">
+      <svg viewBox="0 0 12 12"><path d="M7.5 1.5 3 6l4.5 4.5" stroke="var(--text)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="item-crumb" id="item-crumb">Coffee</span>
+  </div>
+  <div class="art" id="art"></div>
+  <h2 class="item-name" id="item-name">Cappuccino</h2>
+  <p class="item-desc" id="item-desc"></p>
+  <div class="item-meta">
+    <span class="price" id="item-price">₹160</span>
+    <span class="chip" id="item-chip">Fresh brewed</span>
+  </div>
+  <div class="also" id="also"></div>
+  <div class="pager">
+    <button id="prev">Previous</button>
+    <button class="next" id="next">Next item</button>
+  </div>
+</section>
+
+<script>
+/* ============================================================
+   MENU DATA — edit here. Prices are demo values.
+   ============================================================ */
+var MENU = [
+  { id:'coffee', name:'Coffee', note:'All day, from 8 am', items:[
+    { n:'Espresso',        p:120, d:'Double shot, 30 ml. Straight up, no milk.',            k:'coffee', c:'Single origin' },
+    { n:'Cappuccino',      p:160, d:'Equal parts espresso, steamed milk and foam.',          k:'coffee', c:'House favourite' },
+    { n:'Cold Coffee',     p:180, d:'Blended with ice, milk and a little sugar. Thick.',     k:'coffee', c:'Most ordered' },
+    { n:'Hazelnut Latte',  p:190, d:'Roasted hazelnut syrup under a long milk pour.',        k:'coffee', c:'Sweet' },
+    { n:'Mocha',           p:200, d:'Espresso, dark cocoa and milk. Whipped on top.',        k:'coffee', c:'Rich' },
+    { n:'Filter Coffee',   p:110, d:'South Indian style, poured tall between two tumblers.', k:'coffee', c:'Classic' }
+  ]},
+  { id:'shakes', name:'Shakes & Coolers', note:'Cold things', items:[
+    { n:'Oreo Shake',      p:220, d:'Crushed Oreo through vanilla ice cream and milk.',      k:'shake', c:'Thick' },
+    { n:'KitKat Shake',    p:230, d:'Chocolate wafer blended in, chocolate sauce on the glass.', k:'shake', c:'Thick' },
+    { n:'Blue Lagoon',     p:150, d:'Blue curacao mix, lemon and soda over crushed ice.',    k:'shake', c:'Fizzy' },
+    { n:'Virgin Mojito',   p:140, d:'Lime, mint and soda, muddled to order.',                k:'shake', c:'Fizzy' },
+    { n:'Cold Brew Tonic', p:190, d:'Slow steeped cold brew, tonic and an orange peel.',     k:'shake', c:'Bitter' }
+  ]},
+  { id:'starters', name:'Starters', note:'To share, or not', items:[
+    { n:'Peri Peri Fries',  p:160, d:'Skin-on fries, peri peri dust, garlic mayo on the side.', k:'fries', c:'Spicy' },
+    { n:'Cheese Garlic Bread', p:180, d:'Toasted baguette, garlic butter, mozzarella pull.',  k:'starter', c:'Vegetarian' },
+    { n:'Veg Spring Rolls', p:170, d:'Six rolls, cabbage and carrot, sweet chilli dip.',      k:'starter', c:'Crisp' },
+    { n:'Chilli Paneer',    p:210, d:'Paneer tossed in a chilli-soy glaze with peppers.',      k:'starter', c:'Spicy' },
+    { n:'Corn Cheese Nuggets', p:190, d:'Sweetcorn and cheese, crumbed and fried.',            k:'starter', c:'Vegetarian' }
+  ]},
+  { id:'italian', name:'Italian', note:'Pasta and pizza, made to order', items:[
+    { n:'Alfredo Pasta',   p:280, d:'Penne in cream, parmesan and cracked pepper.',           k:'pasta', c:'Creamy' },
+    { n:'Arrabbiata Pasta',p:260, d:'Tomato, garlic and chilli. Penne or spaghetti.',         k:'pasta', c:'Spicy' },
+    { n:'Pesto Pasta',     p:290, d:'Basil, pine nut and olive oil, tossed warm.',            k:'pasta', c:'Vegetarian' },
+    { n:'Margherita Pizza',p:300, d:'San Marzano tomato, mozzarella, basil. 10 inch.',        k:'pizza', c:'Classic' },
+    { n:'Farmhouse Pizza', p:360, d:'Onion, capsicum, corn, mushroom, extra cheese.',         k:'pizza', c:'Loaded' }
+  ]},
+  { id:'burgers', name:'Burgers & Sandwiches', note:'Between bread', items:[
+    { n:'Classic Veg Burger',  p:150, d:'Patty, lettuce, tomato, house mayo, sesame bun.',    k:'burger', c:'Classic' },
+    { n:'Cheese Burst Burger', p:190, d:'Double cheese, jalapeno and a smoky sauce.',          k:'burger', c:'Loaded' },
+    { n:'Paneer Tikka Sandwich', p:180, d:'Grilled paneer, mint chutney, pressed on a grill.', k:'sandwich', c:'Grilled' },
+    { n:'Club Sandwich',       p:200, d:'Three layers, cheese, cucumber, tomato, fries.',       k:'sandwich', c:'Triple deck' }
+  ]},
+  { id:'desserts', name:'Desserts', note:'Last course', items:[
+    { n:'Choco Lava Cake',   p:180, d:'Warm centre, vanilla scoop on the side.',              k:'dessert', c:'Warm' },
+    { n:'Brownie & Ice Cream', p:200, d:'Walnut brownie, vanilla, chocolate sauce.',           k:'dessert', c:'Warm' },
+    { n:'Cheesecake',        p:220, d:'Baked New York style, berry compote.',                 k:'dessert', c:'Chilled' },
+    { n:'Tiramisu',          p:240, d:'Coffee soaked sponge, mascarpone, cocoa dust.',        k:'dessert', c:'Chilled' }
+  ]}
+];
+
+/* ---------- art: one animated illustration per kind ---------- */
+var A = 'var(--accent)', T = 'var(--text)', L = 'var(--card)';
+var IMG = {
+  coffee:'2-b-coffee.webp', shake:'3-b-shake.webp', fries:'4-b-fries.webp', starter:'5-b-starter.webp',
+  pasta:'6-b-pasta.webp', pizza:'7-b-pizza.webp', burger:'8-b-burger.webp', sandwich:'9-b-sandwich.webp',
+  dessert:'10-b-dessert.webp'
+};
+function art(kind){
+  var src = IMG[kind] || IMG.starter;
+  return '<img class="m-' + kind + '" src="' + src + '" alt="" width="274" height="274">';
+}
+
+var CAT_ART = { coffee:'coffee', shakes:'shake', starters:'fries', italian:'pasta', burgers:'burger', desserts:'dessert' };
+function catArt(c){
+  if (c.id === 'italian') return art('pasta') + art('pizza');
+  return art(CAT_ART[c.id] || 'starter');
+}
+
+/* ---------- effects ---------- */
+function words(el, lines, base){
+  el.innerHTML = lines.map(function(line, li){
+    return line.split(' ').map(function(w, wi){
+      var d = (base + li*0.09 + wi*0.07).toFixed(2);
+      return '<span class="rv"><i style="animation-delay:' + d + 's">' + w + '</i></span>';
+    }).join(' ');
+  }).join('<br>');
+}
+
+function tick(el, to, dur){
+  var t0 = performance.now();
+  function step(now){
+    var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = '\u20b9' + Math.round(to * e);
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function ripple(host, ev){
+  var r = host.getBoundingClientRect();
+  var d = document.createElement('span');
+  d.className = 'rip';
+  d.style.left = (ev.clientX - r.left) + 'px';
+  d.style.top = (ev.clientY - r.top) + 'px';
+  host.appendChild(d);
+  setTimeout(function(){ d.remove(); }, 650);
+}
+
+var menuRows = [], menuTicking = false;
+function updRows(){
+  var st = stageEls.menu, vh = st.clientHeight || 1;
+  menuRows.forEach(function(r){
+    var b = r.getBoundingClientRect();
+    if (!b.height) return;
+    var t = Math.max(-1, Math.min(1, (b.top + b.height/2 - vh*0.52) / (vh*0.52)));
+    var sc = 1 - Math.min(0.05, Math.abs(t)*0.05);
+    r.style.transform = 'translateY(' + (t*7).toFixed(2) + 'px) scale(' + sc.toFixed(3) + ')';
+    r.style.opacity = (1 - Math.min(0.3, Math.abs(t)*0.3)).toFixed(3);
+  });
+}
+
+/* ---------- stage machine ---------- */
+var stageEls = { hi:document.getElementById('s-hi'), welcome:document.getElementById('s-welcome'),
+                 menu:document.getElementById('s-menu'), cat:document.getElementById('s-cat'), item:document.getElementById('s-item') };
+var current = 'hi', catId = MENU[0].id, itemIdx = 0;
+function show(name){
+  Object.keys(stageEls).forEach(function(k){ stageEls[k].classList.toggle('on', k === name); });
+  current = name;
+  var el = stageEls[name]; if (el) el.scrollTop = 0;
+  if (name === 'menu') { updRows(); setTimeout(updRows, 60); }
+}
+
+/* marquee */
+(function(){
+  var bits = ['Open till 11:30','Nanakheda, Ujjain','Coffee','Pasta','Pizza','Shakes','No booking needed','Cash · UPI · Cards'];
+  var html = bits.map(function(b){ return '<span>' + b + ' <em>/</em></span>'; }).join('');
+  document.getElementById('mq').innerHTML = html + html;
+})();
+
+/* category list */
+(function(){
+  var box = document.getElementById('cats');
+  MENU.forEach(function(c, i){
+    var b = document.createElement('button');
+    b.className = 'cat';
+    b.style.animationDelay = (0.1 + i * 0.075) + 's';
+    b.innerHTML = '<span class="th' + (c.id === 'italian' ? ' duo' : '') + '">' + catArt(c) + '</span>'
+      + '<span class="t">' + c.name + '<i>' + c.note + ' · ' + c.items.length + ' items</i></span>'
+      + '<span class="a"><svg viewBox="0 0 12 12"><path d="M2 10 10 2M4 2h6v6" stroke="var(--text)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+    b.classList.add('tapwrap');
+    b.addEventListener('animationend', function(){ b.classList.add('done'); updRows(); });
+    b.addEventListener('pointerdown', function(ev){ b.classList.add('press'); ripple(b, ev); });
+    b.addEventListener('pointerup', function(){ b.classList.remove('press'); });
+    b.addEventListener('pointercancel', function(){ b.classList.remove('press'); });
+    b.addEventListener('click', function(){ if(window.bcCatalog) window.bcCatalog(c.id); else openCat(c.id); });
+    box.appendChild(b);
+    menuRows.push(b);
+  });
+})();
+
+function getCat(id){ for (var i=0;i<MENU.length;i++) if (MENU[i].id === id) return MENU[i]; return MENU[0]; }
+
+function openCat(id){
+  catId = id;
+  var c = getCat(id);
+  document.getElementById('cat-kicker').textContent = 'Counter ' + ('0' + (MENU.indexOf(c)+1)).slice(-2);
+  words(document.getElementById('cat-title'), [c.name], 0.05);
+  var box = document.getElementById('items');
+  box.innerHTML = '';
+  c.items.forEach(function(it, i){
+    var b = document.createElement('button');
+    b.className = 'item';
+    b.style.animationDelay = (0.08 + i * 0.07) + 's';
+    b.innerHTML = '<span class="nm"><b>' + it.n + (it.badge||'') + '</b><i>' + it.d + '</i></span><span class="pr">₹' + it.p + '</span>';
+    b.classList.add('tapwrap');
+    b.addEventListener('animationend', function(){ b.classList.add('done'); });
+    b.addEventListener('pointerdown', function(ev){ b.classList.add('press'); ripple(b, ev); });
+    b.addEventListener('pointerup', function(){ b.classList.remove('press'); });
+    b.addEventListener('pointercancel', function(){ b.classList.remove('press'); });
+    b.addEventListener('click', function(){ if(window.bcChoose) window.bcChoose(it); else openItem(i); });
+    box.appendChild(b);
+  });
+  show('cat');
+}
+
+function openItem(i){
+  var c = getCat(catId);
+  itemIdx = (i + c.items.length) % c.items.length;
+  var it = c.items[itemIdx];
+  document.getElementById('item-crumb').textContent = c.name;
+  const originalHeading=document.getElementById('item-name');
+  words(originalHeading, [it.n+(it.badge||'')], 0.28);
+  document.getElementById('item-desc').textContent = it.d;
+  tick(document.getElementById('item-price'), it.p, 780);
+  document.getElementById('item-chip').textContent = it.c;
+  var artBox = document.getElementById('art');
+  artBox.innerHTML = '<span class="cutwrap">' + art(it.k) + '</span>';
+  if(it.image){const im=artBox.querySelector('img');if(it.image.startsWith('firestore:'))window.bcPhoto?.(it.id).then(x=>{if(x)im.src=x;});else im.src=it.image;}
+  var also = document.getElementById('also');
+  also.innerHTML = '<p>Also in ' + c.name + '</p><div class="row"></div>';
+  var row = also.querySelector('.row');
+  c.items.forEach(function(o, oi){
+    if (oi === itemIdx) return;
+    var b = document.createElement('button');
+    b.textContent = o.n + '  ₹' + o.p;
+    b.addEventListener('click', function(){ if(window.bcChoose) window.bcChoose(o); else openItem(oi); });
+    row.appendChild(b);
+  });
+  show('item');
+}
+
+document.getElementById('prev').addEventListener('click', function(){ if(window.bcChoose) { var c=getCat(catId);window.bcChoose(c.items[(itemIdx+c.items.length-1)%c.items.length]); } else openItem(itemIdx - 1); });
+document.getElementById('next').addEventListener('click', function(){ if(window.bcChoose) { var c=getCat(catId);window.bcChoose(c.items[(itemIdx+1)%c.items.length]); } else openItem(itemIdx + 1); });
+[].forEach.call(document.querySelectorAll('[data-go]'), function(b){
+  b.addEventListener('click', function(){
+    var to = b.getAttribute('data-go');
+    if (to === 'menu') {if(window.bcRouter)window.bcRouter('menu');else show('menu');}
+    if (to === 'cat') {if(window.bcCatalog)window.bcCatalog(catId);else openCat(catId);}
+  });
+});
+
+/* intro flow: hi -> welcome -> menu (tap skips ahead) */
+function flow(){
+  if(new URLSearchParams(location.search).has('mode'))return;
+  show('hi');
+  setTimeout(function(){ if (current === 'hi') show('welcome'); }, 2400);
+  setTimeout(function(){ if (current === 'welcome' && window.bcRouter) window.bcRouter('table'); }, 5200);
+}
+stageEls.menu.addEventListener('scroll', function(){
+  if (menuTicking) return;
+  menuTicking = true;
+  requestAnimationFrame(function(){ updRows(); menuTicking = false; });
+}, {passive:true});
+
+/* tap: a dark brown circle opens out of the middle of the Hi screen, and the
+   welcome swaps in underneath it while the page itself is still brown. */
+var WIPE = (function(){
+  var slow = parseFloat(new URLSearchParams(location.search).get('slow') || '1') || 1;
+  return { dur: 560 * slow, out: 200 * slow, fade: 420 * slow };
+})();
+function brownWipe(next){
+  var body = document.body;
+  if (body.dataset.wiping) return;
+  body.dataset.wiping = '1';
+
+  /* the Hi rides on top of the brown: lift it out of the stage's stacking context */
+  var row = document.querySelector('#s-hi.on') ? document.querySelector('.hi-row') : null;
+  if (row){ body.appendChild(row); row.classList.add('hi-lift'); }
+
+  var d = Math.ceil(Math.sqrt(innerWidth*innerWidth + innerHeight*innerHeight)) + 4;
+  var c = document.createElement('div');
+  c.className = 'wipe';
+  c.style.width = d + 'px'; c.style.height = d + 'px';
+  c.style.transitionDuration = WIPE.dur + 'ms';
+  body.appendChild(c);
+  void c.offsetWidth;
+  c.classList.add('go');
+
+  /* nothing swaps until the brown has actually filled the screen: transitionend
+     is the signal, with a timer as the fallback. */
+  var done = false;
+  function filled(){
+    if (done) return;
+    done = true;
+    if (row) row.classList.add('out');
+    setTimeout(function(){
+      body.style.backgroundColor = 'var(--brown)';
+      next();
+      c.remove();
+      if (row) row.remove();
+      requestAnimationFrame(function(){
+        body.style.transition = 'background-color ' + (WIPE.fade/1000) + 's ease';
+        body.style.backgroundColor = 'var(--base)';
+        setTimeout(function(){
+          body.style.transition = '';
+          delete body.dataset.wiping;
+        }, WIPE.fade + 60);
+      });
+    }, WIPE.out);
+  }
+  c.addEventListener('transitionend', filled, {once:true});
+  setTimeout(filled, WIPE.dur + 500);
+}
+stageEls.hi.addEventListener('click', function(){ brownWipe(function(){ show('welcome'); }); });
+stageEls.welcome.addEventListener('click', function(){ if (current === 'welcome' && window.bcRouter) window.bcRouter('table'); });
+
+words(document.querySelector('.menu-title'), ['What are we', 'eating?'], 0.12);
+
+/* deep links for screenshots: ?s=hi|welcome|menu|cat|item&c=coffee&i=0 */
+(function(){
+  var q = new URLSearchParams(location.search);
+  var s = q.get('s');
+  flow();
+})();
+</script>
+
+<!-- ===== effects layer 2: scroll, sticky chrome, character reveals, art swap, magnetic press ===== -->
+<style>
+/* hairline editorial frame, inset from both edges */
+.stage{background-image:linear-gradient(rgba(23,17,12,.055),rgba(23,17,12,.055)),linear-gradient(rgba(23,17,12,.055),rgba(23,17,12,.055));
+  background-size:1px 100%,1px 100%;background-position:17px 0,calc(100% - 17px) 0;background-repeat:no-repeat}
+
+/* reading progress, a 2px tomato hairline */
+#prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;
+  z-index:60;pointer-events:none;opacity:.85;transition:transform .08s linear}
+
+/* mono labels roll in a character at a time */
+.ch{display:inline-block;transform:translateY(120%);opacity:0;animation:chIn .52s cubic-bezier(.16,.84,.24,1) both}
+@keyframes chIn{to{transform:none;opacity:1}}
+
+/* the big cut-out swaps rather than snaps when you page through items */
+#art.swap .cutwrap{animation:artIn .52s cubic-bezier(.16,.84,.24,1) both}
+@keyframes artIn{from{opacity:0;transform:translateY(20px) scale(.93)}}
+
+/* the also-in chips arrive one after another */
+#also .row button{animation:chipIn .44s cubic-bezier(.16,.84,.24,1) both}
+@keyframes chipIn{from{opacity:0;transform:translateY(12px)}}
+
+/* pager buttons take the press like a physical key */
+.pager button{transition:transform .18s cubic-bezier(.16,.84,.24,1),background .2s,border-color .2s}
+
+@media (prefers-reduced-motion:reduce){
+  .ch,#art.swap .cutwrap,#also .row button{animation:none!important;opacity:1!important;transform:none!important}
+  #prog{display:none}
+  .hi-mark{animation:none!important}
+}
+</style>
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var prog = document.createElement('div'); prog.id='prog'; document.body.appendChild(prog);
+
+  function maxScroll(el){ return Math.max(0, (el.scrollHeight||0) - (el.clientHeight||0)); }
+
+  function frame(){
+    var el = stageEls[current];
+    if(!el){ prog.style.transform='scaleX(0)'; return; }
+    var max = maxScroll(el);
+    prog.style.transform = 'scaleX(' + (max > 6 ? Math.min(1, el.scrollTop/max) : 0).toFixed(3) + ')';
+    if(current === 'item' && !reduce){
+      var w = document.querySelector('#art .cutwrap');
+      if(w) w.style.transform = 'translateY(' + (-el.scrollTop * 0.20).toFixed(1) + 'px)';
+    }
+  }
+  var queued = false;
+  function onScroll(){ if(queued) return; queued = true; requestAnimationFrame(function(){ frame(); queued=false; }); }
+  ['menu','cat','item'].forEach(function(k){
+    var el = stageEls[k]; if(el) el.addEventListener('scroll', onScroll, {passive:true});
+  });
+
+  function roll(el){
+    if(!el || reduce) return;
+    var txt = el.textContent;
+    el.textContent = '';
+    el.classList.add('rolling');
+    var frag = document.createDocumentFragment();
+    for(var i=0;i<txt.length;i++){
+      var ch = txt[i];
+      if(ch === ' '){ frag.appendChild(document.createTextNode('\u00a0')); continue; }
+      var sp = document.createElement('span');
+      sp.className = 'ch'; sp.textContent = ch;
+      sp.style.animationDelay = (0.02 + i*0.028).toFixed(3) + 's';
+      frag.appendChild(sp);
+    }
+    el.appendChild(frag);
+  }
+
+  var _show = show;
+  show = function(name){
+    _show(name);
+    prog.style.transform = 'scaleX(0)';
+    setTimeout(frame, 60);
+    if(name === 'cat') roll(document.getElementById('cat-kicker'));
+    if(name === 'item') roll(document.getElementById('item-crumb'));
+    if(name === 'welcome') roll(document.querySelector('.wel-eyebrow span'));
+  };
+
+  var _openItem = openItem;
+  openItem = function(i){
+    _openItem(i);
+    var a = document.getElementById('art');
+    if(a && !reduce){ a.classList.remove('swap'); void a.offsetWidth; a.classList.add('swap'); }
+    var chips = document.querySelectorAll('#also .row button');
+    for(var k=0;k<chips.length;k++) chips[k].style.animationDelay = (0.06 + k*0.055).toFixed(3) + 's';
+    setTimeout(frame, 40);
+  };
+
+  /* magnetic press on the pager */
+  [].forEach.call(document.querySelectorAll('.pager button'), function(b){
+    b.addEventListener('pointerdown', function(ev){
+      var r = b.getBoundingClientRect();
+      var dx = (ev.clientX - (r.left + r.width/2)) / Math.max(1,r.width) * 9;
+      var dy = (ev.clientY - (r.top + r.height/2)) / Math.max(1,r.height) * 7;
+      b.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(.984)';
+    });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(e){
+      b.addEventListener(e, function(){ b.style.transform = ''; });
+    });
+  });
+
+  setTimeout(frame, 200);
+})();
+</script>
+
+
+<script>
+(function(){
+  var h=new URLSearchParams(location.search).get('hand');
+  var el=document.querySelector('.hi-mark .still');
+  if(!el) return;
+  if(h==='left') el.src='1-hand-black.png';
+  else if(h==='solid') el.src='2-hand-solid-right.png';
+})();</script>
+<div class="dish" id="dish" aria-hidden="true">
+  <button class="dish-back" type="button" id="dishBack">Menu</button>
+  <div class="dish-body">
+    <p class="dish-group" id="dishGroup"></p>
+    <h3 class="dish-name" id="dishName"></h3>
+    <p class="dish-line" id="dishLine"></p>
+    <hr class="dish-rule">
+    <p class="dish-ing-label">Ingredients</p>
+    <p class="dish-ing" id="dishIng"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var dish=document.getElementById('dish');
+  var g=document.getElementById('dishGroup'), n=document.getElementById('dishName'),
+      l=document.getElementById('dishLine'), i=document.getElementById('dishIng');
+  function openDish(b){
+    g.textContent=b.getAttribute('data-group');
+    n.textContent=b.getAttribute('data-name');
+    l.textContent=b.getAttribute('data-line');
+    i.textContent=b.getAttribute('data-ing');
+    document.getElementById('s-welcome').style.visibility='hidden';
+    dish.classList.add('on'); dish.setAttribute('aria-hidden','false'); dish.scrollTop=0;
+  }
+  function closeDish(){
+    dish.classList.remove('on'); dish.setAttribute('aria-hidden','true');
+    document.getElementById('s-welcome').style.visibility='';
+  }
+  [].slice.call(document.querySelectorAll('#s-welcome .wm-item')).forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      brownWipe(function(){ openDish(b); });
+    });
+  });
+  document.getElementById('dishBack').addEventListener('click', function(e){
+    e.stopPropagation();
+    brownWipe(closeDish);
+  });
+})();</script>
+
+<div id="app" data-original-skin="1" hidden></div>
+<script type="module">var pt={firebase:{apiKey:"AIzaSyCSaSCNBJGi32kg3vvjTUvF1RO4OZrzVJk",appId:"1:192068489216:web:1d8df165bc49c0794688e5",authDomain:"bachelors-cafe-trial.firebaseapp.com",projectId:"bachelors-cafe-trial"},ownerUid:"ZJ6d6faH71QfVLe6Hy7Jx22CA9V2",venue:"Bachelors Cafe",zone:"Asia/Kolkata",tables:Array.from({length:8},(c,g)=>"T"+(g+1)),googleReviewUrl:"",initialInstagramUrl:"",initialWhatsApp:"",design:"bachelors",publicTrial:!0,githubPath:"/tapcard-demo/1-bachelors-live-order.html",emulator:!1};function be(c,g){let f=new Intl.DateTimeFormat("en-CA",{timeZone:g,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(c)),w=o=>f.find(z=>z.type===o).value;return`${w("year")}-${w("month")}-${w("day")}`}function Vt(c,g=5){let f=new Map;for(let w of c)for(let o of w.items){let z=f.get(o.id)||{id:o.id,name:o.name,qty:0,latest:""};z.qty+=o.qty,w.at>=z.latest&&(z.name=o.name,z.latest=w.at),f.set(o.id,z)}return[...f.values()].sort((w,o)=>o.qty-w.qty||w.name.localeCompare(o.name)||w.id.localeCompare(o.id)).slice(0,g).map(({latest:w,...o})=>o)}function Te(c,g,f){let[w,o]=g.split("-").map(Number),z=Array.from({length:new Date(Date.UTC(w,o,0)).getUTCDate()},(V,u)=>({day:u+1,count:0,amount:0})),W=0,q=0,me=[];for(let V of c){let u=be(V.at,f);if(u.slice(0,7)!==g)continue;me.push(V);let Q=z[Number(u.slice(-2))-1];Q.count++,Q.amount+=V.total,W++,q+=V.total}return{month:g,zone:f,amount:q,count:W,days:z,rank:Vt(me)}}function Ee(c){if(typeof c!="string"||c.length>220||/[\u0000-\u0020\u007f\\]/u.test(c.trim()))return"";let g=c.trim();if(!/^https:\/\/(?:www\.)?instagram\.com\//i.test(g))return"";let f;try{f=new URL(g)}catch{return""}return f.protocol!=="https:"||!["www.instagram.com","instagram.com"].includes(f.hostname)||f.username||f.password||f.port||f.hash||!/^\/[A-Za-z\d._]{1,30}\/?$/.test(f.pathname)||/^\/(p|reels?|stories|accounts|explore|direct|oauth|about|developer|legal)\/?$/i.test(f.pathname)?"":f.href}function ut(c){if(typeof c!="string"||!/^\+?[\d ()-]{8,25}$/.test(c.trim()))return"";let g=c.replace(/\D/g,"");return/^[1-9]\d{7,14}$/.test(g)?"+"+g:""}var pe={categories:[{id:"coffee",name:"Coffee",note:"All day, from 8 am",extras:[{id:"1",name:"Vanilla",price:2e3},{id:"2",name:"Extra espresso shot",price:4e3},{id:"3",name:"Oat milk",price:3500},{id:"4",name:"Caramel",price:2500}]},{id:"shakes",name:"Shakes & Coolers",note:"Cold things",extras:[{id:"1",name:"Vanilla scoop",price:4e3},{id:"2",name:"Chocolate sauce",price:2e3},{id:"3",name:"Whipped cream",price:2500}]},{id:"starters",name:"Starters",note:"To share, or not",extras:[{id:"1",name:"Garlic mayo",price:2e3},{id:"2",name:"Cheese",price:2500},{id:"3",name:"Chilli sauce",price:1500}]},{id:"italian",name:"Italian",note:"Pasta and pizza, made to order",extras:[{id:"1",name:"Parmesan",price:2500},{id:"2",name:"Olives",price:2e3},{id:"3",name:"Chilli oil",price:1500},{id:"4",name:"Mushrooms",price:3e3}]},{id:"burgers",name:"Burgers & Sandwiches",note:"Between bread",extras:[{id:"1",name:"Cheese",price:2500},{id:"2",name:"Jalape\xF1os",price:2e3},{id:"3",name:"Fries",price:5e3}]},{id:"desserts",name:"Desserts",note:"Last course",extras:[{id:"1",name:"Vanilla scoop",price:4e3},{id:"2",name:"Chocolate sauce",price:2e3},{id:"3",name:"Whipped cream",price:2500}]}],dishes:[{id:"coffee-1",name:"Espresso",price:12e3,description:"Double shot, 30 ml. Straight up, no milk.",category:"coffee",art:"2-b-coffee.webp",image:"",special:!1,offer:""},{id:"coffee-2",name:"Cappuccino",price:16e3,description:"Equal parts espresso, steamed milk and foam.",category:"coffee",art:"2-b-coffee.webp",image:"",special:!1,offer:""},{id:"coffee-3",name:"Cold Coffee",price:18e3,description:"Blended with ice, milk and a little sugar. Thick.",category:"coffee",art:"2-b-coffee.webp",image:"",special:!1,offer:""},{id:"coffee-4",name:"Hazelnut Latte",price:19e3,description:"Roasted hazelnut syrup under a long milk pour.",category:"coffee",art:"2-b-coffee.webp",image:"",special:!1,offer:""},{id:"coffee-5",name:"Mocha",price:2e4,description:"Espresso, dark cocoa and milk. Whipped on top.",category:"coffee",art:"2-b-coffee.webp",image:"",special:!1,offer:""},{id:"coffee-6",name:"Filter Coffee",price:11e3,description:"South Indian style, poured tall between two tumblers.",category:"coffee",art:"2-b-coffee.webp",image:"",special:!1,offer:""},{id:"shakes-1",name:"Cookie Shake",price:22e3,description:"Crushed chocolate cookies through vanilla ice cream and milk.",category:"shakes",art:"3-b-shake.webp",image:"",special:!1,offer:""},{id:"shakes-2",name:"Chocolate Wafer Shake",price:23e3,description:"Chocolate wafer blended in, chocolate sauce on the glass.",category:"shakes",art:"3-b-shake.webp",image:"",special:!1,offer:""},{id:"shakes-3",name:"Blue Lagoon",price:15e3,description:"Blue curacao mix, lemon and soda over crushed ice.",category:"shakes",art:"3-b-shake.webp",image:"",special:!1,offer:""},{id:"shakes-4",name:"Virgin Mojito",price:14e3,description:"Lime, mint and soda, muddled to order.",category:"shakes",art:"3-b-shake.webp",image:"",special:!1,offer:""},{id:"shakes-5",name:"Cold Brew Tonic",price:19e3,description:"Slow steeped cold brew, tonic and an orange peel.",category:"shakes",art:"3-b-shake.webp",image:"",special:!1,offer:""},{id:"starters-1",name:"Peri Peri Fries",price:16e3,description:"Skin-on fries, peri peri dust, garlic mayo on the side.",category:"starters",art:"4-b-fries.webp",image:"",special:!1,offer:""},{id:"starters-2",name:"Cheese Garlic Bread",price:18e3,description:"Toasted baguette, garlic butter, mozzarella pull.",category:"starters",art:"5-b-starter.webp",image:"",special:!1,offer:""},{id:"starters-3",name:"Veg Spring Rolls",price:17e3,description:"Six rolls, cabbage and carrot, sweet chilli dip.",category:"starters",art:"5-b-starter.webp",image:"",special:!1,offer:""},{id:"starters-4",name:"Chilli Paneer",price:21e3,description:"Paneer tossed in a chilli-soy glaze with peppers.",category:"starters",art:"5-b-starter.webp",image:"",special:!1,offer:""},{id:"starters-5",name:"Corn Cheese Nuggets",price:19e3,description:"Sweetcorn and cheese, crumbed and fried.",category:"starters",art:"5-b-starter.webp",image:"",special:!1,offer:""},{id:"italian-1",name:"Alfredo Pasta",featured:!0,price:28e3,description:"Penne in cream, parmesan and cracked pepper.",category:"italian",art:"6-b-pasta.webp",image:"",special:!0,offer:""},{id:"italian-2",name:"Arrabbiata Pasta",price:26e3,description:"Tomato, garlic and chilli. Penne or spaghetti.",category:"italian",art:"6-b-pasta.webp",image:"",special:!1,offer:""},{id:"italian-3",name:"Pesto Pasta",price:29e3,description:"Basil, pine nut and olive oil, tossed warm.",category:"italian",art:"6-b-pasta.webp",image:"",special:!1,offer:""},{id:"italian-4",name:"Margherita Pizza",price:3e4,description:"San Marzano tomato, mozzarella, basil. 10 inch.",category:"italian",art:"7-b-pizza.webp",image:"",special:!1,offer:""},{id:"italian-5",name:"Farmhouse Pizza",price:36e3,description:"Onion, capsicum, corn, mushroom, extra cheese.",category:"italian",art:"7-b-pizza.webp",image:"",special:!1,offer:""},{id:"burgers-1",name:"Classic Veg Burger",price:15e3,description:"Patty, lettuce, tomato, house mayo, sesame bun.",category:"burgers",art:"8-b-burger.webp",image:"",special:!1,offer:""},{id:"burgers-2",name:"Cheese Burst Burger",price:19e3,description:"Double cheese, jalapeno and a smoky sauce.",category:"burgers",art:"8-b-burger.webp",image:"",special:!1,offer:""},{id:"burgers-3",name:"Paneer Tikka Sandwich",price:18e3,description:"Grilled paneer, mint chutney, pressed on a grill.",category:"burgers",art:"9-b-sandwich.webp",image:"",special:!1,offer:""},{id:"burgers-4",name:"Club Sandwich",price:2e4,description:"Three layers, cheese, cucumber, tomato, fries.",category:"burgers",art:"9-b-sandwich.webp",image:"",special:!1,offer:""},{id:"desserts-1",name:"Choco Lava Cake",price:18e3,description:"Warm centre, vanilla scoop on the side.",category:"desserts",art:"10-b-dessert.webp",image:"",special:!1,offer:""},{id:"desserts-2",name:"Brownie & Ice Cream",price:2e4,description:"Walnut brownie, vanilla, chocolate sauce.",category:"desserts",art:"10-b-dessert.webp",image:"",special:!1,offer:""},{id:"desserts-3",name:"Cheesecake",price:22e3,description:"Baked New York style, berry compote.",category:"desserts",art:"10-b-dessert.webp",image:"",special:!1,offer:""},{id:"desserts-4",name:"Tiramisu",price:24e3,description:"Coffee soaked sponge, mascarpone, cocoa dust.",category:"desserts",art:"10-b-dessert.webp",image:"",special:!1,offer:""}]};var H=c=>"\u20B9"+(c/100).toFixed(c%100===0?0:2),mt=c=>JSON.parse(JSON.stringify(c)),_t={cart:'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l1 13H4L5 8zM9 9V6a3 3 0 0 1 6 0v3"/></svg>',menu:'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg>'},t=(c,g,f)=>{let w=document.createElement(c);return g&&(w.className=g),f!==void 0&&(w.textContent=f),w};function l(c,...g){return c.append(...g.filter(Boolean)),c}function y(c,g,f="bc-btn",w=!1){let o=t("button",f,c);return o.type="button",o.disabled=w,o.addEventListener("click",g),o}function ze(c,g,f="bc-btn bc-light"){let w=t("a",f,c);return w.href=g,w.target="_blank",w.rel="noopener noreferrer",w}function se(c,g){return l(t("label","bc-field"),t("span","",c),g)}function ue(c,g="",f){let w=t(c==="textarea"?"textarea":"input","bc-input");return c!=="textarea"&&(w.type=c),w.value=g,f&&(w.maxLength=f),w}function Oe(c,g,f){let w=ue("checkbox");return w.checked=g,w.addEventListener("change",()=>f(w)),l(t("label","bc-check"),w,t("span","",c))}var te=(c,g="")=>{let f=t("p",`bc-status ${g}`,c);return f.setAttribute("role","status"),f};function ft(c,g={}){var dt;let f=g.hosted===!0,w=g.asset||(e=>"/assets/"+e),o={venue:"Bachelors Cafe",demo:!u,menu:u?[]:mt(pe.dishes),categories:pe.categories,contacts:{instagram:"",whatsapp:""},review:"",mostOrdered:[],zone:"Asia/Kolkata",tables:Array.from({length:8},(e,n)=>"T"+(n+1))},z=!f&&(["/owner","/kitchen"].includes(location.pathname)||new URLSearchParams(location.search).get("mode")==="owner"),W=new URLSearchParams(location.search).get("mode"),q=!f&&(location.pathname==="/track"||W==="track"),me=e=>u!=null&&u.trackingUrl?u.trackingUrl(e):"/track#"+e,V=g.skin||null,u=g.runtime||null,Q=null,R=null,J="",fe=null,F=null,D="",P="",L=null,M=null,$="",K=null,U=q?"track":z?location.pathname==="/kitchen"?"kitchen":"owner":"hi",ke="",De="",ne=1,ce=new Set,Y=[],le=null,de=null,I="",s=0,m=new Set,h=new Set,T="",G=null,B=null,C=[],k=!1,X=null,re=!1,ge=null;c.classList.add("bc-app");async function ae(e,n="GET",a){if(u)return u.api(e,n,a);let r=await fetch(e,{method:n,cache:"no-store",...a!==void 0?{headers:{"Content-Type":"application/json"},body:JSON.stringify(a)}:{}}),i=await r.json();if(!r.ok)throw Error(i.error||"Unable to load.");return i}async function Me(){f||(o=await ae("/api/menu"),re=!1)}function at(){return o.menu.find(e=>e.id===De)}function We(){return o.categories.find(e=>e.id===ke)}function nt(e){var n;return((n=o.categories.find(a=>a.id===e.category))==null?void 0:n.extras)||[]}function rt(){return Y.map(e=>{let n=o.menu.find(r=>r.id===e.id);if(!n)return{...e,name:"Dish unavailable",lineTotal:0,valid:!1};let a=nt(n).filter(r=>e.extras.includes(r.id));return{...e,name:n.name,chosen:a,lineTotal:e.qty*(n.price+a.reduce((r,i)=>r+i.price,0)),valid:e.extras.length===a.length}})}let Se=()=>rt().reduce((e,n)=>e+n.lineTotal,0),Fe=()=>Y.reduce((e,n)=>e+n.qty,0);function E(e){if(q&&e==="hi"){location.assign((u==null?void 0:u.customerUrl)||"/");return}U=e,I="",e==="stats"&&Ke(D||be(Date.now(),o.zone).slice(0,7)),e==="kitchen"&&Je(),v(),f||window.scrollTo({top:0,behavior:"auto"});let n=c.querySelector("h1");n==null||n.focus({preventScroll:!0})}function Ie(e){De=e.id,ke=e.category,ne=1,ce=new Set,E("item")}function Z(e,n,a){let r=t("h1","bc-title",n);return r.tabIndex=-1,l(t("div","bc-lede"),t("div","bc-eyebrow",e),r,a?t("p","bc-caption",a):null)}function ee(e,n="bc-food"){let a=(e==null?void 0:e.image)||(e!=null&&e.art?w(e.art):"");if(!a)return t("div",n+" bc-food-empty","Photo to come");let r=t("img",n);if(a.startsWith("firestore:")&&u){r.loading="lazy";let i=a.slice(10),d=()=>u.photo(i).then(p=>{p&&(r.src=p)}).catch(()=>{});if("IntersectionObserver"in window){let p=new IntersectionObserver(S=>{S.some(N=>N.isIntersecting)&&(p.disconnect(),d())},{rootMargin:"180px"});p.observe(r)}else d()}else r.src=a;return r.alt="",r.decoding="async",r}function Ge(e){ke=e.id,E("category")}function je(e){var a;let n=o.demo?Te(C,be(Date.now(),o.zone).slice(0,7),o.zone).rank:o.mostOrdered;return(e.featured?" (Owner\u2019s choice)":"")+(((a=n==null?void 0:n[0])==null?void 0:a.id)===e.id?" (Best seller)":"")}function Ne(){let e=l(t("main","bc-shell"),Z("From the caf\xE9","What are we eating?","Pick a counter, then make it yours."),l(t("div","bc-table-note"),t("b","",`Table ${P}`),y("Change table",()=>E("table"),"bc-back"))),n=o.menu.filter(p=>p.special||p.offer);if(n.length){let p=n[0],S=y("",()=>Ie(p),"bc-feature");l(S,l(t("div","bc-feature-copy"),t("span","bc-eyebrow",p.special?"Today\u2019s special":"On offer"),t("strong","bc-serif",p.name),t("span","bc-caption",p.offer||"Make it yours"),t("span","bc-feature-price",H(p.price)+"  \u2197")),ee(p)),e.append(S)}let a=t("div","bc-counters");for(let p of o.categories){let S=o.menu.filter(O=>O.category===p.id);if(!S.length)continue;let N=y("",()=>Ge(p),"bc-counter");l(N,ee(S[0]),l(t("span"),t("strong","",p.name),t("small","",S.length+" dishes")),t("span","bc-arrow","\u2197")),a.append(N)}a.children.length||a.append(te("The caf\xE9 has not published any dishes yet.")),e.append(a);let r=t("div","bc-linkset");r.append(y("Google Reviews",()=>E("review"),"bc-btn bc-light"));let{instagram:i,whatsapp:d}=o.contacts;return r.append(Ee(i)?ze("Instagram",Ee(i)):y("Instagram",()=>{},"bc-btn bc-light",!0),/^[1-9][0-9]{7,14}$/.test(d)?ze("WhatsApp","https://wa.me/"+d):y("WhatsApp",()=>{},"bc-btn bc-light",!0)),e.append(l(t("footer","bc-footer"),t("span","bc-eyebrow","Find us"),r,!i||!d?t("p","bc-caption","Social links become active when the caf\xE9 connects them."):null)),e}function Et(){let e=We();if(!e)return Ne();let n=l(t("main","bc-shell"),y("\u2190 Menu",()=>E("menu"),"bc-back"),Z("The counter",e.name,e.note)),a=t("div","bc-dishes");for(let r of o.menu.filter(i=>i.category===e.id)){let i=y("",()=>Ie(r),"bc-counter bc-dish");l(i,ee(r),l(t("span"),t("strong","",r.name+je(r)),t("small","",r.offer||(r.special?"Daily special":r.description))),t("b","bc-price",H(r.price))),a.append(i)}return l(n,a)}function Ot(){var N,O;let e=at();if(!e)return Ne();let n=l(t("div","bc-itemlead"),Z(((N=We())==null?void 0:N.name)||"From the caf\xE9",e.name+je(e),e.description),t("p","bc-itemprice",H(e.price)),e.special||e.offer?t("p","bc-label",[e.special?"Daily special":"",e.featured?"Owner\u2019s pick":"",e.offer].filter(Boolean).join(" \xB7 ")):null),a=l(t("figure","bc-plate"),ee(e)),r=l(t("div","bc-item-grid"),n,a),i=it(ne,x=>{ne+=x,v()},"Dish quantity"),d=t("div","bc-choices"),p=nt(e);p.forEach(x=>{let b=Oe(x.name+" \xB7 "+H(x.price),ce.has(x.id),A=>{var _;A.checked?ce.add(x.id):ce.delete(x.id),v(),(_=c.querySelector(`[data-extra="${x.id}"] input`))==null||_.focus()});b.dataset.extra=x.id,b.querySelector("input").disabled=ce.size===3&&!ce.has(x.id),d.append(b)});let S=l(t("div","bc-controls"),l(t("div","bc-row"),t("strong","","Quantity"),i),t("h2","bc-sub","Extras"),t("p","bc-caption","Optional \xB7 choose up to three per dish"),d,y(`Add ${ne} to basket  \xB7  ${H(ne*(e.price+p.filter(x=>ce.has(x.id)).reduce((x,b)=>x+b.price,0)))}`,()=>{let x=[...ce].sort(),b=Y.find(A=>A.id===e.id&&A.extras.join()===x.join());if(b&&b.qty+ne>20){I="Limit 20 for each basket line.",v();return}if(!b&&Y.length===(u?3:20)){I=u?"Limit three basket lines.":"Limit 20 basket lines.",v();return}b?b.qty+=ne:Y.push({id:e.id,qty:ne,extras:x}),X=null,ot([{id:e.id,qty:ne}]),E("cart")},"bc-btn bc-primary bc-wide"));return l(t("main","bc-shell"),y("\u2190 "+(((O=We())==null?void 0:O.name)||"Menu"),()=>E("category"),"bc-back"),r,S)}function it(e,n,a){let r=t("div","bc-step");r.setAttribute("aria-label",a);let i=y("\u2212",()=>n(-1),"bc-stepbtn",k||e===1),d=y("+",()=>n(1),"bc-stepbtn",k||e===20);return i.setAttribute("aria-label","Decrease "+a.toLowerCase()),d.setAttribute("aria-label","Increase "+a.toLowerCase()),l(r,i,t("span","",e),d)}function ot(e){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let n=e.reduce((d,p)=>d+p.qty,0),a=t("div","bc-plate-motion"),r=t("div","bc-plate-surface");a.setAttribute("aria-hidden","true");let i=0;for(let d of e){let p=o.menu.find(S=>S.id===d.id);if(p){for(let S=0;S<d.qty&&i<3;S++,i++)r.append(ee(p,"bc-motion-dish"));if(i===3)break}}r.dataset.count=String(i),n>3&&r.append(t("span","bc-motion-more","+"+(n-3))),a.append(r),document.body.append(a),setTimeout(()=>a.remove(),650)}function At(e){let n=o.menu.find(r=>r.id===e.id);if(!(n!=null&&n.image)&&!(n!=null&&n.art))return null;let a=t("div","bc-cart-art");a.setAttribute("aria-hidden","true");for(let r=0;r<Math.min(3,e.qty);r++){let i=ee(n);i.width=44,i.height=39,i.loading="lazy",a.append(i)}return e.qty>3&&a.append(t("span","bc-cart-over","+"+(e.qty-3))),a}function st(e=!1){var i;let n=l(t("main","bc-shell"),y(e?"\u2190 Basket":"\u2190 Menu",()=>E(e?"cart":"menu"),"bc-back",k),Z("Table "+P,e?"One last look.":"Your basket.",e?o.demo?"Trial only. No payment and no real order is sent.":u!=null&&u.publicTrial?"This test order goes to the trial desk. No food or payment.":"Your order goes to the caf\xE9 desk. Pay at the caf\xE9.":"Check your items before sending the order."));if(!Y.length)return l(n,te("Your basket is empty."),y("Back to menu",()=>E("menu")));let a=rt();for(let d=0;d<a.length;d++){let p=a[d],S=l(t("div","bc-basket-row"),l(t("div"),t("b","",p.name+(e?" \xD7 "+p.qty:"")),t("p","bc-caption",((i=p.chosen)==null?void 0:i.map(N=>N.name).join(", "))||"No extras"),At(p)),t("strong","bc-price",H(p.lineTotal)));e||S.append(it(p.qty,N=>{Y[d].qty+=N,X=null,v()},p.name+" quantity"),y("Remove",()=>{Y.splice(d,1),X=null,v()},"bc-back",k)),n.append(S)}if(n.append(l(t("div","bc-grand"),t("strong","","Total"),t("strong","",H(Se())))),a.some(d=>!d.valid))return l(n,te("The menu changed. Remove unavailable items before checking out.","bc-error"));if(!e)return l(n,y("Continue to checkout",async()=>{try{await Me(),E("checkout")}catch{I="Could not refresh the menu. Try again online.",v()}},"bc-btn bc-primary bc-wide"));let r=async()=>{if(k)return;if(!o.tables.includes(P)){E("table");return}if(ot(Y),o.demo){le={ref:"DEMO-"+String(C.length+1).padStart(3,"0"),table:P,total:Se(),items:a.map(S=>({...S,extras:S.chosen})),at:new Date().toISOString(),payment:"No real payment"},C.unshift(le),K=le,Y=[],E("receipt");return}let d={items:mt(Y),total:Se(),table:P},p=JSON.stringify(d);(X==null?void 0:X.stamp)!==p&&(X={stamp:p,key:crypto.randomUUID()}),k=!0,v();try{le=await ae("/api/order","POST",{...d,idempotencyKey:X.key}),Y=[],X=null,k=!1,location.assign(me(le.statusToken))}catch(S){k=!1,I=S.message,v()}};return l(n,y(k?"Sending\u2026":o.demo?"Try place order for "+P:"Place order for "+P,r,"bc-btn bc-primary bc-wide",k))}function Pt(){return l(t("main","bc-shell"),Z("Table "+le.table+" \xB7 "+le.ref,o.demo?"Trial complete.":"Order placed.",o.demo?"No payment taken and no caf\xE9 was notified.":"Your order was saved for the caf\xE9 desk. Pay at the caf\xE9."),l(t("div","bc-grand"),t("strong","","Total"),t("strong","",H(le.total))),y("Back to menu",()=>E("menu"),"bc-btn bc-primary"),f?y("See this order in the sample desk",()=>E("kitchen"),"bc-btn bc-light"):null)}async function Dt(){let e=location.hash.slice(1);if(!(u?/^[a-f0-9-]{36}$/:/^[a-f0-9]{64}$/).test(e)){J="This order link is not valid.",v();return}try{R=await ae("/api/track?token="+e),J="",v()}catch(a){J=a.message,v();return}if(u){Q=u.subscribeStatus(e,a=>{R=a,J="",v()},()=>{J="Cannot reconnect to the order desk.",v()});return}let n=new EventSource("/api/track?live=1&token="+e);Q=n,n.addEventListener("status",a=>{try{R=JSON.parse(a.data),J="",v(),R.state==="ready"&&(n.close(),Q=null)}catch{}}),n.onerror=()=>{J="Reconnecting to the order desk\u2026",v()}}function Mt(){let e=t("main","bc-shell");if(!R)return l(e,Z("Order status","Tracking your order."),te(J||"Loading\u2026"),ze("Back to the caf\xE9","/","bc-btn bc-light"));let n={received:"Order received.",accepted:"Order accepted.",preparing:"Being prepared.",ready:"Your order is ready."},a=R.eta&&R.state!=="ready"?`About ${R.eta} ${R.eta===1?"minute":"minutes"} from the last update.`:R.state==="received"?"The caf\xE9 has your order. Waiting for an update.":R.state==="ready"?u!=null&&u.publicTrial?"Trial complete. No payment needed.":"Pay at the caf\xE9.":"The caf\xE9 will update this page if it has a time estimate.",r=l(t("div","bc-track-card"),t("span","bc-eyebrow","Live order status"),t("h2","bc-sub",n[R.state]),t("p","bc-caption",a));r.setAttribute("role","status");let i=y("Copy order link",async()=>{try{await navigator.clipboard.writeText(location.href),i.textContent="Order link copied"}catch{i.textContent="Copy the URL from the address bar"}},"bc-btn bc-light");return l(e,Z(`Table ${R.table} \xB7 ${u?R.ref.slice(0,8).toUpperCase():R.ref}`,"Your order."),r,R.eta?t("p","bc-caption",`Last update ${new Date(R.changedAt).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})}`):null,J?te(J):null,l(t("div","bc-grand"),t("strong","","Order total"),t("strong","",H(R.total))),t("p","bc-caption",u?"Keep this tab or save the link. It opens only in the same browser profile that ordered.":"Keep this tab or save its private link. Anyone with the link can see this order\u2019s status."),l(t("div","bc-linkset"),i,y("Back to caf\xE9",()=>E("hi"),"bc-btn bc-primary")))}function It(){let e=l(t("main","bc-shell"),y("\u2190 Menu",()=>E("menu"),"bc-back"),Z("Google Reviews","How was it?","Use the optional writing helper, or go straight to Google. Only share what you actually experienced.")),n=t("div","bc-stars");n.setAttribute("role","group"),n.setAttribute("aria-label","Optional rating");for(let O=1;O<=5;O++){let x=y(String(O),()=>{var b;s=O,T=i(),v(),(b=c.querySelector(`[aria-label="${O} star${O===1?"":"s"}"]`))==null||b.focus()},"bc-star"+(s===O?" bc-active":""));x.setAttribute("aria-label",O+" star"+(O===1?"":"s")),x.setAttribute("aria-pressed",String(s===O)),n.append(x)}e.append(n);function a(O,x){let b=t("div","bc-choices");for(let A of["Food","Coffee","Service","Wait time","Seating","Cleanliness"])b.append(Oe(A,x.has(A),_=>{var ie;_.checked?x.add(A):x.delete(A),_.checked&&(x===m?h:m).delete(A),T=i(),v(),(ie=[...c.querySelectorAll(".bc-check input")].find(oe=>oe.closest(".bc-check").textContent===A&&oe.closest(".bc-choices")===(x===m?c.querySelectorAll(".bc-choices")[0]:c.querySelectorAll(".bc-choices")[1])))==null||ie.focus()}));return[t("h2","bc-sub",O),b]}let r=O=>{let x=[...O].map(b=>b.toLowerCase());return typeof Intl.ListFormat=="function"?new Intl.ListFormat("en",{style:"long",type:"conjunction"}).format(x):x.join(", ")},i=()=>[(m.size||h.size)&&s?`I\u2019d rate my visit ${s}/5.`:"",m.size?"I appreciated the "+r(m)+".":"",h.size?"The "+r(h)+" could have been better.":""].filter(Boolean).join(" "),d=s&&s<=2?[a("What could be better?",h),a("What worked?",m)]:[a("What worked?",m),a("What could be better?",h)];e.append(...d.flat());let p=ue("textarea",T,1e3);p.placeholder="Choose what stood out, or write your own.",p.addEventListener("input",()=>{T=p.value,N.disabled=!T.trim()});let S=te(""),N=y("Copy draft",async()=>{var O;p.focus(),p.select();try{if(!navigator.clipboard||f)throw Error();await navigator.clipboard.writeText(T),S.textContent="Draft copied."}catch{(O=document.execCommand)!=null&&O.call(document,"copy")?S.textContent="Draft copied.":S.textContent="Text selected. Use your device\u2019s Copy option."}},"bc-btn bc-light",!T.trim());return e.append(se("Draft generated from your selections",p),t("p","bc-caption","On Google, choose your rating, paste or write the review, and tap Post yourself. Every rating gets the same link."),l(t("div","bc-linkset"),N,o.review?ze("Open Google review form",o.review,"bc-btn bc-primary"):y("Open Google review form",()=>{},"bc-btn bc-primary",!0)),S),o.review||e.append(t("p","bc-caption","Trial: no real Google listing is connected.")),e}function ct(e=null){de=(e==null?void 0:e.id)||"new",ge={name:(e==null?void 0:e.name)||"",price:e?e.price/100:"",description:(e==null?void 0:e.description)||"",category:(e==null?void 0:e.category)||o.categories[0].id,special:(e==null?void 0:e.special)||!1,featured:(e==null?void 0:e.featured)||!1,offer:(e==null?void 0:e.offer)||"",upload:""},E("owner")}let Le=()=>o.demo||B==="owner",Ve=()=>o.demo||B==="owner"||B==="kitchen";function Ue(e){let n=l(t("main","bc-shell"),Z("Staff access",e==="owner"?"Owner sign-in.":"Kitchen sign-in.",e==="owner"?"Manage the menu, Instagram and WhatsApp.":"See incoming orders.")),a=u?ue("email"):null,r=ue("password");r.autocomplete="current-password";let i=async()=>{if(!(!r.value||k)){k=!0;try{B=(await ae("/api/login","POST",{role:e,password:r.value,...a?{email:a.value.trim()}:{}})).role,I="",await Je(),U==="stats"&&await Ke(D||be(Date.now(),o.zone).slice(0,7))}catch(d){I=d.message}finally{k=!1,v()}}};return r.addEventListener("keydown",d=>{d.key==="Enter"&&i()}),l(n,a?se("Owner email",a):null,se("Password",r),y("Sign in",i,"bc-btn bc-primary"))}async function lt(){try{await ae("/api/logout","POST",{}),B=null,L&&(L.close(),L=null),K=null,F=null,C=[],ge=null,de=null,E("owner")}catch(e){I=e.message,v()}}function Nt(){var r;if(!Le())return Ue("owner");if(de)return Ut();let e=l(t("main","bc-shell"),Z("Owner app","Menu manager.",o.demo?"Try sample edits here. Changes update this trial only and reset when it is reloaded.":"Changes appear when customers next load the website\u2019s menu.")),n=l(t("div","bc-linkset"),u!=null&&u.publicTrial&&!o.menu.length?y("Load sample menu",async()=>{try{await ae("/api/owner/seed","POST",{}),await Me(),I="Sample menu loaded.",v()}catch(i){I=i.message,v()}},"bc-btn bc-light"):null,y("+ Add dish",()=>ct(),"bc-btn bc-primary"),y("Social links",()=>E("contacts"),"bc-btn bc-light"),o.demo?null:y("Sign out",lt,"bc-btn bc-light"));e.append(n,t("p","bc-caption","The site design and Google review destination are locked."));let a=t("div","bc-dishes");for(let i of o.menu){let d=y("",()=>ct(i),"bc-counter bc-dish");l(d,ee(i),l(t("span"),t("strong","",i.name),t("small","",[(r=o.categories.find(p=>p.id===i.category))==null?void 0:r.name,i.special?"Daily special":"",i.featured?"Owner\u2019s pick":"",i.offer].filter(Boolean).join(" \xB7 "))),t("b","bc-price",H(i.price))),a.append(d)}return l(e,a)}async function Lt(e){if(!e||e.type!=="image/png"||e.size>12*1024*1024)throw Error("Choose a PNG no larger than 12 MB.");let n=await createImageBitmap(e);try{let a=document.createElement("canvas"),r=720;for(;r>=200;){let i=Math.min(1,r/Math.max(n.width,n.height));a.width=Math.max(1,Math.round(n.width*i)),a.height=Math.max(1,Math.round(n.height*i)),a.getContext("2d").drawImage(n,0,0,a.width,a.height);let d=a.toDataURL("image/png");if(d.length<69e4)return d;r=Math.floor(r*.75)}throw Error("Could not shrink this PNG. Use a smaller image.")}finally{n.close()}}function Ut(){let e=ge,n=o.menu.find(b=>b.id===de),a=l(t("main","bc-shell"),y("\u2190 Menu manager",()=>{de=null,E("owner")},"bc-back",k),Z("Owner app",de==="new"?"Add a dish.":"Edit dish.",o.demo?"Sample menu, changes stay in this open trial.":"Saved changes are shared with the customer website.")),r=(b,A,_,ie)=>{let oe=ue(b,e[_],ie);return oe.disabled=k,oe.addEventListener("input",()=>{e[_]=oe.value}),se(A,oe)},i=t("select","bc-input");i.disabled=k;for(let b of o.categories){let A=t("option","",b.name);A.value=b.id,i.append(A)}i.value=e.category,i.addEventListener("change",()=>{e.category=i.value});let d=ue("file");d.accept="image/png,.png",d.disabled=k,d.addEventListener("change",async()=>{if(d.files.length){k=!0,I="Preparing PNG\u2026",v();try{e.upload=await Lt(d.files[0]),I="PNG ready. Save to update the menu."}catch(b){I=b.message}finally{k=!1,v()}}});let p=r("number","Price (\u20B9)","price");p.querySelector("input").min="1",p.querySelector("input").step="0.01";let S=Oe("Daily special",e.special,b=>{e.special=b.checked});S.querySelector("input").disabled=k;let N=Oe("Owner\u2019s pick",e.featured,b=>{e.featured=b.checked});N.querySelector("input").disabled=k;let O=Oe("Mark as offer",!!e.offer||e.markOffer,b=>{e.markOffer=b.checked,b.checked||(e.offer=""),v()});O.querySelector("input").disabled=k;let x=async()=>{let b=Math.round(Number(e.price)*100);if(!e.name.trim()||!Number.isInteger(b)||b<100||b>9999999){I="Add a name and a price between \u20B91 and \u20B999,999.99.",v();return}if(!n&&!e.upload){I="Choose a PNG for the new dish.",v();return}if(e.markOffer&&!e.offer.trim()){I="Enter brief offer text.",v();return}let{name:A,description:_,category:ie,special:oe,featured:Ce,offer:He,upload:xe}=e,qe={...n?{id:n.id}:{},name:A.trim(),price:b,description:_.trim(),category:ie,special:oe,featured:Ce,offer:He.trim(),...xe?{upload:xe}:{}};k=!0,v();try{if(o.demo){let{upload:j,...we}=qe,he={...we,id:(n==null?void 0:n.id)||"sample-"+Date.now(),image:j||(n==null?void 0:n.image)||"",art:(n==null?void 0:n.art)||""};n?o.menu=o.menu.map($e=>$e.id===he.id?he:$e):o.menu.push(he)}else await ae("/api/owner/menu","PUT",qe),await Me();k=!1,de=null,ge=null,U="owner",I=o.demo?"Saved to this trial menu.":"Saved. The updated dish is in the shared menu.",v()}catch(j){k=!1,I=j.message,v()}};return l(a,e.upload||n?l(t("div","bc-editphoto"),ee(e.upload?{image:e.upload}:n)):null,r("text","Dish name","name",72),p,se("Category",i),r("textarea","Description (optional)","description",180),l(t("div","bc-choices"),S,O,N),e.offer||e.markOffer?r("text","Offer text","offer",80):null,se("Dish image (.png)",d),y(k?"Working\u2026":"Save to menu",x,"bc-btn bc-primary bc-wide",k))}function qt(){if(!Le())return Ue("owner");let e=l(t("main","bc-shell"),y("\u2190 Menu manager",()=>E("owner"),"bc-back"),Z("Owner app","Social links.","Update the two destinations. These buttons cannot be removed. The Google review destination is locked.")),n=ue("url",o.contacts.instagram,220),a=ue("tel",o.contacts.whatsapp,24);n.placeholder="https://www.instagram.com/your.cafe/",a.placeholder="Country code + number";let r=te(""),i=async()=>{let d=n.value.trim().replace(/^@/,""),p=a.value.replace(/[ +()-]/g,"");if(!/^[A-Za-z0-9._]{1,30}$/.test(d)||!/^[1-9][0-9]{7,14}$/.test(p)){r.textContent="Enter a handle and a phone number with country code.";return}try{if(o.demo){r.textContent="Validation passed. Trial does not activate external accounts.";return}o.contacts=await ae("/api/owner/contacts","PUT",{instagram:d,whatsapp:p}),r.textContent="Social links saved."}catch(S){r.textContent=S.message}};return l(e,se("Instagram profile URL",n),se("WhatsApp number",a),y("Save social links",i,"bc-btn bc-primary"),r)}async function $t(){o.demo||(C=await ae("/api/kitchen/orders"))}function _e(){if(!(!M||M.state!=="running"))try{let e=M.currentTime;for(let[n,a]of[660,880].entries()){let r=M.createOscillator(),i=M.createGain(),d=e+n*.13;r.frequency.value=a,i.gain.setValueAtTime(.001,d),i.gain.exponentialRampToValueAtTime(.15,d+.035),i.gain.exponentialRampToValueAtTime(.001,d+.22),r.connect(i),i.connect(M.destination),r.start(d),r.stop(d+.23)}c.dataset.lastChime=String(Date.now())}catch{}}async function Je(){if(o.demo||!Ve()||L)return;if($="Connecting\u2026",u){L={close:u.subscribeOrders(a=>{C=a,$="Connected \xB7 receiving live orders",U==="kitchen"&&v()},a=>{if(K=a,_e(),U==="kitchen")v();else{let r=c.querySelector(".bc-notice");r&&(r.hidden=!1,r.replaceChildren(document.createTextNode(`New order \xB7 Table ${a.table} \xB7 ${a.items.map(i=>i.qty+" \xD7 "+i.name).join(", ")} `),y("View orders",()=>E("kitchen"),"bc-btn bc-light")))}},()=>{$="Disconnected",U==="kitchen"&&v()})};return}let e=new EventSource("/api/kitchen/stream");L=e,e.addEventListener("ready",async()=>{try{await $t(),$="Connected \xB7 receiving live orders",U==="kitchen"&&v()}catch(n){$=n.message}}),e.addEventListener("order",n=>{try{let a=JSON.parse(n.data);if(C=[a,...C.filter(r=>r.ref!==a.ref)].slice(0,100),K=a,_e(),U==="kitchen")v();else{let r=c.querySelector(".bc-notice");r&&(r.hidden=!1,r.replaceChildren(document.createTextNode(`New order \xB7 Table ${a.table} \xB7 ${a.items.map(i=>i.qty+" \xD7 "+i.name).join(", ")} `),y("View orders",()=>E("kitchen"),"bc-btn bc-light")))}}catch{}}),e.addEventListener("expired",()=>{e.close(),L=null,B=null,I="Session expired. Sign in again.",v()}),e.onerror=()=>{$="Disconnected \xB7 trying again",U==="kitchen"&&v()}}function zt(e){if(o.demo||!e.state||e.state==="ready")return null;let n=t("div","bc-desk-form"),a=t("select","bc-input");for(let[p,S]of[["accepted","Accepted"],["preparing","Being prepared"],["ready","Ready"]]){if(e.state==="preparing"&&p==="accepted")continue;let N=t("option","",S);N.value=p,a.append(N)}a.value=e.state==="received"?"accepted":e.state;let r=ue("number",e.eta??"");r.min="1",r.max="180",r.placeholder="e.g. 12";let i=te(""),d=y("Save status",async()=>{d.disabled=!0;try{let p=await ae("/api/kitchen/status","PUT",{ref:e.ref,state:a.value,eta:r.value===""?null:Number(r.value)});C=C.map(S=>S.ref===e.ref?{...S,...p}:S),v()}catch(p){i.textContent=p.message,d.disabled=!1}},"bc-btn bc-primary");return l(n,se("Order status",a),se("Estimated minutes",r),d,i)}function Rt(){if(!Ve())return Ue("owner");let e=l(t("main","bc-shell"),Z("Owner app","Table orders.",o.demo?"Sample desk. It only shows orders placed in this open trial.":"Keep this screen open and online. New orders arrive here automatically.")),n=y((M==null?void 0:M.state)==="running"?"Sound on \xB7 test":"Enable sound",async()=>{try{let a=window.AudioContext||window.webkitAudioContext;if(!a)throw Error();M=M||new a,await M.resume(),_e(),v()}catch{I="Sound could not be enabled on this device.",v()}},"bc-btn bc-light");if(e.append(l(t("div","bc-linkset"),n,o.demo?null:y("Sign out",lt,"bc-btn bc-light")),t("p","bc-desk-led",o.demo?"Sample orders only":$||"Connecting\u2026")),K){let a=t("div","bc-alert","New order \xB7 Table "+K.table+" \xB7 "+K.ref);a.setAttribute("role","status"),e.append(a)}C.length||e.append(te("No orders yet."));for(let a of C){let r=t("ul","bc-list");for(let i of a.items)r.append(t("li","",`${i.qty} \xD7 ${i.name}${i.extras.length?" \xB7 "+i.extras.map(d=>d.name).join(", "):""}`));e.append(l(t("article","bc-order-card"),t("h2","bc-sub","Table "+a.table+" \xB7 "+(u?a.ref.slice(0,8).toUpperCase():a.ref)),t("p","bc-caption",new Date(a.at).toLocaleString("en-IN")+" \xB7 "+H(a.total)+" \xB7 "+a.payment),r,a.state?t("p","bc-order-status",{received:"New \xB7 awaiting acceptance",accepted:"Accepted",preparing:"Being prepared",ready:"Ready"}[a.state]+(a.eta?" \xB7 about "+a.eta+" min":"")):null,zt(a)))}return e}async function Ke(e){if(D=e,!!Le()){F=null;try{let n=o.demo?Te(C,e,o.zone):await ae("/api/owner/stats?month="+encodeURIComponent(e));D===e&&(F=n)}catch(n){I=n.message}U==="stats"&&v()}}function Bt(){if(!Le())return Ue("owner");let e=l(t("main","bc-shell"),Z("Owner app","Monthly stats.","Track orders and the dishes people chose.")),n=ue("month",D||be(Date.now(),o.zone).slice(0,7));if(n.min="2000-01",n.max="2099-12",n.addEventListener("change",()=>{/^20[0-9]{2}-(0[1-9]|1[0-2])$/.test(n.value)&&Ke(n.value)}),e.append(se("Month",n)),!F)return l(e,te(I||"Loading the month\u2026"));let a=F;e.append(l(t("div","bc-metrics"),l(t("div"),t("small","","Order value"),t("strong","",H(a.amount))),l(t("div"),t("small","","Orders placed"),t("strong","",a.count))),t("p","bc-caption bc-stats-note",o.demo?"Sample orders only. Order value is not money received.":"Placed orders \xB7 "+a.zone+". Order value is not money received."));let r=t("div","bc-trend"),i=a.days.filter(b=>b.amount>0),d=Math.max(0,...i.map(b=>b.amount)),p=b=>new Intl.DateTimeFormat("en-IN",{month:"short",day:"numeric",timeZone:"UTC"}).format(new Date(`${a.month}-${String(b).padStart(2,"0")}T00:00:00Z`)),S=t("p","bc-trend-caption",i.length?i.length===1?`${p(i[0].day)} \xB7 ${H(i[0].amount)}`:"Order totals, by day":"Daily activity will show up here after the first order.");if(!i.length)r.append(l(t("div","bc-chart-empty"),t("strong","","No orders yet"),S));else{let b="http://www.w3.org/2000/svg",A=(j,we)=>{let he=document.createElementNS(b,j);for(let[$e,jt]of Object.entries(we))he.setAttribute($e,jt);return he},_=A("svg",{viewBox:"0 0 420 148",role:"img","aria-label":"Daily placed order value"}),ie=a.days.length,oe=380/(ie-1),Ce=j=>[20+(j.day-1)*oe,122-102*j.amount/d],He=a.days.map(Ce),xe=He.map(j=>j.join(",")).join(" ");if([20,71,122].forEach(j=>_.append(A("line",{x1:20,x2:400,y1:j,y2:j,stroke:"#e7d5c3","stroke-dasharray":j===122?"0":"3 5"}))),i.length===1){let[j,we]=Ce(i[0]);_.append(A("line",{x1:j,x2:j,y1:122,y2:we,stroke:"#c6745b","stroke-width":1.6,"stroke-dasharray":"3 3"}))}else _.append(A("polygon",{points:`20,122 ${xe} 400,122`,fill:"#f6dbce"}),A("polyline",{points:xe,fill:"none",stroke:"#a63d2a","stroke-width":2.6,"stroke-linecap":"round","stroke-linejoin":"round"}));for(let j of i){let[we,he]=Ce(j);_.append(A("circle",{cx:we,cy:he,r:i.length===1?5:3.5,fill:"#a63d2a",stroke:"#fff","stroke-width":1.6}))}let qe=l(t("div","bc-axis"),t("span","",p(1)),t("span","",p(ie)));r.append(l(t("div","bc-trend-top"),S,t("b","",H(d)+" peak")),_,qe)}let N=t("ol","bc-ranked");for(let[b,A]of a.rank.entries()){let _=o.menu.find(ie=>ie.id===A.id);N.append(l(t("li"),t("span","bc-rank",String(b+1).padStart(2,"0")),ee(_||{},"bc-food"),t("strong","",A.name),t("b","",`${A.qty} ${A.qty===1?"unit":"units"}`)))}let O=t("details","bc-stats-details");O.append(t("summary","","Daily totals and order counts"));let x=t("ul","bc-list");for(let b of a.days)x.append(t("li","",`${a.month}-${String(b.day).padStart(2,"0")}: ${H(b.amount)} \xB7 ${b.count} order${b.count===1?"":"s"}`));return O.append(x),l(e,t("h2","bc-sub","Daily order value"),r,t("h2","bc-sub","Top dishes by units ordered"),a.rank.length?N:te("No dishes ordered this month."),O)}function Wt(){return l(t("main","bc-shell bc-welcome bc-hi"),l(t("div","bc-welcome-inner"),t("div","bc-eyebrow",o.venue),t("h1","bc-title","Hi."),l(t("div","bc-welcome-food"),ee(o.menu.find(e=>e.category==="coffee")),ee(o.menu.find(e=>e.category==="italian"))),y("Continue",()=>E("welcome"),"bc-btn bc-primary")))}function Ft(){return l(t("main","bc-shell bc-welcome"),l(t("div","bc-welcome-inner"),t("div","bc-eyebrow","Welcome to"),t("h1","bc-title",o.venue),l(t("div","bc-welcome-food"),ee(o.menu.find(e=>e.category==="coffee")),ee(o.menu.find(e=>e.category==="italian"))),y("Choose your table",()=>E("table"),"bc-btn bc-primary")))}function Gt(){let e=t("div","bc-table-grid");e.setAttribute("role","group"),e.setAttribute("aria-label","Table number");for(let n of o.tables){let a=y(n,()=>{var r;P=n,X=null,v(),(r=c.querySelector("[aria-pressed=true]"))==null||r.focus()},"bc-btn"+(n===P?" bc-active":""));a.setAttribute("aria-pressed",String(n===P)),e.append(a)}return l(t("main","bc-shell"),Z("Before the menu","Which table are you at?","Pick the number printed on the NFC card at your table."),l(t("div","bc-table-card"),t("span","bc-eyebrow","NFC menu card"),t("strong","",P||"T\u2026")),e,l(t("div","bc-table-actions"),y(P?"Open menu for "+P:"Choose a table first",()=>E("menu"),"bc-btn bc-primary bc-wide",!P)))}function v(){var b;let e=["owner","contacts","kitchen","stats"].includes(U),n=t("div","bc-bar"),a=y("",()=>E(e?"owner":P?"menu":"hi"),"bc-brand",k);l(a,document.createTextNode(o.venue.replace(/ Cafe$/i,"")),t("i","",".")),n.append(a);let r=t("nav","bc-nav");r.setAttribute("aria-label","Caf\xE9 navigation");let i=y("",()=>E("cart"),"bc-cart",k);i.innerHTML=_t.cart,i.append(t("span","",Fe())),i.setAttribute("aria-label",`Basket: ${Fe()} items`),e?r.append(y("Menu manager",()=>{de=null,ge=null,E("owner")},"bc-navbtn",k),y("Orders",()=>E("kitchen"),"bc-navbtn",k),y("Stats",()=>E("stats"),"bc-navbtn",k)):P&&!["hi","welcome","table"].includes(U)&&r.append(y("Menu",()=>E("menu"),"bc-navbtn",k),i),n.append(r);let d={track:Mt,hi:Wt,welcome:Ft,table:Gt,menu:Ne,category:Et,item:Ot,cart:()=>st(),checkout:()=>st(!0),receipt:Pt,review:It,owner:Nt,contacts:qt,kitchen:Rt,stats:Bt},p=o.demo||u!=null&&u.publicTrial?t("div","bc-banner",u!=null&&u.publicTrial?"CONNECTED TRIAL \xB7 NO FOOD OR PAYMENT":"TRIAL MENU \xB7 SAMPLE PRICES \xB7 NO REAL ORDERS"):null,S=(d[U]||Ne)();I&&S.append(te(I));let N=P&&Y.length&&!["table","hi","welcome","cart","checkout","receipt","owner","contacts","kitchen","stats"].includes(U)?l(t("div","bc-basket-rail"),y("View basket  \xB7  "+H(Se()),()=>E("cart"),"bc-btn bc-primary")):null,O=t("div","bc-low");f?O.append(y(e?"Customer website trial":"Owner app preview",()=>E(e?P?"menu":"hi":"owner"),"bc-back",k)):z&&(G?O.append(y("Install owner app",async()=>{let A=G;G=null,await A.prompt(),v()},"bc-back")):matchMedia("(display-mode: standalone)").matches||O.append(t("small","",(b=u==null?void 0:u.customerUrl)!=null&&b.includes(".html")?"Android: add this page to your Home screen as a shortcut.":"Install on Android: Chrome menu \u2192 Add to Home screen.")));let x=e&&U!=="kitchen"?t("div","bc-notice"):null;if(x&&(x.setAttribute("role","status"),x.hidden=!0),V&&["hi","welcome","menu","category","item"].includes(U)){V({screen:U,info:o,table:P,cat:ke,dish:at(),open:Ie,go:E,openCategory:Ge,configs:U==="item"?S.querySelector(".bc-controls"):null,menuUI:U==="menu"?Array.from(S.querySelectorAll(".bc-footer")):[],badges:je,count:Fe(),total:Se()}),c.hidden=!0;return}V&&V({screen:U,extrasPage:!0}),c.hidden=!1,c.replaceChildren(...[n,p,x,re?te("Offline. Reconnect to load the shared menu or submit an order.","bc-error"):null,S,N,O].filter(Boolean))}if(z&&(!u||u.manifest||!((dt=u.customerUrl)!=null&&dt.includes(".html")))){let e=t("link");e.rel="manifest",e.href=(u==null?void 0:u.manifest)||"/manifest.webmanifest",document.head.append(e)}if(g.onReady&&g.onReady({go:E,openCategory:Ge,open:Ie}),v(),q){Dt();return}if(!f){let e=async()=>{try{await Me(),o.demo||(B=(await ae("/api/session")).role,z&&Ve()&&await Je()),document.title=o.venue+" \xB7 Order"}catch{o={...o,menu:[],demo:!1},re=!0}v()};e(),window.addEventListener("online",e),window.addEventListener("beforeinstallprompt",n=>{n.preventDefault(),G=n,v()}),z&&"serviceWorker"in navigator&&(!u||u.sw)&&navigator.serviceWorker.register((u==null?void 0:u.sw)||"/sw.js").catch(()=>{})}}import{initializeApp as Jt}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";import{getAuth as Kt,onAuthStateChanged as Ht,signInAnonymously as Yt,signInWithEmailAndPassword as Zt,signOut as ht}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";import{collection as Ae,doc as ye,getDoc as Re,getDocs as Be,getFirestore as Qt,limit as bt,onSnapshot as gt,orderBy as Ye,query as Ze,serverTimestamp as Qe,setDoc as wt,Timestamp as yt,updateDoc as Xt,where as kt,writeBatch as vt}from"https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";import{isValidPhoneNumber as ea}from"https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.18/+esm";var ta=c=>Number.isInteger(c)&&c>=100&&c<=9999999;function St(c){let f=c.githubPath||"/",w=s=>c.githubPath?new URL(s,location.href).href:"/assets/"+s,o=c.firebase,z=Jt(o),W=Kt(z),q=Qt(z),me=c.ownerUid,V=new Promise(s=>{let m=Ht(W,h=>{m(),s(h)})}),u=()=>!!W.currentUser&&W.currentUser.uid===me,Q=s=>ye(q,"orders",s),R=new Map(pe.dishes.map(s=>[s.id,s])),J=[],fe=new Map,F=s=>{var m;return((m=s==null?void 0:s.toDate)==null?void 0:m.call(s).toISOString())||new Date().toISOString()},D=s=>{let m=s.data();return{ref:s.id,...m,at:F(m.at),changedAt:F(m.changedAt),payment:"Pay at the caf\xE9"}};async function P(s){if(typeof s!="string"||!s.startsWith("data:image/png;base64,"))throw Error("Choose a PNG.");let m=await createImageBitmap(await(await fetch(s)).blob());try{let h=document.createElement("canvas"),T=320;for(;T>=110;T=Math.floor(T*.8)){let G=Math.min(1,T/Math.max(m.width,m.height));h.width=Math.max(1,Math.round(m.width*G)),h.height=Math.max(1,Math.round(m.height*G)),h.getContext("2d").drawImage(m,0,0,h.width,h.height);let B=h.toDataURL("image/webp",.78);if(B.length<=65536)return B}throw Error("That PNG could not fit the thumbnail limit.")}finally{m.close()}}function L(s){return fe.has(s)||fe.set(s,Re(ye(q,"photos",s)).then(m=>m.exists()?m.data().data:"")),fe.get(s)}async function M(){let[s,m]=await Promise.all([Be(Ae(q,"catalog")),Re(ye(q,"settings","contact"))]);return J=s.docs.map(h=>({...h.data(),id:h.id,image:h.data().hasPhoto?"firestore:"+h.id:""})),{venue:c.venue,zone:c.zone,demo:!1,tables:c.tables,contacts:m.exists()?m.data():{instagram:c.initialInstagramUrl,whatsapp:c.initialWhatsApp},review:c.googleReviewUrl,menu:J,categories:pe.categories,mostOrdered:[]}}let $=s=>{let[m,h]=s.split("-").map(Number);return[yt.fromMillis(Date.UTC(m,h-1,0)),yt.fromMillis(Date.UTC(m,h,2))]};async function K(s){let[m,h]=$(s),T=Ze(Ae(q,"orders"),kt("at",">=",m),kt("at","<",h),Ye("at")),{docs:G}=await Be(T);return Te(G.map(D),s,c.zone)}async function U(s,m){if(await V,(await Zt(W,s,m)).user.uid!==me)throw await ht(W),Error("This login is not the owner of this caf\xE9.");return{role:"owner"}}async function ke(s){var B;let m=s.id||crypto.randomUUID(),h=J.find(C=>C.id===m);if(!ta(s.price)||s.name.trim().length<1)throw Error("Enter a dish name and valid price.");if(!h&&!s.upload)throw Error("Choose a PNG for the new dish.");let T=vt(q),G={name:s.name,price:s.price,description:s.description,category:s.category,special:s.special,featured:s.featured,offer:s.offer,art:(h==null?void 0:h.art)||((B=R.get(m))==null?void 0:B.art)||"",hasPhoto:!!s.upload||!!(h!=null&&h.hasPhoto),addons:Object.fromEntries(pe.categories.find(C=>C.id===s.category).extras.map(C=>[C.id,C]))};if(s.upload){let C=await P(s.upload);T.set(ye(q,"photos",m),{data:C}),fe.set(m,Promise.resolve(C))}return T.set(ye(q,"catalog",m),G),await T.commit(),{id:m,...G}}async function De(){if(!u()||!c.publicTrial)throw Error("Owner sign-in required.");if(!(await Be(Ae(q,"catalog"))).empty)throw Error("Menu already has dishes.");let m=vt(q);for(let h of pe.dishes){let{id:T,image:G,...B}=h;m.set(ye(q,"catalog",T),{featured:!1,...B,hasPhoto:!1,addons:Object.fromEntries(pe.categories.find(C=>C.id===h.category).extras.map(C=>[C.id,C]))})}return await m.commit(),{ok:!0}}async function ne(s){let m=Ee(s.instagram),h=ut(s.whatsapp);if(!m||!h||!ea(h))throw Error("Enter a full HTTPS Instagram profile URL and a valid phone number with country code.");let T={instagram:m,whatsapp:h.slice(1)};return await wt(ye(q,"settings","contact"),T),T}async function ce(s){if(await V,W.currentUser||await Yt(W),u())throw Error("Use the customer website in a separate browser to place an order.");let m=W.currentUser.uid,h=Q(s.idempotencyKey),T=await Re(h);if(T.exists())return{...D(T),statusToken:h.id};if(s.items.length>3)throw Error("Limit three basket lines per order.");let G=s.items.map(C=>{let k=J.find(re=>re.id===C.id);if(!k)throw Error("A dish changed. Reopen the menu.");let X=pe.categories.find(re=>re.id===k.category).extras.filter(re=>C.extras.includes(re.id));return{id:k.id,name:k.name,price:k.price,qty:C.qty,extras:X,lineTotal:C.qty*(k.price+X.reduce((re,ge)=>re+ge.price,0))}}),B=G.reduce((C,k)=>C+k.lineTotal,0);if(B!==s.total)throw Error("Prices changed. Check your basket again.");try{await wt(h,{customer:m,table:s.table,items:G,total:B,state:"received",eta:null,at:Qe(),changedAt:Qe()})}catch(C){throw C.code==="permission-denied"?Error("Order was not sent. Refresh the menu and try again."):C}return{ref:h.id,statusToken:h.id,table:s.table,total:B,items:G}}async function Y(s){if(await V,!W.currentUser)throw Error("This order can only be opened on the browser that placed it.");let m;try{m=await Re(Q(s))}catch{throw Error("This order can only be opened on the browser that placed it.")}if(!m.exists())throw Error("Order not found in this browser.");return D(m)}function le(s,m,h){let T=!0;return gt(Ze(Ae(q,"orders"),Ye("at","desc"),bt(100)),G=>{let B=G.docs.map(D),C=T?[]:G.docChanges().filter(k=>k.type==="added"&&!k.doc.metadata.hasPendingWrites).map(k=>D(k.doc));T=!1,s(B),C.forEach(m)},h)}function de(s,m,h){return gt(Q(s),T=>{T.exists()?m(D(T)):h(Error("Order not found in this browser."))},h)}async function I(s){let m={state:s.state,eta:s.state==="ready"?null:s.eta,changedAt:Qe()};return await Xt(Q(s.ref),m),{...s,changedAt:new Date().toISOString()}}return{ready:V,photo:L,subscribeOrders:le,subscribeStatus:de,customerUrl:f,asset:w,publicTrial:c.publicTrial,trackingUrl:s=>c.githubPath?`${c.githubPath}?mode=track#${s}`:"/track#"+s,async api(s,m,h){let T=new URL(s,location.origin);if(s==="/api/menu")return M();if(s==="/api/session")return await V,{role:u()?"owner":null};if(s==="/api/login")return U(h.email,h.password);if(s==="/api/logout")return ht(W);if(s==="/api/owner/seed")return De();if(s==="/api/owner/menu")return ke(h);if(s==="/api/owner/contacts")return ne(h);if(s==="/api/order")return ce(h);if(s==="/api/kitchen/status")return I(h);if(s==="/api/kitchen/orders")return(await Be(Ze(Ae(q,"orders"),Ye("at","desc"),bt(100)))).docs.map(D);if(T.pathname==="/api/track")return Y(T.searchParams.get("token"));if(T.pathname==="/api/owner/stats")return K(T.searchParams.get("month")||be(Date.now(),c.zone).slice(0,7));throw Error("Feature not available.")}}}var tt=St(pt),aa=document.querySelector("#app"),ve=(c,g,f)=>{let w=document.createElement(c);return g&&(w.className=g),f!==void 0&&(w.textContent=f),w};function Xe(c,...g){return c.append(...g.filter(Boolean)),c}function et(c,g,f){let w=ve("button",f,c);return w.type="button",w.addEventListener("click",g),w}var na={coffee:"2-b-coffee.webp",shake:"3-b-shake.webp",fries:"4-b-fries.webp",starter:"5-b-starter.webp",pasta:"6-b-pasta.webp",pizza:"7-b-pizza.webp",burger:"8-b-burger.webp",sandwich:"9-b-sandwich.webp",dessert:"10-b-dessert.webp"},Ct=(c,g)=>{let f=document.getElementById(g);return f||(f=document.createElement("div"),f.className="bc-original-addon",f.id=g,c.append(f)),f},ra=null,ia=null,oa="",Pe="",xt=null,sa=({screen:c,info:g,table:f,cat:w,dish:o,open:z,go:W,openCategory:q,configs:me,menuUI:V,badges:u,count:Q,total:R,extrasPage:J})=>{let fe=!!J;if(document.documentElement.classList.toggle("bc-core-visible",fe),fe){current!=="extras"&&(Object.values(stageEls).forEach(F=>F.classList.remove("on")),current="extras"),window.scrollTo(0,0),Pe=c;return}if(c==="hi"){current!=="hi"&&Pe===""&&show("hi"),Pe=c;return}if(c==="welcome"){current!=="welcome"&&show("welcome"),Pe=c;return}if(!f){W("table");return}if(oa=f,ra=g,xt!==g.menu){xt=g.menu;let F=L=>String(L).replace(/[&<>"']/g,M=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[M]),D=new Map(Object.entries(na).map(([L,M])=>[M,L]));for(let L of MENU){let M=L.items.slice();L.items=g.menu.filter($=>$.category===L.id).map($=>{let K=M.find(U=>U.n===$.name);return{n:F($.name),badge:u($),p:$.price/100,d:F($.description),id:$.id,k:D.get($.art)||(K==null?void 0:K.k)||"starter",c:[$.special?"Daily special":"",$.offer||(K==null?void 0:K.c)||""].filter(Boolean).join(" \xB7 "),image:$.image}})}let P=document.querySelectorAll("#cats .cat");for(let[L,M]of MENU.entries())P[L]&&(P[L].hidden=!M.items.length,P[L].querySelector(".t i").textContent=M.note+" \xB7 "+M.items.length+" items")}if(window.bcCatalog=F=>{let D=g.categories.find(P=>P.id===F);D&&q(D)},window.bcChoose=F=>{let D=g.menu.find(P=>P.id===F.id);D&&z(D)},c==="menu"){current!=="menu"&&show("menu");let F=Ct(stageEls.menu,"bc-menu-extension"),D=ve("div","bc-app");Xe(D,Xe(ve("div","bc-menu-tools"),ve("b","",`Table ${f}`),et("Change table",()=>W("table"),"bc-btn bc-light"),et(`Basket \xB7 ${Q}`,()=>W("cart"),"bc-btn bc-light")),...V,ve("p","bc-trial-label","Connected trial \xB7 No food or payment"),null),F.replaceChildren(D)}if(c==="category"&&(current!=="cat"||catId!==w)&&openCat(w),c==="item"&&o){let D=getCat(w).items.findIndex(M=>M.id===o.id);if(D<0)return;(current!=="item"||catId!==w||itemIdx!==D)&&(catId=w,openItem(D));let P=Ct(stageEls.item,"bc-item-extension"),L=ve("div","bc-app");Xe(L,me,et(`View basket \xB7 ${Q}`,()=>W("cart"),"bc-btn bc-light")),P.replaceChildren(L)}Pe=c};window.bcPhoto=tt.photo;var Tt=new URLSearchParams(location.search).get("mode");Tt&&document.documentElement.classList.add("bc-core-visible","bc-staff");ft(aa,{runtime:tt,asset:tt.asset,skin:Tt?null:sa,onReady:c=>{ia=c,window.bcRouter=c.go}});
+</script></body></html>
