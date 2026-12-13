@@ -98,7 +98,11 @@ h1{font-family:"Sora",sans-serif;font-weight:600;font-size:clamp(34px,10.5vw,46p
   <section class="sec">
     <div class="sechead" data-m><h2>Treatments</h2><span>Per session</span></div>
     <div class="cards">
-{cards}    </div>
+      <article class="svc" data-m><b>Back &amp; neck</b><p>45 min, hands-on</p><i>₹600</i></article>
+      <article class="svc" data-m><b>Sports injury</b><p>60 min, assessment</p><i>₹750</i></article>
+      <article class="svc" data-m><b>Post-surgery</b><p>60 min, rehab plan</p><i>₹900</i></article>
+      <article class="svc" data-m><b>Home visit</b><p>Within Ujjain</p><i>₹1,200</i></article>
+    </div>
   </section>
   <section class="sec">
     <div class="sechead" data-m><h2>First visit</h2><span>Forty five minutes</span></div>
@@ -122,11 +126,44 @@ h1{font-family:"Sora",sans-serif;font-weight:600;font-size:clamp(34px,10.5vw,46p
     <p>Kept at the desk and handed out with the appointment slip. This page is what it carries: treatments, hours, and our number.</p>
   </section>
   <div class="acts" data-m>
-    <a class="p" href="{rv('Northside Physio Ujjain')}" target="_blank" rel="noopener">Leave a review</a>
-    <a class="s" href="{wa('Northside Physio')}" target="_blank" rel="noopener">WhatsApp</a>
-    <a class="s" href="tel:{PHONE}">Call the desk</a>
+    <a class="p" href="https://www.google.com/maps/search/?api=1&query=Northside+Physio+Ujjain+Ujjain" target="_blank" rel="noopener">Leave a review</a>
+    <a class="s" href="https://wa.me/917583083647?text=Northside%20Physio" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="s" href="tel:917583083647">Call the desk</a>
   </div>
   <footer class="foot"><span>Freeganj, Ujjain<br>Demo page</span><span>Not a real venue</span></footer>
 </div>
-{INTRO_PHYSIO}{MOTION_JS}
+
+<script>
+/* shutter: the greeting fades, then the bars open from the top */
+(function(){
+  var intro=document.getElementById('intro'); if(!intro) return;
+  var veil=document.querySelector('.veil'), done=false;
+  function cover(){
+    if(done) return; done=true;
+    intro.classList.add('gone');
+    setTimeout(function(){ if(veil) veil.classList.add('go'); }, 260);
+    setTimeout(function(){ if(veil){ veil.style.transition='opacity .35s ease'; veil.style.opacity='0'; } }, 1180);
+    setTimeout(function(){ if(veil) veil.remove(); intro.remove(); document.body.style.overflow=''; }, 1560);
+  }
+  document.body.style.overflow='hidden';
+  intro.addEventListener('click', cover);
+  ['wheel','touchmove','keydown'].forEach(function(e){ window.addEventListener(e, cover, {passive:true, once:true}); });
+  setTimeout(cover, 2200);
+})();
+</script>
+
+<script>
+var MOTION={dur:760,ease:"cubic-bezier(.22,.61,.36,1)",dist:24,stagger:70};
+(function(){
+  var r=document.documentElement.style;
+  r.setProperty("--m-dur",MOTION.dur+"ms");r.setProperty("--m-ease",MOTION.ease);
+  r.setProperty("--m-dist",MOTION.dist+"px");r.setProperty("--m-stagger",MOTION.stagger+"ms");
+  var els=[].slice.call(document.querySelectorAll("[data-m]")),parent=null,n=0;
+  els.forEach(function(el){ if(el.parentNode!==parent){parent=el.parentNode;n=0;} el.style.setProperty("--i",n++); });
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px",threshold:.06});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+
 </body></html>
