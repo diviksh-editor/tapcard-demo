@@ -6,6 +6,7 @@
 <title>Tonic · Sarafa, Ujjain</title>
 <meta name="description" content="The menu first. Coffee, kitchen, sweet.">
 <meta name="theme-color" content="#F2EBDD">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20fill%3D%27%23F2EBDD%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%235E6B33%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M16%205c4.4%205.4%207.5%209%207.5%2012.6a7.5%207.5%200%200%201-15%200C8.5%2014%2011.6%2010.4%2016%205z%27%2F%3E%3Cpath%20d%3D%27M11.5%2019.2c1.8%201.3%203.2%201.3%204.8%200s3-1.3%204.4%200%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,84 +20,184 @@ body{background:#F2EBDD;color:#2B2A24;font-family:"Karla",-apple-system,BlinkMac
 .wrap{max-width:520px;margin:0 auto;padding:0 20px}
 header.top{position:sticky;top:0;z-index:30;background:#F2EBDD;padding:14px 0 0}
 header.top .wrap{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:12px}
-header.top b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22px;letter-spacing:-.01em}
+header.top b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22px}
+.brand{display:inline-flex;align-items:center;gap:9px}
+.brand .logo{gap:0}
+.group h2 .num{font-family:"Karla",sans-serif;font-size:10.5px;letter-spacing:.14em;color:#a9a08a;margin-right:8px;vertical-align:2px}
 header.top span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6f6a56}
-nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 20px 10px;margin:0;background:#F2EBDD;scrollbar-width:none}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 20px 10px;background:#F2EBDD;scrollbar-width:none}
 nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs a{flex:none;text-decoration:none;color:#5d5847;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
-  padding:8px 13px;border:1px solid #cfc6ae;border-radius:999px;background:transparent}
+nav.tabs a{flex:none;text-decoration:none;color:#5d5847;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  padding:8px 13px;border:1px solid #cfc6ae;border-radius:999px}
 nav.tabs a.on{background:#5E6B33;border-color:#5E6B33;color:#F7F3E7}
-h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(38px,11.5vw,52px);line-height:1;letter-spacing:-.015em;
-  margin:14px 0 8px}
-.sub{margin:0 0 6px;font-size:13px;color:#6f6a56;max-width:30ch}
-.group{padding-top:22px;scroll-margin-top:110px}
-.group h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:17px;margin:0 0 4px;color:#5E6B33}
-.row{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:baseline;padding:12px 0;border-bottom:1px solid #ded5bf}
-.row .nm{font-size:15px;font-weight:700;letter-spacing:-.005em}
+h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(38px,11.5vw,52px);line-height:1;letter-spacing:-.015em;margin:14px 0 8px}
+.sub{margin:0;font-size:13px;color:#6f6a56;max-width:30ch}
+.group{padding-top:20px;scroll-margin-top:110px}
+.group h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:17px;margin:0 0 2px;color:#5E6B33}
+.row{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:baseline;padding:11px 0;border-bottom:1px solid #ded5bf}
+.row .nm{font-size:15px;font-weight:700}
 .row .pr{font-size:14px;font-weight:700;color:#5E6B33}
 .row .ds{grid-column:1/2;font-size:12px;color:#7a7561;margin-top:2px}
-.band{margin:26px -20px 0}
-.band img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
-.tapband{margin:24px 0 0;background:#fff8ec;border:1px solid #e2d8c1;border-radius:16px;padding:18px 18px 16px;
-  display:flex;gap:14px;align-items:flex-start}
-.tapband svg{flex:none;margin-top:2px}
-.tapband p{margin:0;font-size:12.5px;line-height:1.65;color:#5d5847}
-.tapband b{color:#2B2A24;font-weight:700}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0 0}
-.acts a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;text-decoration:none;
-  font-size:13px;font-weight:700;letter-spacing:.01em}
+.band{margin:24px 0 0}
+.band img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.cardblk{margin:20px 0 0;background:#fff8ec;border:1px solid #e2d8c1;border-radius:18px;padding:18px 18px 16px}
+.cardblk h3{margin:0 0 6px;font-family:"DM Serif Display",serif;font-weight:400;font-size:17px;color:#5E6B33}
+.cardblk p{margin:0;font-size:12.5px;line-height:1.65;color:#5d5847}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 0}
+.acts a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;text-decoration:none;
+  font-size:13px;font-weight:700}
 .acts .p{grid-column:1/3;background:#5E6B33;color:#F7F3E7}
 .acts .s{background:#fff8ec;border:1px solid #ded5bf;color:#2B2A24}
-.foot{margin-top:26px;padding:18px 0 44px;border-top:1px solid #ded5bf;font-size:11px;color:#7a7561;
+.foot{margin-top:24px;padding:18px 0 44px;border-top:1px solid #ded5bf;font-size:11px;color:#7a7561;
   display:flex;justify-content:space-between;gap:12px}
+
+:root{--m-dur:760ms;--m-ease:cubic-bezier(.22,.61,.36,1);--m-dist:26px;--m-stagger:70ms}
+[data-m]{opacity:0;transform:translateY(var(--m-dist));
+  transition:opacity var(--m-dur) var(--m-ease),transform var(--m-dur) var(--m-ease);
+  transition-delay:calc(var(--i,0) * var(--m-stagger))}
+[data-m].in{opacity:1;transform:none}
+[data-mx]{overflow:hidden;display:block}
+[data-mx]>*{display:block;transform:translateY(104%);
+  transition:transform var(--m-dur) var(--m-ease);transition-delay:calc(var(--i,0) * var(--m-stagger))}
+[data-mx].in>*{transform:none}
+[data-mp]{will-change:transform}
+.logo{display:inline-flex;align-items:center;gap:9px;opacity:0;
+  animation:logoIn var(--m-dur) var(--m-ease) .05s forwards}
+@keyframes logoIn{from{opacity:0;transform:translateY(7px) scale(.94)}to{opacity:1;transform:none}}
+.logo .mark path,.logo .mark circle{stroke-dasharray:150;stroke-dashoffset:150;
+  animation:draw var(--m-dur) var(--m-ease) .1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.logo .mark circle[fill]{stroke:none;opacity:0;animation:dotIn var(--m-dur) var(--m-ease) .12s forwards}
+@keyframes dotIn{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .logo,.logo .mark path,.logo .mark circle{animation:none;opacity:1;stroke-dashoffset:0}
+  [data-m]{opacity:1;transform:none;transition:none}
+  [data-mx]>*{transform:none;transition:none}
+}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="wrap"><b>Tonic</b><span>Open till 11</span></div>
-  <nav class="tabs" id="tabs"><a href="#coffee" class="on">Coffee</a><a href="#kitchen">Kitchen</a><a href="#sweet">Sweet</a></nav>
+  <div class="wrap"><b class="brand"><span class="logo"><svg class="mark" viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="#5E6B33" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M16 5c4.4 5.4 7.5 9 7.5 12.6a7.5 7.5 0 0 1-15 0C8.5 14 11.6 10.4 16 5z"/><path d="M11.5 19.2c1.8 1.3 3.2 1.3 4.8 0s3-1.3 4.4 0"/></svg></span>Tonic</b><span>Open till 11</span></div>
+  <nav class="tabs" id="tabs"><a href="#c0">Coffee</a><a href="#c1">Tea &amp; Cold</a><a href="#c2">Breakfast</a><a href="#c3">Kitchen</a><a href="#c4">Sweet</a></nav>
 </header>
 <div class="wrap">
-  <h1>The menu,<br>before anything else.</h1>
-  <p class="sub">Sarafa, Ujjain. Eight in the morning until eleven at night.</p>
-  <section class="group" id="coffee"><h2>Coffee</h2>
-      <div class="row"><span class="nm">Flat White</span><span class="pr">₹160</span><span class="ds">Double shot, steamed milk</span></div>
-      <div class="row"><span class="nm">Cold Brew</span><span class="pr">₹190</span><span class="ds">Eighteen hours, over ice</span></div>
-      <div class="row"><span class="nm">Cappuccino</span><span class="pr">₹150</span><span class="ds">House blend, cocoa dust</span></div>
+  <h1 data-m>The menu,<br>before anything else.</h1>
+  <p class="sub" data-m>Sarafa, Ujjain. Eight in the morning until eleven at night. 33 dishes.</p>
+  <section class="group" id="c0"><h2 data-m><span class="num">01</span>Coffee</h2>
+      <div class="row" data-m><span class="nm">Espresso</span><span class="pr">₹120</span><span class="ds">Single shot, 30 ml</span></div>
+      <div class="row" data-m><span class="nm">Doppio</span><span class="pr">₹140</span><span class="ds">Two shots, straight up</span></div>
+      <div class="row" data-m><span class="nm">Flat White</span><span class="pr">₹160</span><span class="ds">Double shot, steamed milk</span></div>
+      <div class="row" data-m><span class="nm">Cappuccino</span><span class="pr">₹150</span><span class="ds">House blend, cocoa dust</span></div>
+      <div class="row" data-m><span class="nm">Latte</span><span class="pr">₹170</span><span class="ds">Long pour, thin foam</span></div>
+      <div class="row" data-m><span class="nm">Mocha</span><span class="pr">₹200</span><span class="ds">Dark cocoa, whipped cream</span></div>
+      <div class="row" data-m><span class="nm">Cold Brew</span><span class="pr">₹190</span><span class="ds">Eighteen hours, over ice</span></div>
+      <div class="row" data-m><span class="nm">Iced Latte</span><span class="pr">₹180</span><span class="ds">Double shot, cold milk</span></div>
+      <div class="row" data-m><span class="nm">Filter Coffee</span><span class="pr">₹110</span><span class="ds">South Indian, poured tall</span></div>
   </section>
-  <section class="group" id="kitchen"><h2>Kitchen</h2>
-      <div class="row"><span class="nm">Mushroom Toast</span><span class="pr">₹280</span><span class="ds">Sourdough, garlic cream, thyme</span></div>
-      <div class="row"><span class="nm">Hand-cut Pasta</span><span class="pr">₹340</span><span class="ds">Tomato, basil, parmesan</span></div>
-      <div class="row"><span class="nm">Basement Burger</span><span class="pr">₹290</span><span class="ds">Cheddar, pickles, house sauce</span></div>
+  <section class="group" id="c1"><h2 data-m><span class="num">02</span>Tea &amp; Cold</h2>
+      <div class="row" data-m><span class="nm">Masala Chai</span><span class="pr">₹90</span><span class="ds">Boiled hard with ginger</span></div>
+      <div class="row" data-m><span class="nm">Green Tea</span><span class="pr">₹100</span><span class="ds">Loose leaf, honey alongside</span></div>
+      <div class="row" data-m><span class="nm">Lemon Iced Tea</span><span class="pr">₹130</span><span class="ds">Cold brewed, no syrup</span></div>
+      <div class="row" data-m><span class="nm">Virgin Mojito</span><span class="pr">₹150</span><span class="ds">Lime, mint, soda</span></div>
+      <div class="row" data-m><span class="nm">Cold Coffee</span><span class="pr">₹180</span><span class="ds">Blended thick with ice</span></div>
   </section>
-  <section class="group" id="sweet"><h2>Sweet</h2>
-      <div class="row"><span class="nm">Butter Croissant</span><span class="pr">₹140</span><span class="ds">Baked at seven every morning</span></div>
-      <div class="row"><span class="nm">Chocolate Cake</span><span class="pr">₹200</span><span class="ds">Dark, salted, warm</span></div>
+  <section class="group" id="c2"><h2 data-m><span class="num">03</span>Breakfast</h2>
+      <div class="row" data-m><span class="nm">Butter Croissant</span><span class="pr">₹140</span><span class="ds">Baked at seven</span></div>
+      <div class="row" data-m><span class="nm">Almond Croissant</span><span class="pr">₹170</span><span class="ds">Frangipane, flaked almonds</span></div>
+      <div class="row" data-m><span class="nm">Mushroom Toast</span><span class="pr">₹280</span><span class="ds">Sourdough, garlic cream, thyme</span></div>
+      <div class="row" data-m><span class="nm">Avocado Toast</span><span class="pr">₹300</span><span class="ds">Chilli, lime, seeds</span></div>
+      <div class="row" data-m><span class="nm">Big Breakfast</span><span class="pr">₹320</span><span class="ds">Eggs, toast, sausage, tomato</span></div>
+      <div class="row" data-m><span class="nm">Eggs Benedict</span><span class="pr">₹340</span><span class="ds">Ham, hollandaise, muffin</span></div>
   </section>
-
-  <figure class="band"><img src="sc-hero.jpg" alt="Coffee bar with a stone counter in daylight" width="1080" height="1350"></figure>
-  <div class="tapband">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5" stroke="#5E6B33" stroke-width="1.5"/><path d="M10 18h4" stroke="#5E6B33" stroke-width="1.5" stroke-linecap="round"/><path d="M19.5 8.5a4 4 0 0 1 0 4" stroke="#5E6B33" stroke-width="1.4" stroke-linecap="round"/></svg>
-    <p><b>Tapped from the card on your table.</b> This page is what the card opens — the whole menu, our number, and the review form. Nothing to install.</p>
+  <section class="group" id="c3"><h2 data-m><span class="num">04</span>Kitchen</h2>
+      <div class="row" data-m><span class="nm">Hand-cut Pasta</span><span class="pr">₹340</span><span class="ds">Tomato, basil, parmesan</span></div>
+      <div class="row" data-m><span class="nm">Arrabbiata</span><span class="pr">₹320</span><span class="ds">Chilli, garlic, penne</span></div>
+      <div class="row" data-m><span class="nm">Pesto Pasta</span><span class="pr">₹350</span><span class="ds">Basil, pine nut, olive oil</span></div>
+      <div class="row" data-m><span class="nm">Margherita Pizza</span><span class="pr">₹300</span><span class="ds">San Marzano, mozzarella</span></div>
+      <div class="row" data-m><span class="nm">Farmhouse Pizza</span><span class="pr">₹380</span><span class="ds">Peppers, corn, mushroom</span></div>
+      <div class="row" data-m><span class="nm">Basement Burger</span><span class="pr">₹290</span><span class="ds">Cheddar, pickles, house sauce</span></div>
+      <div class="row" data-m><span class="nm">Chicken Burger</span><span class="pr">₹330</span><span class="ds">Buttermilk fried, slaw</span></div>
+      <div class="row" data-m><span class="nm">Club Sandwich</span><span class="pr">₹260</span><span class="ds">Three layers, fries</span></div>
+  </section>
+  <section class="group" id="c4"><h2 data-m><span class="num">05</span>Sweet</h2>
+      <div class="row" data-m><span class="nm">Chocolate Cake</span><span class="pr">₹200</span><span class="ds">Dark, salted</span></div>
+      <div class="row" data-m><span class="nm">Cheesecake</span><span class="pr">₹240</span><span class="ds">Baked, berry compote</span></div>
+      <div class="row" data-m><span class="nm">Brownie &amp; Ice Cream</span><span class="pr">₹220</span><span class="ds">Walnut, vanilla</span></div>
+      <div class="row" data-m><span class="nm">Tiramisu</span><span class="pr">₹260</span><span class="ds">Coffee, mascarpone</span></div>
+      <div class="row" data-m><span class="nm">Gulab Jamun</span><span class="pr">₹120</span><span class="ds">Two to a plate</span></div>
+  </section>
+  <figure class="band" data-m><img src="sc-hero.jpg" alt="Coffee bar with a stone counter in daylight" width="1080" height="1350"></figure>
+  <div class="cardblk" data-m>
+    <h3>The card</h3>
+    <p>This page sits on the card at your table, printed to match the room. The list, our number and the review form, in one place.</p>
   </div>
-  <div class="acts">
+  <div class="acts" data-m>
     <a class="p" href="https://www.google.com/maps/search/?api=1&query=Tonic+Cafe+Ujjain+Ujjain" target="_blank" rel="noopener">Leave a Google review</a>
     <a class="s" href="https://wa.me/917583083647?text=Tonic%20Cafe%20Ujjain" target="_blank" rel="noopener">WhatsApp</a>
     <a class="s" href="tel:917583083647">Call the counter</a>
   </div>
-  <footer class="foot"><span>8 am – 11 pm daily<br>Sarafa, Ujjain</span><span>Demo page<br>Not a real venue</span></footer>
+  <footer class="foot" data-m><span>8 am – 11 pm daily<br>Sarafa, Ujjain</span><span>Demo page<br>Not a real venue</span></footer>
 </div>
+
+<script>
+/* ============================================================
+   MOTION — one place. Change a number here and the whole page follows.
+   dur: ms per element. stagger: ms between siblings. dist: px travelled.
+   parallax: 0 = off, 0.08 = subtle drift. Set them all to 0 for no motion.
+   ============================================================ */
+var MOTION = { dur: 760, ease: "cubic-bezier(.22,.61,.36,1)", dist: 26, stagger: 70, parallax: 0.07 };
+(function(){
+  var r = document.documentElement.style;
+  r.setProperty("--m-dur", MOTION.dur + "ms");
+  r.setProperty("--m-ease", MOTION.ease);
+  r.setProperty("--m-dist", MOTION.dist + "px");
+  r.setProperty("--m-stagger", MOTION.stagger + "ms");
+
+  function group(list){
+    var parent = null, n = 0;
+    list.forEach(function(el){
+      if (el.parentNode !== parent) { parent = el.parentNode; n = 0; }
+      el.style.setProperty("--i", n++);
+    });
+  }
+  var reveal = [].slice.call(document.querySelectorAll("[data-m],[data-mx]"));
+  group(reveal);
+  if (!("IntersectionObserver" in window)) { reveal.forEach(function(el){ el.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function(en){
+    en.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+  reveal.forEach(function(el){ io.observe(el); });
+
+  /* parallax on marked images */
+  var mp = [].slice.call(document.querySelectorAll("[data-mp]"));
+  if (mp.length && MOTION.parallax){
+    var tick = false;
+    function frame(){
+      tick = false;
+      var vh = window.innerHeight;
+      mp.forEach(function(el){
+        var b = el.getBoundingClientRect();
+        var off = (b.top + b.height / 2 - vh / 2) * MOTION.parallax;
+        el.style.transform = "translate3d(0," + off.toFixed(1) + "px,0)";
+      });
+    }
+    window.addEventListener("scroll", function(){ if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
+    window.addEventListener("resize", frame);
+    frame();
+  }
+})();
+</script>
+
 <script>
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('#tabs a'));
   var secs=tabs.map(function(a){return document.querySelector(a.getAttribute('href'))});
-  tabs.forEach(function(a){a.addEventListener('click',function(){
-    tabs.forEach(function(x){x.classList.remove('on')}); a.classList.add('on');
-  });});
+  tabs.forEach(function(a,i){a.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('on')});a.classList.add('on');});});
   if(!('IntersectionObserver' in window)) return;
   var io=new IntersectionObserver(function(en){en.forEach(function(e){
     if(e.isIntersecting){var i=secs.indexOf(e.target);if(i>-1){tabs.forEach(function(x){x.classList.remove('on')});tabs[i].classList.add('on');}}
-  });},{rootMargin:'-120px 0px -60% 0px'});
+  });},{rootMargin:'-120px 0px -55% 0px'});
   secs.forEach(function(s){if(s) io.observe(s)});
 })();
 </script>
