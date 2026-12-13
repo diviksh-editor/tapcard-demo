@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nine · Sarafa, Ujjain</title>
+<meta name="description" content="Eight tables, six in the morning, one tap.">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#fff;color:#0A0A0A;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:2px solid #0A0A0A}
+.top b{font-family:"Archivo Black",sans-serif;font-size:16px;letter-spacing:-.02em}
+.top span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#1B3BFF;font-weight:600}
+.hero{padding:26px 0 22px;border-bottom:1px solid #0A0A0A}
+h1{font-family:"Archivo Black",sans-serif;font-size:clamp(64px,23vw,108px);line-height:.82;letter-spacing:-.045em;margin:0}
+.hero p{margin:14px 0 0;font-size:13.5px;max-width:32ch;color:#3a3a3a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #0A0A0A;margin-top:20px}
+.stats div{padding:12px 0 2px;border-right:1px solid #0A0A0A}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:"Archivo Black",sans-serif;font-size:20px;letter-spacing:-.03em}
+.stats span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#6b6b6b}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#0A0A0A;margin:0 -16px}
+.tiles figure{margin:0;background:#fff}
+.tiles img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;filter:grayscale(1) contrast(1.06)}
+.tiles figcaption{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#6b6b6b;padding:7px 8px 9px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:30px 0 0;padding-bottom:8px;border-bottom:2px solid #0A0A0A}
+.sec-h h2{font-family:"Archivo Black",sans-serif;font-size:14px;letter-spacing:.02em;text-transform:uppercase;margin:0}
+.sec-h span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#6b6b6b}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#0A0A0A}
+.mgrid article{background:#fff;padding:14px 12px 13px;min-height:112px;display:flex;flex-direction:column}
+.mgrid .no{font-family:"Archivo Black",sans-serif;font-size:11px;color:#1B3BFF}
+.mgrid h3{font-size:14px;font-weight:600;line-height:1.2;margin:8px 0 4px;letter-spacing:-.01em}
+.mgrid p{font-size:10.5px;line-height:1.45;color:#6b6b6b;margin:0}
+.mgrid b{margin-top:auto;padding-top:10px;font-size:13px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#0A0A0A;margin-top:1px}
+.steps div{background:#fff;padding:14px 12px 16px}
+.steps b{display:block;font-family:"Archivo Black",sans-serif;font-size:22px;color:#1B3BFF;letter-spacing:-.03em}
+.steps h4{margin:8px 0 4px;font-size:12px;font-weight:600;line-height:1.25}
+.steps p{margin:0;font-size:10.5px;line-height:1.45;color:#6b6b6b}
+.cta{margin:26px -16px 0;background:#1B3BFF;color:#fff;padding:22px 16px 24px}
+.cta p{margin:0 0 14px;font-family:"Archivo Black",sans-serif;font-size:19px;line-height:1.15;letter-spacing:-.02em}
+.cta div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cta a{display:flex;align-items:center;justify-content:center;min-height:46px;text-decoration:none;font-size:12.5px;font-weight:600;
+  background:#fff;color:#0A0A0A;border:1px solid #fff}
+.cta a.g{background:transparent;color:#fff}
+.foot{display:flex;justify-content:space-between;gap:14px;padding:16px 0 40px;font-size:9.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:#6b6b6b;border-top:1px solid #0A0A0A;margin-top:26px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>NINE</b><span>Open 8 – 11</span></div>
+  <section class="hero">
+    <h1>NINE</h1>
+    <p>A small room, a short list, and everything made between six and seven in the morning.</p>
+    <div class="stats"><div><b>08</b><span>Tables</span></div><div><b>06</b><span>Bakes at</span></div><div><b>01</b><span>Tap</span></div></div>
+  </section>
+  <div class="tiles">
+    <figure><img src="sc-hero.jpg" alt="Coffee bar with a stone counter in daylight" width="1080" height="1350"><figcaption>The counter</figcaption></figure>
+    <figure><img src="sc-detail.jpg" alt="Flat white and a croissant on linen" width="1080" height="1350"><figcaption>Morning set</figcaption></figure>
+  </div>
+  <div class="sec-h"><h2>The list</h2><span>All day</span></div>
+  <div class="mgrid">
+      <article><span class="no">01</span><h3>Flat White</h3><p>Double shot, steamed milk</p><b>₹160</b></article>
+      <article><span class="no">02</span><h3>Cold Brew</h3><p>Eighteen hours, over ice</p><b>₹190</b></article>
+      <article><span class="no">03</span><h3>Cappuccino</h3><p>House blend, cocoa dust</p><b>₹150</b></article>
+      <article><span class="no">04</span><h3>Butter Croissant</h3><p>Baked at seven every morning</p><b>₹140</b></article>
+      <article><span class="no">05</span><h3>Mushroom Toast</h3><p>Sourdough, garlic cream, thyme</p><b>₹280</b></article>
+      <article><span class="no">06</span><h3>Hand-cut Pasta</h3><p>Tomato, basil, parmesan</p><b>₹340</b></article>
+      <article><span class="no">07</span><h3>Basement Burger</h3><p>Cheddar, pickles, house sauce</p><b>₹290</b></article>
+      <article><span class="no">08</span><h3>Chocolate Cake</h3><p>Dark, salted, warm</p><b>₹200</b></article>
+  </div>
+  <div class="sec-h"><h2>How it works</h2><span>The card</span></div>
+  <div class="steps">
+    <div><b>01</b><h4>Tap</h4><p>Touch the card on the table to a phone.</p></div>
+    <div><b>02</b><h4>It opens</h4><p>This page loads. No app, no QR, no typing.</p></div>
+    <div><b>03</b><h4>You choose</h4><p>Read the list, call us, or leave a review.</p></div>
+  </div>
+  <section class="cta">
+    <p>Nine tables. One card each.</p>
+    <div><a href="https://www.google.com/maps/search/?api=1&query=Nine+Cafe+Ujjain+Ujjain" target="_blank" rel="noopener">Leave a review</a>
+      <a class="g" href="https://wa.me/917583083647?text=Nine%20Cafe%20Ujjain" target="_blank" rel="noopener">WhatsApp</a></div>
+  </section>
+  <footer class="foot"><span>8 am – 11 pm daily · Sarafa</span><span>Demo page · not a real venue</span></footer>
+</div>
+</body></html>
